@@ -16,6 +16,8 @@ import { logger } from './common/logger.js';
 import { getEnvironment } from './config/environment.js';
 import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
 import { createAuthRouter } from './routes/auth.routes.js';
+import { createDepartmentsRouter } from './routes/departments.routes.js';
+import { createEmployeesRouter } from './routes/employees.routes.js';
 import { healthRouter } from './routes/health.routes.js';
 
 /** Largest JSON body accepted. Audio uploads will use a separate streaming route later. */
@@ -81,6 +83,8 @@ export function createApp(): Express {
 
   app.use('/health', healthRouter);
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/departments', createDepartmentsRouter());
+  app.use('/api/employees', createEmployeesRouter());
 
   app.use(notFoundHandler);
   app.use(errorHandler);
