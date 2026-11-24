@@ -89,7 +89,7 @@ function toApiError(status: number, payload: unknown): ApiError {
 }
 
 export interface ApiRequestOptions {
-  readonly method?: "GET" | "POST";
+  readonly method?: "GET" | "POST" | "PATCH";
   readonly body?: unknown;
   /** Access token; sent as "Authorization: Bearer <token>". Never put tokens in the path. */
   readonly token?: string;
@@ -141,8 +141,46 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
 }
 
 /**
- * Data endpoints for later stages (organizations, employees, recordings). Not connected yet:
- * those pages still show mock data until their backend APIs exist.
+ * One safe, user-facing message for a failed request (Day 2, C8). The server's own message is
+ * shown only for statuses whose messages are fixed, user-facing texts written by the backend
+ * (403, 404, 409, 422). Nothing the user typed is ever repeated.
+ */
+export function describeRequestError(error: unknown): string {
+  if (error instanceof ApiError) {
+    switch (error.status) {
+      case 400:
+        return "Please check the details you entered and try again.";
+      case 401:
+        return "Your session has ended. Please sign in again.";
+      case 403:
+      case 404:
+      case 409:
+      case 422:
+        return error.message;
+      case 429:
+        return "Too many requests. Please wait a minute and try again.";
+      case 503:
+        return "The service is temporarily unavailable. Please try again later.";
+      default:
+        return "The request failed. Please try again.";
+    }
+  }
+  if (error instanceof NetworkError) {
+    return "Cannot reach the server. Please check your connection and try again.";
+  }
+  if (error instanceof ApiConfigurationError) {
+    return "The app is not configured to reach the server (NEXT_PUBLIC_API_BASE_URL is not set).";
+  }
+  if (error instanceof UnexpectedResponseError) {
+    return "The server sent an unexpected response. Please try again.";
+  }
+  return "Something went wrong. Please try again.";
+}
+
+/**
+ * Data endpoints for later stages (organizations, recordings). Not connected yet: those pages
+ * still show mock data until their backend APIs exist. Employees and departments have their own
+ * clients (services/employees.ts, services/departments.ts).
  */
 export interface ApiService {
   listOrganizations(): Promise<Organization[]>;

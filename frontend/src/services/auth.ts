@@ -203,7 +203,7 @@ export async function signIn(credentials: LoginCredentials): Promise<Session> {
 }
 
 /** Sends an authenticated request; a 401 answer ends the session (the token is no longer valid). */
-export async function authorizedRequest<T>(path: string, options: { method?: "GET" | "POST"; body?: unknown } = {}): Promise<T> {
+export async function authorizedRequest<T>(path: string, options: { method?: "GET" | "POST" | "PATCH"; body?: unknown } = {}): Promise<T> {
   const current = session;
   if (current === null) {
     throw new ApiError(401, "UNAUTHORIZED", "Authentication is required.", undefined);
