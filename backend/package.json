@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "provision:c4-admin": "tsx --env-file=.env src/scripts/provision-company-admin.ts --organization-id=h2h001 --confirm-database=ai_call_m1_scratch"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1176.0",

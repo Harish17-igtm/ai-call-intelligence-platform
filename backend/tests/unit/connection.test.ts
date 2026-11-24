@@ -1519,17 +1519,91 @@ describe('pool and module boundaries', () => {
     expect(pool.query).not.toHaveBeenCalled(); // transactions use a dedicated client
   });
 
-  it('keeps the public exports unchanged: no pool, no general query helper, no new error class', () => {
+  it('keeps the public exports to the approved set: no pool, no general query helper, no new error class', () => {
+    // withOrganizationSetupTransaction: owner-approved C4 helper (P4-D), one allowed caller
+    // (tests/unit/provisioning-import-boundary.test.ts).
     expect(Object.keys(connection).sort()).toEqual([
       'DatabaseConfigurationError',
       'PlatformDatabaseNotConfiguredError',
       'TenantContextError',
       'closeDatabasePools',
       'queryLoginAccountRows',
+      'withOrganizationSetupTransaction',
       'withTenantTransaction',
     ]);
   });
 
+});
+
+// ---------------------------------------------------------------------------
+// C4: one-time organization setup transaction (organization context only, no user yet)
+// ---------------------------------------------------------------------------
+
+describe('C4: withOrganizationSetupTransaction', () => {
+  const SET_ORGANIZATION_SETUP_CONTEXT_SQL =
+    "SELECT pg_catalog.set_config('app.current_organization_id', $1, true), " +
+    "pg_catalog.set_config('app.current_user_id', '', true)";
+
+  it('runs BEGIN, the organization-only context, the callback and COMMIT, and returns the result', async () => {
+    const result = await connection.withOrganizationSetupTransaction('FAKE_ORG_A', async (client) => {
+      await client.query('SELECT 1 AS fake_setup_work', ['fake-param']);
+      return { created: true };
+    });
+
+    expect(result).toEqual({ created: true });
+    const client = onlyClient();
+    expect(client.sent).toEqual([
+      { sql: 'BEGIN', params: undefined },
+      { sql: SET_ORGANIZATION_SETUP_CONTEXT_SQL, params: ['FAKE_ORG_A'] },
+      { sql: 'SELECT 1 AS fake_setup_work', params: ['fake-param'] },
+      { sql: 'COMMIT', params: undefined },
+    ]);
+    expect(client.release.mock.calls).toEqual([[false]]);
+    expect(errorLogs()).toEqual([]);
+  });
+
+  it('sets the organization and clears the user id, both transaction-local and schema-qualified', () => {
+    expect(SET_ORGANIZATION_SETUP_CONTEXT_SQL.match(/pg_catalog\.set_config\(/g)).toHaveLength(2);
+    expect(SET_ORGANIZATION_SETUP_CONTEXT_SQL.match(/, true\)/g)).toHaveLength(2);
+    expect(SET_ORGANIZATION_SETUP_CONTEXT_SQL).toContain("'app.current_user_id', ''");
+  });
+
+  it('uses the same application pool and login as withTenantTransaction', async () => {
+    const poolsBefore = fake.state.pools.length;
+
+    await connection.withTenantTransaction(CONTEXT, async () => 'tenant');
+    await connection.withOrganizationSetupTransaction('FAKE_ORG_A', async () => 'setup');
+
+    expect(fake.state.pools).toHaveLength(poolsBefore + 1);
+    expect(latestPool().config).toMatchObject({ user: APP_DB_USER, password: APP_DB_PASSWORD });
+  });
+
+  it('rejects every invalid organization id before creating a pool or acquiring a client', async () => {
+    const poolsBefore = fake.state.pools.length;
+    const invalidIds: unknown[] = ['', ' FAKE_ORG_A', 'FAKE_ORG_A ', 'O'.repeat(51), 'FAKE\u0000ORG', 42, undefined, null];
+
+    for (const organizationId of invalidIds) {
+      await expect(
+        connection.withOrganizationSetupTransaction(organizationId as string, async () => 'unreachable'),
+      ).rejects.toBeInstanceOf(connection.TenantContextError);
+    }
+
+    expect(fake.state.pools).toHaveLength(poolsBefore);
+  });
+
+  it('a callback error is rethrown after ROLLBACK and nothing is committed', async () => {
+    const failure = new Error('fake setup failure');
+
+    await expect(
+      connection.withOrganizationSetupTransaction('FAKE_ORG_A', async () => {
+        throw failure;
+      }),
+    ).rejects.toBe(failure);
+
+    const client = onlyClient();
+    expect(sentSql(client)).toEqual(['BEGIN', SET_ORGANIZATION_SETUP_CONTEXT_SQL, 'ROLLBACK']);
+    expect(sentSql(client)).not.toContain('COMMIT');
+  });
 });
 
 // ---------------------------------------------------------------------------

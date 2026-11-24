@@ -6,7 +6,9 @@
  *  - appPool (private): ordinary application traffic, using ONLY the application login
  *    role (DB_APP_USER, a member of ai_call_app). Row-Level Security always applies.
  *    It is reachable only through withTenantTransaction(), which sets the tenant context,
- *    and through queryLoginAccountRows(), which runs ONLY the fixed pre-login lookup
+ *    through withOrganizationSetupTransaction(), which sets only the organization for the
+ *    one-time C4 first-administrator setup (a single allowed caller), and through
+ *    queryLoginAccountRows(), which runs ONLY the fixed pre-login lookup
  *    (auth_find_login_accounts) without any tenant context.
  *
  *  - platformPool (private): configured ONLY with the platform login role
@@ -119,6 +121,15 @@ export class DatabaseConfigurationError extends Error {
 const SET_TENANT_CONTEXT_SQL =
   "SELECT pg_catalog.set_config('app.current_organization_id', $1, true), " +
   "pg_catalog.set_config('app.current_user_id', $2, true)";
+
+/**
+ * ONE-TIME ORGANIZATION SETUP ONLY (C4 first COMPANY_ADMIN): nobody is signed in yet, so there is
+ * no user id. Sets app.current_organization_id for this transaction and clears
+ * app.current_user_id; both transaction-local and schema-qualified, like SET_TENANT_CONTEXT_SQL.
+ */
+const SET_ORGANIZATION_SETUP_CONTEXT_SQL =
+  "SELECT pg_catalog.set_config('app.current_organization_id', $1, true), " +
+  "pg_catalog.set_config('app.current_user_id', '', true)";
 
 /**
  * The one fixed pre-login statement: the approved SECURITY DEFINER lookup function
@@ -569,6 +580,28 @@ export async function withTenantTransaction<T>(
 ): Promise<T> {
   assertTenantContext(context);
   return runInTransaction(getAppPool(), 'app', SET_TENANT_CONTEXT_SQL, [context.organizationId, context.userId], work);
+}
+
+/**
+ * ONE-TIME ORGANIZATION SETUP ONLY (C4 first COMPANY_ADMIN): nobody is signed in yet, so there is
+ * no user id. Runs `work` in a transaction on the application pool with
+ * app.current_organization_id set to `organizationId` and app.current_user_id cleared, both
+ * transaction-local. Everything else is identical to withTenantTransaction: the same pool, the
+ * same login identity check, the same callback contract, and the result is returned only after
+ * PostgreSQL has confirmed the COMMIT. Row-Level Security applies.
+ *
+ * Only src/scripts/provision-company-admin.ts may use it
+ * (tests/unit/provisioning-import-boundary.test.ts). A malformed organization id is rejected
+ * with TenantContextError before any connection is requested.
+ */
+export async function withOrganizationSetupTransaction<T>(
+  organizationId: string,
+  work: (client: TransactionQueryClient) => Promise<T>,
+): Promise<T> {
+  if (!isValidOrganizationId(organizationId)) {
+    throw new TenantContextError();
+  }
+  return runInTransaction(getAppPool(), 'app', SET_ORGANIZATION_SETUP_CONTEXT_SQL, [organizationId], work);
 }
 
 /**

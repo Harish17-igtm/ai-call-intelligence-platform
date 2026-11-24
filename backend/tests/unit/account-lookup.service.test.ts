@@ -286,6 +286,7 @@ describe('database access', () => {
       'TenantContextError',
       'closeDatabasePools',
       'queryLoginAccountRows',
+      'withOrganizationSetupTransaction',
       'withTenantTransaction',
     ]);
     expect(connection.queryLoginAccountRows.length).toBe(2); // (identifier, organizationCode) only
