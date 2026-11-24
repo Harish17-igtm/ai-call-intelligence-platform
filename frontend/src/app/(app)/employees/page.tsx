@@ -1,0 +1,30 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { Plus, Search, UserRound } from "lucide-react";
+import { employees as mockEmployees } from "@/mocks/data";
+import type { Employee } from "@/types";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, PageTitle } from "@/components/ui/card";
+import { Input, Select } from "@/components/ui/field";
+import { ConfirmationDialog, Modal } from "@/components/ui/modal";
+import { Table, TableRow } from "@/components/ui/table";
+
+export default function EmployeesPage() {
+  const [items] = useState(mockEmployees);
+  const [query, setQuery] = useState("");
+  const [department, setDepartment] = useState("All departments");
+  const [form, setForm] = useState(false);
+  const [editing, setEditing] = useState<Employee | null>(null);
+  const [selected, setSelected] = useState<Employee | null>(null);
+  const [confirmClose, setConfirmClose] = useState(false);
+  const [previewed, setPreviewed] = useState(false);
+  const data = useMemo(() => items.filter((person) => `${person.name} ${person.email} ${person.id}`.toLowerCase().includes(query.toLowerCase()) && (department === "All departments" || department === person.department)), [items, query, department]);
+  function closeForm() { setForm(false); setEditing(null); setPreviewed(false); setConfirmClose(false); }
+  return <><PageTitle title="Employees" description="Manage employee profiles, departments, and managers." action={<Button onClick={() => { setEditing(null); setPreviewed(false); setForm(true); }}><Plus size={17} /> Add employee</Button>} /><Card className="overflow-hidden"><div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row"><label className="relative flex-1"><span className="sr-only">Search employees</span><Search size={17} className="absolute left-3 top-3 text-slate-400" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search name, email, or employee ID" className="min-h-10 w-full rounded-lg border-line pl-9 text-sm" /></label><select aria-label="Filter by department" value={department} onChange={(e) => setDepartment(e.target.value)} className="min-h-10 rounded-lg border-line text-sm"><option>All departments</option><option>Inside Sales</option><option>Customer Growth</option><option>Renewals</option></select></div><Table headers={["Employee", "Department", "Manager", "Status", ""]} minWidth="min-w-[760px]">{data.map((person) => <TableRow key={person.id}><td className="px-5 py-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-blue-50 text-blue-700"><UserRound size={17} /></span><div><p className="font-semibold text-slate-800">{person.name}</p><p className="mt-0.5 text-xs text-slate-500">{person.id} · {person.email}</p></div></div></td><td className="px-5 py-4 text-slate-600">{person.department}</td><td className="px-5 py-4 text-slate-600">{person.manager}</td><td className="px-5 py-4"><Badge tone={person.status === "Active" ? "green" : "neutral"}>{person.status}</Badge></td><td className="px-5 py-4"><button onClick={() => setSelected(person)} className="font-semibold text-brand-700">View / edit</button></td></TableRow>)}</Table>{data.length === 0 && <p className="p-8 text-center text-sm text-slate-500">No employees match those filters.</p>}<div className="border-t border-line px-5 py-3 text-xs text-slate-500">{data.length} employees · Mock data</div></Card>
+    <Modal open={form} title={editing ? "Edit employee" : "Create employee"} description="Enter employee details. This form is a non-persistent UI preview." onClose={() => setConfirmClose(true)}><form className="grid gap-4" onSubmit={(event) => { event.preventDefault(); setPreviewed(true); }}><Input label="Full name" name="name" required defaultValue={editing?.name} placeholder="Employee name" /><Input label="Employee ID" name="employeeId" required defaultValue={editing?.id} placeholder="e.g. EMP-1042" /><Input label="Email" name="email" type="email" required defaultValue={editing?.email} placeholder="name@company.com" /><Select label="Department" name="department" defaultValue={editing?.department ?? ""}><option value="">Select department</option><option>Inside Sales</option><option>Customer Growth</option><option>Renewals</option></Select><Select label="Manager (optional)" name="manager" defaultValue={editing?.manager ?? ""}><option value="">Select manager</option><option>Karthik S.</option><option>Priya M.</option></Select><Select label="Status" name="status" defaultValue={editing?.status ?? "Active"}><option>Active</option><option>Inactive</option></Select>{previewed && <p role="status" className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800">Form preview validated. No employee data was saved.</p>}<div className="flex justify-end gap-2"><Button type="button" variant="secondary" onClick={() => setConfirmClose(true)}>Cancel</Button><Button type="submit">Preview form</Button></div></form></Modal>
+    <Modal open={Boolean(selected)} title={selected?.name ?? "Employee"} description="Employee details · mock data" onClose={() => setSelected(null)}>{selected && <><dl className="grid gap-4 text-sm sm:grid-cols-2">{[["Employee ID", selected.id], ["Email", selected.email], ["Department", selected.department], ["Manager", selected.manager]].map(([key, value]) => <div key={key}><dt className="text-slate-500">{key}</dt><dd className="mt-1 font-medium text-slate-800">{value}</dd></div>)}</dl><div className="mt-5 flex items-center justify-between"><Badge tone={selected.status === "Active" ? "green" : "neutral"}>{selected.status}</Badge><Button variant="secondary" onClick={() => { setEditing(selected); setSelected(null); setForm(true); }}>Edit details</Button></div></>}</Modal>
+    <ConfirmationDialog open={confirmClose} title="Discard form preview?" message="Closing will clear the fields in this preview." confirmLabel="Discard" onCancel={() => setConfirmClose(false)} onConfirm={closeForm} />
+  </>;
+}

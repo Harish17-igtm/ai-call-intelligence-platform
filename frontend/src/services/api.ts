@@ -1,0 +1,154 @@
+import type { Employee, Organization, Recording } from "@/types";
+
+/**
+ * Backend HTTP client (Y4 Stage 4).
+ *
+ * - Base address: NEXT_PUBLIC_API_BASE_URL, for example http://localhost:4000, set in
+ *   frontend/.env.local. It is built into the browser bundle by design and is not a secret.
+ * - Sends and receives JSON. Never sends cookies (credentials: "omit") and never caches.
+ * - Adds "Authorization: Bearer <token>" only when a token is passed in.
+ * - Every failure becomes one of these errors, whose messages are safe to show to users:
+ *   ApiError (the server answered with an error status), NetworkError (the server could not
+ *   be reached or did not answer in time), ApiConfigurationError (the base address is missing
+ *   or invalid), UnexpectedResponseError (the server's answer had an unexpected shape).
+ * - Never logs requests, bodies or tokens.
+ */
+
+const REQUEST_TIMEOUT_MS = 15_000;
+const MAX_SERVER_TEXT_LENGTH = 300;
+
+export class ApiConfigurationError extends Error {
+  constructor() {
+    super("The app is not configured to reach the server.");
+    this.name = "ApiConfigurationError";
+  }
+}
+
+export class NetworkError extends Error {
+  constructor() {
+    super("The server could not be reached.");
+    this.name = "NetworkError";
+  }
+}
+
+export class UnexpectedResponseError extends Error {
+  constructor() {
+    super("The server sent an unexpected response.");
+    this.name = "UnexpectedResponseError";
+  }
+}
+
+/** The server answered with an error status. `code` and `message` come from the server's error body. */
+export class ApiError extends Error {
+  readonly status: number;
+  readonly code: string;
+  readonly requestId: string | undefined;
+
+  constructor(status: number, code: string, message: string, requestId: string | undefined) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+    this.requestId = requestId;
+  }
+}
+
+/** The configured base address without a trailing slash. Throws ApiConfigurationError if unusable. */
+export function getApiBaseUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (raw === undefined || raw.trim() === "") {
+    throw new ApiConfigurationError();
+  }
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    throw new ApiConfigurationError();
+  }
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new ApiConfigurationError();
+  }
+  return `${url.origin}${url.pathname}`.replace(/\/+$/, "");
+}
+
+const shortText = (value: unknown): string | undefined =>
+  typeof value === "string" && value.length > 0 && value.length <= MAX_SERVER_TEXT_LENGTH ? value : undefined;
+
+function toApiError(status: number, payload: unknown): ApiError {
+  const error =
+    typeof payload === "object" && payload !== null && "error" in payload
+      ? (payload as { error: unknown }).error
+      : undefined;
+  const fields = typeof error === "object" && error !== null ? (error as Record<string, unknown>) : {};
+  return new ApiError(
+    status,
+    shortText(fields.code) ?? `HTTP_${status}`,
+    shortText(fields.message) ?? "The request failed.",
+    shortText(fields.requestId),
+  );
+}
+
+export interface ApiRequestOptions {
+  readonly method?: "GET" | "POST";
+  readonly body?: unknown;
+  /** Access token; sent as "Authorization: Bearer <token>". Never put tokens in the path. */
+  readonly token?: string;
+  readonly signal?: AbortSignal;
+}
+
+/**
+ * Sends one request to the backend and returns the parsed JSON body.
+ * `path` must start with "/" (for example "/api/auth/login").
+ */
+export async function apiRequest<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
+  const url = `${getApiBaseUrl()}${path}`;
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (options.body !== undefined) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (options.token !== undefined) {
+    headers.Authorization = `Bearer ${options.token}`;
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      method: options.method ?? "GET",
+      headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      credentials: "omit",
+      cache: "no-store",
+      signal: options.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    });
+  } catch {
+    // Offline, server down, CORS refusal or timeout. The browser's own error is not exposed.
+    throw new NetworkError();
+  }
+
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    payload = undefined;
+  }
+  if (!response.ok) {
+    throw toApiError(response.status, payload);
+  }
+  if (payload === undefined) {
+    throw new UnexpectedResponseError();
+  }
+  return payload as T;
+}
+
+/**
+ * Data endpoints for later stages (organizations, employees, recordings). Not connected yet:
+ * those pages still show mock data until their backend APIs exist.
+ */
+export interface ApiService {
+  listOrganizations(): Promise<Organization[]>;
+  listEmployees(): Promise<Employee[]>;
+  listRecordings(): Promise<Recording[]>;
+}
+
+/** Intentionally unconfigured until the data APIs are built and approved. */
+export const apiService: ApiService | null = null;

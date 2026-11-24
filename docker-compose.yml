@@ -1,0 +1,93 @@
+# ==========================================================
+# AI Call Intelligence Platform — LOCAL DEVELOPMENT services
+#
+# Runs: Redis (job queue) + RustFS (S3-compatible private storage)
+# PostgreSQL is NOT here on purpose: we use the PostgreSQL 18
+# already installed on Windows (port 5432).
+#
+# All values come from the ".env" file in this same folder.
+# Ports are bound to 127.0.0.1 so only THIS computer can reach them.
+# ==========================================================
+
+name: ai-call
+
+services:
+  # ---------- Redis: stores background jobs for BullMQ ----------
+  redis:
+    image: redis:7.4-alpine
+    container_name: ai-call-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --requirepass
+      - ${REDIS_PASSWORD:?REDIS_PASSWORD is missing in .env}
+      - --appendonly # save data to disk so jobs survive restarts
+      - "yes"
+      - --maxmemory-policy # BullMQ REQUIRES "noeviction" (never silently drop jobs)
+      - noeviction
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------- RustFS: private S3-compatible storage for call audio ----------
+  rustfs:
+    image: rustfs/rustfs:1.0.0-beta.8
+    container_name: ai-call-rustfs
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:?S3_ACCESS_KEY is missing in .env}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:?S3_SECRET_KEY is missing in .env}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_REGION: ${S3_REGION:-us-east-1}
+    ports:
+      - "127.0.0.1:${S3_API_PORT:-9000}:9000" # S3 API (used by backend + AI worker)
+      - "127.0.0.1:${S3_CONSOLE_PORT:-9001}:9001" # Web console (for you, in the browser)
+    volumes:
+      - rustfs_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9000"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---------- One-time job: create the PRIVATE audio bucket ----------
+  # Uses the official AWS CLI (same tool style as production AWS S3).
+  # It runs, creates the bucket if it does not exist, then exits.
+  storage-init:
+    image: amazon/aws-cli:2.27.0
+    container_name: ai-call-storage-init
+    depends_on:
+      rustfs:
+        condition: service_healthy
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY}
+      AWS_DEFAULT_REGION: ${S3_REGION:-us-east-1}
+      BUCKET: ${S3_BUCKET:-call-recordings}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        aws configure set default.s3.addressing_style path
+        if aws --endpoint-url http://rustfs:9000 s3api head-bucket --bucket "$$BUCKET" 2>/dev/null; then
+          echo "Bucket '$$BUCKET' already exists."
+        else
+          aws --endpoint-url http://rustfs:9000 s3api create-bucket --bucket "$$BUCKET" && echo "Bucket '$$BUCKET' created (private)."
+        fi
+    restart: "no"
+
+# Named Docker volumes (stored inside Docker, NOT in your OneDrive folder,
+# so OneDrive does not try to sync database/audio files).
+volumes:
+  redis_data:
+  rustfs_data:

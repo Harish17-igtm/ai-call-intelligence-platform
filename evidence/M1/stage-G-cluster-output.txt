@@ -1,0 +1,52 @@
+      database      |   runner    | server_version | pg16_membership_options | set_role_test_privilege | can_read_pg_file_settings 
+--------------------+-------------+----------------+-------------------------+-------------------------+---------------------------
+ ai_call_m1_scratch | m1s_auditor | 18.6           | true                    | SET                     | false
+
+  expected_role   | present | login | superuser | bypassrls | inherit_default | createrole | createdb | replication | connlimit | has_valid_until 
+------------------+---------+-------+-----------+-----------+-----------------+------------+----------+-------------+-----------+-----------------
+ ai_call_app      | t       | f     | f         | f         | t               | f          | f        | f           |        -1 | f
+ ai_call_platform | t       | f     | f         | f         | t               | f          | f        | f           |        -1 | f
+
+ group_role  | member  | member_login | member_superuser | member_bypassrls | member_createrole | admin_option | inherit_option | set_option | note | granted_by 
+-------------+---------+--------------+------------------+------------------+-------------------+--------------+----------------+------------+------+------------
+ ai_call_app | m1s_app | t            | f                | f                | f                 | f            | t              | f          |      | postgres
+
+ group_role | member_of | target_superuser | target_bypassrls | target_createrole | admin_option | inherit_option | set_option | granted_by 
+------------+-----------+------------------+------------------+-------------------+--------------+----------------+------------+------------
+
+ group_name  |     member     | depth |             membership_path              | login | superuser | bypassrls | createrole | replication 
+-------------+----------------+-------+------------------------------------------+-------+-----------+-----------+------------+-------------
+ ai_call_app | m1s_app        |     1 | ai_call_app <- m1s_app                   | t     | f         | f         | f          | f
+ ai_call_app | m1_provisioner |     2 | ai_call_app <- m1s_app <- m1_provisioner | t     | f         | t         | t          | f
+
+ group_name  |     member     | depth | login | superuser | bypassrls | inherits | can_set_role | via_intermediate | admin_option |              effective_access               
+-------------+----------------+-------+-------+-----------+-----------+----------+--------------+------------------+--------------+---------------------------------------------
+ ai_call_app | m1s_app        |     1 | t     | f         | f         | t        | f            | (null)           | f            | INHERIT: privileges used automatically
+ ai_call_app | m1_provisioner |     2 | t     | f         | t         | f        | f            | (null)           | f            | membership only: no privileges, no SET ROLE
+
+ app_member_of_platform | app_inherits_platform | app_can_set_platform | platform_member_of_app | platform_inherits_app 
+------------------------+-----------------------+----------------------+------------------------+-----------------------
+ f                      | f                     | f                    | f                      | f
+
+ applies_to_role | role_can_login | applies_in_database | setting | value 
+-----------------+----------------+---------------------+---------+-------
+
+             name              |      value      | source  
+-------------------------------+-----------------+---------
+ default_transaction_read_only | off             | default
+ row_security                  | on              | default
+ search_path                   | "$user", public | default
+
+ session_app_current_organization_id | session_app_current_user_id 
+-------------------------------------+-----------------------------
+ (not defined)                       | (not defined)
+
+     rolname      | login | superuser | bypassrls | createrole | replication |                  classification                  
+------------------+-------+-----------+-----------+------------+-------------+--------------------------------------------------
+ postgres         | t     | t         | t         | t          | t           | superuser
+ m1_provisioner   | t     | f         | t         | t          | f           | MEMBER OF ai_call_app (see K05, K06, K16, K28)
+ m1s_lookup_owner | f     | f         | t         | f          | f           | UNRELATED to both groups - review (see K17, K19)
+
+ scope | object_kind | owner | object_name 
+-------+-------------+-------+-------------
+

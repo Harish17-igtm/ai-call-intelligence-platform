@@ -1,0 +1,281 @@
+  setExitCode: (code) => {
+      process.exitCode = code;
+    },
+    forceExit: (code) => {
+      process.exit(code);
+    },
+    startForceTimer: (onTimeout, milliseconds) => {
+      const timer = setTimeout(onTimeout, milliseconds);
+      timer.unref();
+      return () => {
+        clearTimeout(timer);
+      };
+    },
+    describeError: safeErrorSummary,
+    logger,
+    timeoutMs: SHUTDOWN_TIMEOUT_MS,
+  });
+
+  // A listen failure (for example EADDRINUSE) or a server-level failure: there is nothing
+  // to drain gracefully, so log once and end the process with a nonzero code.
+  server.on('error', (error) => {
+    if (!shutdownController.claimFailure()) {
+      return;
+    }
+    logger.fatal(
+      { error: safeErrorSummary(error), port: env.port },
+      'The API server could not start or stopped unexpectedly',
+    );
+    exitWithFailure();
+  });
+
+  server.listen(env.port, () => {
+    logger.info({ port: env.port, environment: env.nodeEnv }, 'API server started');
+  });
+
+  // process.on, not once: a second signal must reach the controller, which then forces the exit.
+  process.on('SIGTERM', () => {
+    shutdownController.handleSignal('SIGTERM');
+  });
+  process.on('SIGINT', () => {
+    shutdownController.handleSignal('SIGINT');
+  });
+  process.on('unhandledRejection', (reason: unknown) => {
+    logger.fatal({ error: safeErrorSummary(reason) }, 'Unhandled promise rejection');
+    void shutdownController.shutdown('unhandledRejection', 1);
+  });
+  process.on('uncaughtException', (error) => {
+    logger.fatal({ error: safeErrorSummary(error) }, 'Uncaught exception');
+    void shutdownController.shutdown('uncaughtException', 1);
+  });
+}
+
+main().catch((error: unknown) => {
+  // Last-resort guard. The logger may not exist, so only the error type and code are
+  // printed: never the message, stack trace, environment values or configuration.
+  console.error(`Startup failed: the API server could not be started (${describeSafely(error)}).`);
+  exitWithFailure();
+});
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call\backend> Get-Content .env | ForEach-Object {
+>>     if ($_ -match '^\s*([A-Z][A-Z0-9_]*)\s*=') {
+>>         $matches[1]
+>>     }
+>> }
+NODE_ENV
+PORT
+CORS_ORIGIN
+JWT_SECRET
+JWT_ACCESS_EXPIRES_IN
+JWT_REFRESH_EXPIRES_IN
+DB_HOST
+DB_PORT
+DB_NAME
+DB_SSL
+DB_POOL_MAX
+DB_APP_USER
+DB_APP_PASSWORD
+DB_PLATFORM_USER
+DB_PLATFORM_PASSWORD
+S3_ENDPOINT
+S3_REGION
+S3_BUCKET
+S3_FORCE_PATH_STYLE
+S3_ACCESS_KEY
+S3_SECRET_KEY
+REDIS_HOST
+REDIS_PORT
+REDIS_PASSWORD
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call\backend> Get-ChildItem Env: |
+>>     Where-Object { $_.Name -match '^(DB_|DATABASE_|PG)' } |
+>>     Select-Object -ExpandProperty Name
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call\backend> 
+ *  History restored 
+
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> 
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> (Get-FileHash -Algorithm SHA256 "C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-integration-harness.mjs").Hash
+B7C905045494D25F9807B55B64CF84075C4B1B995C9165FDDC967A6AC2AF191D
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Remove-Item Env:NODE_OPTIONS -ErrorAction SilentlyContinue
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> node "C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-integration-harness.mjs"
+G3 identity integration harness v2 (2026-11-23; F1 rollback, F2 password window, F3 evidence)  -  mode: live
+Evidence file: C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-evidence-live-2026-11-23T14-29-42-142Z.json
+
+=== Preflight (no database access) ===
+  Node v24.22.1; no --env-file, debugger, preload, loader or dump option; 6 compiled backend modules present and up to date.
+  Target (fixed in the harness): ai_call_m1_scratch as m1s_app on localhost:5432, ssl=false, pool max 1.
+
+=== Password ===
+  The password for m1s_app is read with hidden input and kept only in this process's memory.
+  Password for PostgreSQL login m1s_app (typing is hidden; press Enter): 
+
+=== Isolated process environment ===
+  Removed from this process's environment (names only): none
+  Set for this process only: NODE_ENV=test, fixed DB_* target, unused CORS/S3 placeholders.
+  Exposure note: the password now exists in this process's environment only during the synchronous
+  getEnvironment() call (milliseconds) and is deleted in a finally block right after it.
+  DB_APP_PASSWORD removed from the process environment after the call: true
+  Backend configuration resolved by getEnvironment(): database=ai_call_m1_scratch, user=m1s_app, host=localhost, port=5432, ssl=false, poolMax=1, platform=none.
+  Scratch database positively identified by configuration (connection not yet opened).
+  Real backend modules loaded from backend/dist (no pool exists yet; importing opens no connection).
+
+=== G3-T1 / G3-T2  first connection through the real application pool ===
+  Calling withTenantTransaction() with a synthetic, transaction-local tenant context. The callback reads only
+  session and catalog information, then throws a private marker so the real helper ROLLS BACK (never commits).
+  [PASS] G3-T1  PostgreSQL connection through the backend application pool succeeded
+  [PASS] G3-T1  withTenantTransaction rejected with the private marker (matched by identity), so the helper never reached COMMIT
+  [PASS] G3-T1  connected server positively identified as the scratch database -> database=ai_call_m1_scratch port=5432 server_version_num=180006 lookup owner=m1s_lookup_owner
+  [PASS] G3-T1  session_user is m1s_app -> m1s_app
+  [PASS] G3-T1  current_user is m1s_app -> m1s_app
+  [PASS] G3-T1  connection belongs to the backend application pool (application_name) -> ai-call-api
+  [PASS] G3-T1  tenant context was applied transaction-locally inside withTenantTransaction -> true
+  [PASS] G3-T1  the real onConnect hook ran the identity check on this connection before the transaction, and the transaction was rolled back -> backend pid 4868: identity -> begin -> tenant-context -> harness:fingerprint -> rollback
+  [PASS] G3-T1  PostgreSQL confirmed the ROLLBACK (command tag ROLLBACK); no COMMIT was sent -> ok, ROLLBACK
+  [NOTE] G3-T1  Withholding a connection whose identity check FAILS cannot be shown at runtime with a valid login and no role change; it is covered by unit tests (G3-T4u) and by pg-pool 3.14.0 index.js L288-304.
+  [PASS] G3-T2  onConnect sent the exact exported LOGIN_IDENTITY_SQL (string identity) once per physical connection -> 1 identity statement(s) on 1 connection(s)
+  [PASS] G3-T2  with the bounded query_timeout from the source -> 5000 ms
+  [PASS] G3-T2  PostgreSQL answered the identity statement
+  [PASS] G3-T2  exactly one row with exactly the 27 expected columns -> 1 row, 27 columns
+    column                          actual   required (APP_LOGIN_EXPECTATION)
+    session_user_name               m1s_app  m1s_app
+    current_user_is_session_user    true     true
+    can_login                       true     true
+    superuser                       false    false
+    bypassrls                       false    false
+    createrole                      false    false
+    createdb                        false    false
+    replication                     false    false
+    app_group_exists                true     true
+    platform_group_exists           true     true
+    inherits_app_group              true     true
+    member_of_app_group             true     (not evaluated)
+    inherits_platform_group         false    (not evaluated)
+    member_of_platform_group        false    false
+    reaches_privileged_role         false    false
+    holds_admin_option              false    false
+    owns_database                   false    false
+    owns_schema                     false    false
+    owns_relation                   false    false
+    owns_function                   false    false
+    lookup_function_exists          true     true
+    can_execute_lookup              true     true
+    can_grant_lookup                false    false
+    has_direct_grants               false    false
+    can_create_objects              false    false
+    can_delete                      false    false
+    can_truncate                    false    false
+  [PASS] G3-T2  evaluateLoginIdentity(row, m1s_app, APP_LOGIN_EXPECTATION) returns no failure -> []
+
+=== G3-T3  real pre-login lookup with a synthetic nonexistent identifier ===
+  Identifier: g3-probe-afa22851-311e-4853-a8ac-e9e94c42c383@example.invalid   organization code: G3-PROBE-NO-SUCH-ORG
+  [PASS] G3-T3  queryLoginAccountRows(identifier, organization code) returns zero rows, no error -> 0 rows
+  [PASS] G3-T3  queryLoginAccountRows(identifier, null) returns zero rows, no error -> 0 rows
+  [PASS] G3-T3  findLoginAccounts() returns { kind: 'none' } -> none
+  [PASS] G3-T3  only the fixed lookup statement was sent: no BEGIN, no set_config (no tenant context) -> login-lookup, login-lookup, login-lookup
+  [PASS] G3-T3  the lookup used the already verified pool connection (no second identity check needed) -> backend pid(s) 4868
+  [PASS] G3-T1  after the rollback the connection was released normally and reused by the next pool operation (same backend PID, no new identity check) -> identity checks on the pool: 1
+
+=== G3-T5  closing the real pools ===
+  [PASS] G3-T5  closeDatabasePools() resolved
+  [PASS] G3-T5  database access is refused after closing (DatabaseUnavailableError) -> DatabaseUnavailableError
+  [PASS] G3-T5  the lookup service shares the same closed connection module -> AccountLookupUnavailableError
+  [PASS] G3-T5  nothing was sent to PostgreSQL after closing -> 0 statement(s)
+
+=== Verification connection (m1s_app, separate from the backend pool) ===
+  Verification connection: ai_call_m1_scratch as m1s_app, backend pid 71180.
+  [PASS] G3-T5  the pool backend session(s) no longer exist in pg_stat_activity -> pid(s) 4868: 0 remaining
+  [PASS] G3-T5  no session of m1s_app with application_name 'ai-call-api' remains -> 0
+  [NOTE] G3-T5  other m1s_app sessions not opened by this harness (for example your own psql): 0
+
+=== G3-T4i  real-PostgreSQL rejection by the real identity checker ===
+  The same exported checkLoginIdentity() and LOGIN_IDENTITY_SQL, on the verification connection.
+  [PASS] G3-T2  cross-check on a second, independent connection: checkLoginIdentity(m1s_app, APP) returns no failure -> []
+  [PASS] G3-T4i  m1s_app is REJECTED under PLATFORM_LOGIN_EXPECTATION -> ["bypassrls","member_of_app_group","inherits_platform_group","can_execute_lookup"]
+  [NOTE] G3-T4i  failure codes equal the expected set for an application login (bypassrls, member_of_app_group, inherits_platform_group, can_execute_lookup): true
+  [PASS] G3-T4i  a login that is not the configured user is REJECTED with session_user_mismatch -> ["session_user_mismatch"]
+  [NOTE] G3-T4i  session_user_mismatch is the only failure (no other identity problem): true
+  Verification connection closed.
+
+=== Summary ===
+  PASS     G3-T1   Application pool connection through the real backend (withTenantTransaction -> appPool -> onConnect), rolled back
+  PASS     G3-T2   Exact LOGIN_IDENTITY_SQL sent by the real onConnect hook, evaluated with the real APP_LOGIN_EXPECTATION
+  PASS     G3-T3   Real queryLoginAccountRows() and findLoginAccounts() with a synthetic nonexistent identifier
+  PASS     G3-T4i  Real-PostgreSQL rejection by the real identity checker (verification connection, not the pool path)
+  PASS     G3-T5   Real closeDatabasePools(), no remaining PostgreSQL sessions, natural process exit
+  (G3-T4u unit-level rejection tests and G3-T6 regression are run separately with npm test / typecheck / build.)
+
+Active resources after cleanup: TTYWrap, TTYWrap (terminal/pipe handles of this process are expected; a database connection would appear as TCPSocketWrap)
+  [PASS] G3-T5  no TCP/TLS socket handle remains in this process after cleanup -> none
+Evidence: C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-evidence-live-2026-11-23T14-29-42-142Z.json
+  [PASS] G3-T5  Node.js process exited naturally (no lingering handles), exit code 0
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-evidence-live-2026-11-23T14-29-42-142Z.json
+C:\Users\HARISH : The term 'C:\Users\HARISH' is not recognized as the name of 
+a cmdlet, function, script file, or operable program. Check the spelling of 
+the name, or if a path was included, verify that the path is correct and try 
+again.
+At line:1 char:1
++ C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479 ...
++ ~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\HARISH:String) [], Com 
+   mandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> notepad "C:\Users\HARISH R\AppData\Local\Temp\claude\030922d14e532fbd\f4347479-6792-4d1f-9d29-cff99641c2b2\scratchpad\g3\g3-evidence-live-2026-11-23T14-29-42-142Z.json"
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Set-Location "C:\Users\HARISH R\OneDrive\Desktop\Ai-call"
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Get-Location
+
+Path                                      
+----                                      
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call
+
+
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Get-ChildItem -Path . -Recurse -File -ErrorAction SilentlyContinue |
+>> Where-Object {
+>>     $_.Name -match "catalog|M1|scratch|validation"
+>> } |
+>> Select-Object FullName, Length, LastWriteTime
+
+FullName                                                                       
+--------                                                                       
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\backend\node_modules\zod\src\v3\t...
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\backend\node_modules\zod\src\v4\c...
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1R_catalog_checks.sql     
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1R_dd04_scratch_setup.sql 
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1R_preflight.sql          
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1R_provision_scratch_ro...
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1R_runtime_checks.sql     
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1_cluster_role_inspecti...
+C:\Users\HARISH R\OneDrive\Desktop\Ai-call\database\M1_verify.sql              
+
+
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Test-Path ".\database\M1R_catalog_checks.sql"
+True
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Get-FileHash ".\database\M1R_catalog_checks.sql" -Algorithm SHA256
+
+Algorithm       Hash                                                           
+---------       ----                                                           
+SHA256          60122279896205F25B1F9F8C6934BDABF898E44FC787C0343C766B172A69...
+
+
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> Test-Path "C:\Program Files\PostgreSQL\18\bin\psql.exe"
+True
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> & "C:\Program Files\PostgreSQL\18\bin\psql.exe" --version
+psql (PostgreSQL) 18.6
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> $h = Get-FileHash ".\database\M1R_catalog_checks.sql" -Algorithm SHA256
+>> $h.Hash
+60122279896205F25B1F9F8C6934BDABF898E44FC787C0343C766B172A69208B
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> ^C
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> New-Item -ItemType Directory -Force -Path ".\evidence\M1"
+
+
+    Directory: C:\Users\HARISH R\OneDrive\Desktop\Ai-call\evidence
+
+
+Mode                 LastWriteTime         Length Name                         
+----                 -------------         ------ ----                         
+d-----        23-11-2026     20:40                M1                           
+
+
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> notepad ".\evidence\M1\stage-E-final-catalog-output.txt"
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> notepad "C:\Users\HARISH R\OneDrive\Desktop\Ai-call\evidence\M1\stage-E-final-catalog-output.txt"
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> notepad "C:\Users\HARISH R\OneDrive\Desktop\Ai-call\evidence\M1\stage-E-final-catalog-output.txt"
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> ^C
+PS C:\Users\HARISH R\OneDrive\Desktop\Ai-call> 

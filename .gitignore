@@ -1,0 +1,45 @@
+# ===== Secrets (NEVER commit these) =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ===== Dependencies =====
+node_modules/
+
+# ===== Build output =====
+dist/
+build/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+
+# ===== Local data / uploads (audio must never be committed) =====
+uploads/
+tmp/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+
+# ===== Database dumps / backups =====
+*.sql.gz
+*.dump
+infrastructure/backup/output/
+
+# ===== OS / Editor =====
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/

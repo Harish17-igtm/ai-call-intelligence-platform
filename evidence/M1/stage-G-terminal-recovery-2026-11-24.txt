@@ -1,0 +1,19 @@
+$path = "evidence\M1\stage-G-terminal-recovery-2026-11-24.txt"
+
+if (Test-Path $path) {
+    throw "File already exists. Nothing was overwritten."
+}
+
+$content = Get-Clipboard -Raw
+
+if ([string]::IsNullOrWhiteSpace($content)) {
+    throw "Clipboard is empty. Copy the Stage G terminal output again."
+}
+
+[System.IO.File]::WriteAllText(
+    (Join-Path (Get-Location) $path),
+    $content,
+    [System.Text.UTF8Encoding]::new($false)
+)
+
+Get-Item $path | Select-Object Name, Length, LastWriteTime
