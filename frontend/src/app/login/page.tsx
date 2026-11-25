@@ -109,7 +109,7 @@ export default function LoginPage() {
             <Headphones size={26} />
           </div>
           <h1 className="mt-5 text-2xl font-bold text-ink">Welcome back</h1>
-          <p className="mt-2 text-sm text-slate-500">Sign in to Call Intelligence</p>
+          <p className="mt-2 text-sm text-slate-500">Sign in to AI Call Intelligence</p>
         </div>
         <section className="rounded-2xl border border-line bg-white p-6 shadow-soft sm:p-8">
           <form className="space-y-5" onSubmit={submit} noValidate>
@@ -173,7 +173,7 @@ export default function LoginPage() {
             Your session is kept only in this browser tab. Refreshing or closing the tab signs you out.
           </p>
         </section>
-        <p className="mt-6 text-center text-xs text-slate-400">© 2026 Durozen Technologies Pvt. Ltd.</p>
+        <p className="mt-6 text-center text-xs text-slate-400">© 2026 AI Call Intelligence</p>
       </div>
     </main>
   );

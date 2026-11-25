@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Call Intelligence | Durozen",
+  title: "AI Call Intelligence",
   description: "AI Call Intelligence Platform",
 };
 
