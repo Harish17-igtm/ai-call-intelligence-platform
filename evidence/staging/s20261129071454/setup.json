@@ -1,0 +1,108 @@
+{
+ "runId": "s20261129071454",
+ "ok": true,
+ "finished": "2026-11-29T07:14:59.669Z",
+ "steps": [
+  {
+   "step": "docker volume and PostgreSQL 18 container",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "roles",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "database",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "migrations 001-014 (m1s_migrator)",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "migration 015 (m1s_migrator)",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "migrations 016 and 017 (staging instance administrator)",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "reference rows: the four roles",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "login lookup function ownership",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "pre-check: 018 and 019 not applied yet",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "migration 018 (m1s_migrator) sha256 2edef664b4bc",
+   "ok": true,
+   "detail": "skipped (already done)"
+  },
+  {
+   "step": "verify 018: identity helpers",
+   "ok": true,
+   "detail": "SECURITY INVOKER, EXECUTE only for the two groups (PUBLIC revoked)"
+  },
+  {
+   "step": "migration 019 (m1s_migrator) sha256 859e0309c48b",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "verify 019: least-privilege grants",
+   "ok": true,
+   "detail": "password_hash/phone unreadable, only status updatable on users, no delete, no recording write"
+  },
+  {
+   "step": "D8 platform login (staging instance administrator)",
+   "ok": true,
+   "detail": "valid until 2027-02-27"
+  },
+  {
+   "step": "D8 verification P01-P13 and Z99",
+   "ok": true,
+   "detail": "14 of 14 PASS"
+  },
+  {
+   "step": "initial Super Admin and demo tenant admin",
+   "ok": true,
+   "detail": "one Super Admin, one demo organization with one company admin"
+  },
+  {
+   "step": "Redis container",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "secrets written (protected folder, not printed)",
+   "ok": true,
+   "detail": "staging.env, credentials.txt, pgpass.conf"
+  }
+ ],
+ "target": {
+  "database": "ai_call_staging",
+  "postgresContainer": "aicall-staging-pg",
+  "redisContainer": "aicall-staging-redis",
+  "ports": {
+   "postgres": 56500,
+   "redis": 56501,
+   "api": 4010,
+   "web": 3010
+  }
+ }
+}

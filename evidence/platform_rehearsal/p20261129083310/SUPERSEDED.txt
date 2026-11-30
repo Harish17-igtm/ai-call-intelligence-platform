@@ -1,0 +1,1 @@
+SUPERSEDED: this run found a real bug in migration 020 (the case-insensitive duplicate check could not see other organizations under forced row-level security, so a lower-case duplicate code was accepted) plus one wrong expectation in a new test. Fixed with the unique index uq_organizations_code_lower. Not final evidence. Final run: p20261129083620.

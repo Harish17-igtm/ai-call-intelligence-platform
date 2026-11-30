@@ -1,0 +1,2 @@
+ALTER TABLE public.call_recordings DROP CONSTRAINT chk_call_recordings_upload_failure_reason;
+ALTER TABLE public.call_recordings ADD CONSTRAINT chk_call_recordings_upload_failure_reason CHECK (true);

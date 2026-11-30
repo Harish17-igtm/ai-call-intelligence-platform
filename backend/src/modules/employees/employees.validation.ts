@@ -10,12 +10,13 @@
  * - designation: 1..100 characters (N4; VARCHAR(100));
  * - password: at least 12 characters, at most 1024 bytes (D2-5, the same rule as C4 P4-C);
  * - role: EMPLOYEE or MANAGER only (this API never creates COMPANY_ADMIN or SUPER_ADMIN);
- * - ids: positive whole numbers written as text, as the API returns them;
+ * - ids: department ids are positive whole numbers written as text; employee ids (managerEmployeeId)
+ *   are UUIDs, lower-cased, as the API returns them;
  * - joining date: a real calendar date written YYYY-MM-DD, between 1900 and 2100.
  * Role, email, employee code, password and status cannot be changed by PATCH (D2-3, D2-4).
  */
 import { z } from 'zod';
-import { isValidUserId } from '../../common/tenant-identifiers.js';
+import { isValidEmployeeId, isValidUserId } from '../../common/tenant-identifiers.js';
 import { MAX_PASSWORD_BYTES } from '../auth/password.service.js';
 
 export const FULL_NAME_MAX_LENGTH = 150;
@@ -37,8 +38,11 @@ const trimmedText = (max: number) =>
     .max(max)
     .refine((value) => value.isWellFormed() && !CONTROL_CHARACTER.test(value));
 
-/** A positive BIGINT written in decimal without sign or leading zeros (the same rule as user ids). */
+/** A positive BIGINT written in decimal without sign or leading zeros (the same rule as user ids); departments. */
 export const isPositiveId = (value: unknown): value is string => isValidUserId(value);
+
+/** An employee id: a UUID (migration 017). Used for the route parameter and for managerEmployeeId. */
+export const isEmployeeId = (value: unknown): value is string => isValidEmployeeId(value);
 
 export function isValidEmail(value: string): boolean {
   if (value.length === 0 || value.length > EMAIL_MAX_LENGTH || !PRINTABLE_ASCII_WITHOUT_SPACE.test(value)) {
@@ -68,6 +72,11 @@ export function isAcceptablePassword(value: string): boolean {
 }
 
 const positiveId = z.string().refine((value) => isPositiveId(value));
+/** Lower-cased so the same employee always has one spelling. */
+const employeeId = z
+  .string()
+  .refine((value) => isEmployeeId(value))
+  .transform((value) => value.toLowerCase());
 const isoDate = z.string().refine((value) => isValidIsoDate(value));
 const email = z.string().trim().toLowerCase().refine((value) => isValidEmail(value));
 const employeeCode = z
@@ -87,7 +96,7 @@ export const createEmployeeSchema = z.strictObject({
   password,
   roleCode: z.enum(EMPLOYEE_ROLE_CODES),
   departmentId: positiveId.nullable().optional(),
-  managerEmployeeId: positiveId.nullable().optional(),
+  managerEmployeeId: employeeId.nullable().optional(),
   designation: trimmedText(DESIGNATION_MAX_LENGTH).nullable().optional(),
   joiningDate: isoDate.nullable().optional(),
 });
@@ -97,7 +106,7 @@ export const updateEmployeeSchema = z
   .strictObject({
     fullName: trimmedText(FULL_NAME_MAX_LENGTH).optional(),
     departmentId: positiveId.nullable().optional(),
-    managerEmployeeId: positiveId.nullable().optional(),
+    managerEmployeeId: employeeId.nullable().optional(),
     designation: trimmedText(DESIGNATION_MAX_LENGTH).nullable().optional(),
     joiningDate: isoDate.nullable().optional(),
   })

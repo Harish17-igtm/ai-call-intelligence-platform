@@ -1,0 +1,1 @@
+TEST RUN of the validator against a SYNTHETIC fixture. Not real-source evidence.

@@ -1,0 +1,1 @@
+TEST RUN of the validator against a SYNTHETIC fixture database (60 empty tables in a throwaway container). Not evidence about ai_call_m1_scratch. sfx1/sfx2 additionally failed because of validator defects that were then fixed.

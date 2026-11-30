@@ -1,0 +1,12 @@
+{
+ "statuses": [
+  403,
+  403,
+  403
+ ],
+ "codes": [
+  "PASSWORD_CHANGE_REQUIRED",
+  "PASSWORD_CHANGE_REQUIRED",
+  "PASSWORD_CHANGE_REQUIRED"
+ ]
+}

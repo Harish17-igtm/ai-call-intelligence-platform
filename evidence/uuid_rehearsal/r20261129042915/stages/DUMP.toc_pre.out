@@ -1,0 +1,54 @@
+;
+; Archive created at 2026-11-29 09:59:25
+;     dbname: dump_src
+;     TOC Entries: 219
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)
+;     Dumped by pg_dump version: 18.6
+;
+;
+; Selected TOC Entries:
+;
+252; 1255 16914 FUNCTION public app_current_organization_id() m1s_migrator
+253; 1255 16915 FUNCTION public app_current_user_id() m1s_migrator
+250; 1255 16787 FUNCTION public audit_logs_prevent_modification() m1s_migrator
+269; 1255 16980 FUNCTION public audit_logs_validate_actor() m1s_migrator
+265; 1255 16942 FUNCTION public auth_find_login_accounts(text, text) m1s_migrator
+268; 1255 17014 FUNCTION public call_recordings_sync_employee_link() postgres
+267; 1255 17012 FUNCTION public employees_protect_uuid() postgres
+270; 1255 17013 FUNCTION public employees_sync_manager_link() postgres
+251; 1255 16968 FUNCTION public set_updated_at() m1s_migrator
+266; 1255 16943 FUNCTION public users_enforce_role_rules() m1s_migrator
+241; 1259 16755 TABLE public audit_logs m1s_migrator
+240; 1259 16754 SEQUENCE public audit_logs_audit_log_id_seq m1s_migrator
+234; 1259 16593 TABLE public call_categories m1s_migrator
+233; 1259 16592 SEQUENCE public call_categories_category_id_seq m1s_migrator
+238; 1259 16649 TABLE public call_recordings m1s_migrator
+237; 1259 16648 SEQUENCE public call_recordings_recording_id_seq m1s_migrator
+230; 1259 16518 TABLE public departments m1s_migrator
+229; 1259 16517 SEQUENCE public departments_department_id_seq m1s_migrator
+232; 1259 16547 TABLE public employees m1s_migrator
+231; 1259 16546 SEQUENCE public employees_employee_id_seq m1s_migrator
+243; 1259 16791 TABLE public notifications m1s_migrator
+242; 1259 16790 SEQUENCE public notifications_notification_id_seq m1s_migrator
+247; 1259 16848 TABLE public organization_subscriptions m1s_migrator
+246; 1259 16847 SEQUENCE public organization_subscriptions_subscription_id_seq m1s_migrator
+221; 1259 16398 TABLE public organizations m1s_migrator
+225; 1259 16442 TABLE public permissions m1s_migrator
+224; 1259 16441 SEQUENCE public permissions_permission_id_seq m1s_migrator
+236; 1259 16621 TABLE public product_services m1s_migrator
+235; 1259 16620 SEQUENCE public product_services_product_service_id_seq m1s_migrator
+239; 1259 16728 TABLE public recording_metadata m1s_migrator
+226; 1259 16458 TABLE public role_permissions m1s_migrator
+223; 1259 16423 TABLE public roles m1s_migrator
+222; 1259 16422 SEQUENCE public roles_role_id_seq m1s_migrator
+245; 1259 16824 TABLE public subscription_plans m1s_migrator
+244; 1259 16823 SEQUENCE public subscription_plans_plan_id_seq m1s_migrator
+249; 1259 16879 TABLE public usage_logs m1s_migrator
+248; 1259 16878 SEQUENCE public usage_logs_usage_log_id_seq m1s_migrator
+228; 1259 16479 TABLE public users m1s_migrator
+227; 1259 16478 SEQUENCE public users_user_id_seq m1s_migrator

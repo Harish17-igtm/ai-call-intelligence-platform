@@ -115,6 +115,23 @@ const environmentSchema = z
 
     // Authentication
     JWT_SECRET: requiredText(32),
+    // Platform authentication is optional until the platform auth core is enabled.
+    PLATFORM_JWT_SECRET: z.preprocess(
+      blankToUndefined,
+      z
+        .string()
+        .min(32, 'must be at least 32 characters')
+        .refine((value) => !PLACEHOLDER_PATTERN.test(value), 'still contains a CHANGE_ME placeholder')
+        .optional(),
+    ),
+    PLATFORM_RATE_LIMIT_HMAC_SECRET: z.preprocess(
+      blankToUndefined,
+      z
+        .string()
+        .min(32, 'must be at least 32 characters')
+        .refine((value) => !PLACEHOLDER_PATTERN.test(value), 'still contains a CHANGE_ME placeholder')
+        .optional(),
+    ),
     JWT_ACCESS_EXPIRES_IN: duration('15m'),
     JWT_REFRESH_EXPIRES_IN: duration('7d'),
 
@@ -123,6 +140,10 @@ const environmentSchema = z
     DB_PORT: portNumber(5432),
     DB_NAME: requiredText(),
     DB_SSL: booleanFlag(false),
+
+    // Tenant access rule: when "true", an organization that has NEVER had a subscription is blocked as well. Default "false", so organizations that
+    // predate subscriptions keep working; an expired or cancelled subscription is blocked regardless of this flag.
+    TENANT_REQUIRE_SUBSCRIPTION: booleanFlag(false),
     DB_POOL_MAX: z.preprocess(
       blankToUndefined,
       z.coerce.number('must be a number').int('must be a whole number').min(1).max(100).default(10),
@@ -134,6 +155,9 @@ const environmentSchema = z
 
     // Object storage: local RustFS now, AWS S3 later. The bucket must stay private.
     S3_ENDPOINT: z.preprocess(blankToUndefined, httpUrl(false).optional()),
+    // Optional: the address a BROWSER can reach, used only to sign playback links. Needed when the API runs in Docker and reaches the
+    // storage by its container name (S3_ENDPOINT) while the browser must use the published address. Unset = S3_ENDPOINT is used.
+    S3_PUBLIC_ENDPOINT: z.preprocess(blankToUndefined, httpUrl(false).optional()),
     S3_REGION: z.preprocess(blankToUndefined, z.string().default('us-east-1')),
     S3_BUCKET: requiredText(3),
     S3_FORCE_PATH_STYLE: z.preprocess(blankToUndefined, z.enum(['true', 'false'], 'must be "true" or "false"').optional()),
@@ -175,6 +199,33 @@ const environmentSchema = z
     }
     if (platformUser !== undefined && platformUser === appUser) {
       issue('DB_PLATFORM_USER', 'must be a different login role from DB_APP_USER');
+    }
+    if (
+      typeof values.PLATFORM_JWT_SECRET === 'string' &&
+      typeof values.JWT_SECRET === 'string' &&
+      values.PLATFORM_JWT_SECRET === values.JWT_SECRET
+    ) {
+      issue('PLATFORM_JWT_SECRET', 'must be different from JWT_SECRET');
+    }
+    if (
+      typeof values.PLATFORM_RATE_LIMIT_HMAC_SECRET === 'string' &&
+      typeof values.JWT_SECRET === 'string' &&
+      values.PLATFORM_RATE_LIMIT_HMAC_SECRET === values.JWT_SECRET
+    ) {
+      issue('PLATFORM_RATE_LIMIT_HMAC_SECRET', 'must be different from JWT_SECRET');
+    }
+    if (
+      typeof values.PLATFORM_RATE_LIMIT_HMAC_SECRET === 'string' &&
+      typeof values.PLATFORM_JWT_SECRET === 'string' &&
+      values.PLATFORM_RATE_LIMIT_HMAC_SECRET === values.PLATFORM_JWT_SECRET
+    ) {
+      issue('PLATFORM_RATE_LIMIT_HMAC_SECRET', 'must be different from PLATFORM_JWT_SECRET');
+    }
+    if (values.NODE_ENV === 'production' && values.PLATFORM_RATE_LIMIT_HMAC_SECRET === undefined) {
+      issue(
+        'PLATFORM_RATE_LIMIT_HMAC_SECRET',
+        'is required in production',
+      );
     }
 
     // Storage keys: never an incomplete pair. A custom endpoint (RustFS) always needs both;
@@ -220,6 +271,16 @@ const environmentSchema = z
     ) {
       issue('S3_ENDPOINT', 'must use https in production');
     }
+    if (
+      values.NODE_ENV === 'production' &&
+      typeof values.S3_PUBLIC_ENDPOINT === 'string' &&
+      !values.S3_PUBLIC_ENDPOINT.startsWith('https://')
+    ) {
+      issue('S3_PUBLIC_ENDPOINT', 'must use https in production');
+    }
+    if (values.S3_PUBLIC_ENDPOINT !== undefined && values.S3_ENDPOINT === undefined) {
+      issue('S3_PUBLIC_ENDPOINT', 'is only meaningful together with S3_ENDPOINT');
+    }
   })
   .transform((values) => ({
     nodeEnv: values.NODE_ENV,
@@ -228,11 +289,14 @@ const environmentSchema = z
     corsOrigin: values.CORS_ORIGIN,
     auth: {
       jwtSecret: values.JWT_SECRET,
+      platformJwtSecret: values.PLATFORM_JWT_SECRET,
+      platformRateLimitHmacSecret: values.PLATFORM_RATE_LIMIT_HMAC_SECRET,
       accessTokenExpiresIn: values.JWT_ACCESS_EXPIRES_IN.text,
       accessTokenTtlSeconds: values.JWT_ACCESS_EXPIRES_IN.seconds,
       refreshTokenExpiresIn: values.JWT_REFRESH_EXPIRES_IN.text,
       refreshTokenTtlSeconds: values.JWT_REFRESH_EXPIRES_IN.seconds,
     },
+    tenantAccess: { requireSubscription: values.TENANT_REQUIRE_SUBSCRIPTION },
     database: {
       host: values.DB_HOST,
       port: values.DB_PORT,
@@ -247,6 +311,7 @@ const environmentSchema = z
     },
     storage: {
       endpoint: values.S3_ENDPOINT ?? null,
+      publicEndpoint: values.S3_PUBLIC_ENDPOINT ?? null,
       region: values.S3_REGION,
       bucket: values.S3_BUCKET,
       // RustFS (custom endpoint) needs path-style URLs; AWS S3 does not.

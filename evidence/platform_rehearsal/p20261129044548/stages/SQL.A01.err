@@ -1,0 +1,2 @@
+psql: error: connection to server at "127.0.0.1", port 56433 failed: FATAL:  password authentication failed for user "m1s_platform"
+password retrieved from file "C:\ai-call-verify\p20261129044548\pgpass.conf"

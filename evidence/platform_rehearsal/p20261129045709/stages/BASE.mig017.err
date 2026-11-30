@@ -1,0 +1,8 @@
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [employees count changed]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [recordings count changed]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [manager link count changed]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [manager pair mismatch]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [recording pair mismatch]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [duplicate employee UUIDs]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [cross-organization manager or recording]: 0
+psql:C:/Ai-call/database/migrations/017_employee_uuid_cutover.sql:354: NOTICE:  proof [employee managing themselves]: 0

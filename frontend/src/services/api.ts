@@ -1,4 +1,4 @@
-import type { Employee, Organization, Recording } from "@/types";
+import type { Employee, Organization } from "@/types";
 
 /**
  * Backend HTTP client (Y4 Stage 4).
@@ -89,7 +89,7 @@ function toApiError(status: number, payload: unknown): ApiError {
 }
 
 export interface ApiRequestOptions {
-  readonly method?: "GET" | "POST" | "PATCH";
+  readonly method?: "GET" | "POST" | "PATCH" | "PUT";
   readonly body?: unknown;
   /** Access token; sent as "Authorization: Bearer <token>". Never put tokens in the path. */
   readonly token?: string;
@@ -178,14 +178,13 @@ export function describeRequestError(error: unknown): string {
 }
 
 /**
- * Data endpoints for later stages (organizations, recordings). Not connected yet: those pages
- * still show mock data until their backend APIs exist. Employees and departments have their own
- * clients (services/employees.ts, services/departments.ts).
+ * Data endpoints for later stages (organizations). Not connected yet: that page still shows mock
+ * data until its backend API exists. Employees, departments, recordings and the dashboard have their
+ * own clients (services/employees.ts, departments.ts, recordings.ts, dashboard.ts).
  */
 export interface ApiService {
   listOrganizations(): Promise<Organization[]>;
   listEmployees(): Promise<Employee[]>;
-  listRecordings(): Promise<Recording[]>;
 }
 
 /** Intentionally unconfigured until the data APIs are built and approved. */

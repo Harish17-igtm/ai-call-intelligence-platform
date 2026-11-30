@@ -1,0 +1,41 @@
+{
+ "runId": "p20261129045709",
+ "validator_ok": false,
+ "validator_errors": [
+  "E2E.H02: exit 1 != expected 0",
+  "E2E.H02: stage not ok (failed: {\"status\":429,\"code\":\"TOO_MANY_REQUESTS\"})",
+  "E2E.H03: exit 1 != expected 0",
+  "E2E.H03: stage not ok (failed: {\"status\":429})",
+  "E2E.H04: exit 1 != expected 0",
+  "E2E.H04: stage not ok (failed: {\"status\":401})",
+  "E2E.H05: exit 1 != expected 0",
+  "E2E.H05: stage not ok (failed: {\"status\":401})",
+  "E2E.H10: exit 1 != expected 0",
+  "E2E.H10: stage not ok (failed: {\"suspend\":401,\"restore\":401})",
+  "E2E.H13: exit 1 != expected 0",
+  "E2E.H13: stage not ok (failed: {\"statuses\":[429,429,429,429,429,429]})",
+  "E2E.H14: exit 1 != expected 0",
+  "E2E.H14: stage not ok (failed: {\"statuses\":[429,429,429,429]})",
+  "E2E.H17: exit 1 != expected 0",
+  "E2E.H17: stage not ok (failed: {\"overview_status_with_redis_down\":401})"
+ ],
+ "stages": 117,
+ "failed_stages": [
+  "E2E.H02: failed: {\"status\":429,\"code\":\"TOO_MANY_REQUESTS\"}",
+  "E2E.H03: failed: {\"status\":429}",
+  "E2E.H04: failed: {\"status\":401}",
+  "E2E.H05: failed: {\"status\":401}",
+  "E2E.H10: failed: {\"suspend\":401,\"restore\":401}",
+  "E2E.H13: failed: {\"statuses\":[429,429,429,429,429,429]}",
+  "E2E.H14: failed: {\"statuses\":[429,429,429,429]}",
+  "E2E.H17: failed: {\"overview_status_with_redis_down\":401}"
+ ],
+ "plan_sha256": "efd3585f774bc7dc84df543612a7fce429e163a9a93dfd3387376976ad477278",
+ "manifest_sha256": "6b25f7582a9e6f475653159c9a7bc5c22e985822c4e9645fb52578f6e48591f7",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "integration": {
+  "total": 37,
+  "passed": 37,
+  "failed": 0
+ }
+}

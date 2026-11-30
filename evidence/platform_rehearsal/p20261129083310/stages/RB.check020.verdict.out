@@ -1,0 +1,4 @@
+{
+ "observed": "false,false,false,false,false",
+ "expected": "false,false,false,false,false (the three functions, the caller check and the column are gone)"
+}

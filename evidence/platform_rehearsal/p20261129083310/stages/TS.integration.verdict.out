@@ -1,0 +1,10 @@
+{
+ "total": 62,
+ "passed": 60,
+ "failed": 2,
+ "skipped_or_pending": 0,
+ "failures": [
+  "platform database layer (disposable PostgreSQL 18) organization + first Company Admin and subscriptions (migration 020, restricted SECURITY DEFINER functions) a duplicate organization code, in any letter case, is refused with 409 and creates nothing",
+  "platform database layer (disposable PostgreSQL 18) organization + first Company Admin and subscriptions (migration 020, restricted SECURITY DEFINER functions) the tenant access query: temporary password flag, latest subscription, and \"end date today is still valid, yesterday is not\" (UTC)"
+ ]
+}

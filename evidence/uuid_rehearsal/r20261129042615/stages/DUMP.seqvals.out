@@ -1,0 +1,13 @@
+audit_logs_audit_log_id_seq=null
+call_categories_category_id_seq=3
+call_recordings_recording_id_seq=13
+departments_department_id_seq=3
+employees_employee_id_seq=10
+notifications_notification_id_seq=null
+organization_subscriptions_subscription_id_seq=null
+permissions_permission_id_seq=null
+product_services_product_service_id_seq=3
+roles_role_id_seq=4
+subscription_plans_plan_id_seq=null
+usage_logs_usage_log_id_seq=null
+users_user_id_seq=9

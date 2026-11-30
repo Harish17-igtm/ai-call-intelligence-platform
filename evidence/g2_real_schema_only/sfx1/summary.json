@@ -1,0 +1,36 @@
+{
+ "runId": "sfx1",
+ "complete": false,
+ "validator_ok": false,
+ "validator_errors": [
+  "IN.sha256: exit 1 != expected 0",
+  "IN.sha256: stage not ok (SHA-256 differs from the value the operator reported (file changed or damaged in transfer))",
+  "RESTORE.createdb: exit 1 != expected 0",
+  "RESTORE.createdb: error text in a successful stage",
+  "RESTORE.createdb: stage not ok (exit 1 != expected 0)",
+  "RESTORE.restore: exit 1 != expected 0",
+  "RESTORE.restore: error text in a successful stage",
+  "RESTORE.restore: stage not ok (exit 1 != expected 0)",
+  "RESTORE.counts: exit 2 != expected 0",
+  "RESTORE.counts: error text in a successful stage",
+  "RESTORE.counts: stage not ok (exit 2 != expected 0)",
+  "RESTORE.counts.verdict: exit 1 != expected 0",
+  "RESTORE.counts.verdict: stage not ok (restored object counts differ from the archive contents)",
+  "RESTORE.rows: exit 2 != expected 0",
+  "RESTORE.rows: error text in a successful stage",
+  "RESTORE.rows: stage not ok (exit 2 != expected 0)",
+  "RESTORE.rows.verdict: exit 1 != expected 0",
+  "RESTORE.rows.verdict: stage not ok (a schema-only restore contains rows)"
+ ],
+ "failed_stages": [
+  "IN.sha256: SHA-256 differs from the value the operator reported (file changed or damaged in transfer)",
+  "RESTORE.createdb: exit 1 != expected 0",
+  "RESTORE.restore: exit 1 != expected 0",
+  "RESTORE.counts: exit 2 != expected 0",
+  "RESTORE.counts.verdict: restored object counts differ from the archive contents",
+  "RESTORE.rows: exit 2 != expected 0",
+  "RESTORE.rows.verdict: a schema-only restore contains rows"
+ ],
+ "manifest_sha256": "ce5fc191b125e1d16c5cdb6addc46056e0ad756395408f68e1fdcd9470471b5b",
+ "dump_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

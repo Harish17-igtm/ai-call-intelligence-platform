@@ -1,0 +1,16 @@
+{
+ "dbname": "ai_call_m1_scratch",
+ "dumped_from": "18.7 (Debian 18.7-1.pgdg13+5)",
+ "dumped_by": "18.6",
+ "format": "CUSTOM",
+ "table_data_entries": 0,
+ "entries": 360,
+ "by_type": {
+  "CONSTRAINT": 60,
+  "DEFAULT": 60,
+  "INDEX": 60,
+  "SEQUENCE OWNED BY": 60,
+  "SEQUENCE": 60,
+  "TABLE": 60
+ }
+}

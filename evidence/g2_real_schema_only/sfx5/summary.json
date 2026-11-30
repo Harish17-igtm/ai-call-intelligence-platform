@@ -1,0 +1,15 @@
+{
+ "runId": "sfx5",
+ "complete": true,
+ "validator_ok": true,
+ "validator_errors": [],
+ "failed_stages": [],
+ "manifest_sha256": "0946e80c37c408321950e4c90fbd4127760d7764274910cc112b8e19b04a6dc6",
+ "dump_sha256": "d1b9851247eb5765211ec0ddca5cc6c972af6ce079980faae187787811cefd08",
+ "operator_stated": {
+  "account": "fixture_account",
+  "operator": "synthetic test"
+ },
+ "account_privileges_evidenced": false,
+ "dump_file_bytes": 102294
+}

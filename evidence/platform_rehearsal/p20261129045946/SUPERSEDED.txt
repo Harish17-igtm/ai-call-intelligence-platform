@@ -1,0 +1,1 @@
+SUPERSEDED. This run exposed a real defect: the platform failed-identifier limiter treated a missing Redis key (rate-limit-redis reports NaN) as over the limit, so every platform login was refused with 429. Fixed in platform-rate-limiter.ts with regression tests; see the later run.

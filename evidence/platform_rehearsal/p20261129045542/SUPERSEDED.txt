@@ -1,0 +1,1 @@
+SUPERSEDED. The end-to-end phase sent the platform login without organizationCode:null (the unified login contract), so its requests were rejected with 400. Fixed; see the later run.

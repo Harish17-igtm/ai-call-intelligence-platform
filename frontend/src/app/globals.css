@@ -2,10 +2,270 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root {
+  color-scheme: light;
+  --ui-text: #172554;
+  --ui-canvas: #f5f7fb;
+  --ui-line: #e6eaf0;
+  --ui-brand-50: #eff6ff;
+  --ui-brand-100: #dbeafe;
+  --ui-brand-600: #2563eb;
+  --ui-brand-700: #1d4ed8;
+  --ui-shadow-soft: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
 * { box-sizing: border-box; }
 body { margin: 0; background: #f5f7fb; color: #172554; font-family: Arial, Helvetica, sans-serif; }
 button, input, select { font: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
+
+/* Role themes are scoped to the authenticated tenant shell; Super Admin keeps the defaults. */
+[data-role-theme="company-admin"],
+[data-role-theme="manager"],
+[data-role-theme="employee"] {
+  --ui-canvas: #111827;
+  --ui-surface: #1c2636;
+  --ui-surface-muted: #253246;
+  --ui-text: #e5e7eb;
+  --ui-muted: #a8b4c5;
+  --ui-line: #35445a;
+  --ui-hover: color-mix(in srgb, var(--ui-accent) 15%, var(--ui-surface));
+  --ui-brand-50: color-mix(in srgb, var(--ui-accent) 13%, var(--ui-surface));
+  --ui-brand-100: color-mix(in srgb, var(--ui-accent) 22%, var(--ui-surface));
+  --ui-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.18);
+  --ui-color-scheme: dark;
+  --ui-sidebar-bg: #111827;
+  --ui-sidebar-surface: #1c2636;
+  --ui-sidebar-text: #e5e7eb;
+  --ui-sidebar-muted: #a8b4c5;
+  min-height: 100vh;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  color-scheme: var(--ui-color-scheme);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+[data-role-theme="company-admin"] {
+  --ui-text: #dceae5;
+  --ui-muted: #9cb8ac;
+  --ui-accent: #10b981;
+  --ui-accent-secondary: #34d399;
+  --ui-highlight: #a7f3d0;
+  --ui-action: #047857;
+  --ui-action-hover: #065f46;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-text: #dceae5;
+  --ui-sidebar-muted: #9cb8ac;
+}
+
+[data-role-theme="manager"] {
+  --ui-text: #e9e4f2;
+  --ui-muted: #b8afc9;
+  --ui-accent: #8b5cf6;
+  --ui-accent-secondary: #a78bfa;
+  --ui-highlight: #d8b4fe;
+  --ui-action: #6d28d9;
+  --ui-action-hover: #5b21b6;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-text: #e9e4f2;
+  --ui-sidebar-muted: #b8afc9;
+}
+
+[data-role-theme="employee"] {
+  --ui-text: #f3e9da;
+  --ui-muted: #c5b39c;
+  --ui-accent: #f59e0b;
+  --ui-accent-secondary: #fb923c;
+  --ui-highlight: #fcd34d;
+  --ui-action: #b45309;
+  --ui-action-hover: #92400e;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-text: #f3e9da;
+  --ui-sidebar-muted: #c5b39c;
+}
+
+/* Sapphire styling and its independent preference are limited to the Super Admin shell. */
+[data-role-theme="super-admin"] {
+  --ui-canvas: #0b1220;
+  --ui-surface: #172b4d;
+  --ui-surface-muted: #13233d;
+  --ui-text: #e2e8f0;
+  --ui-muted: #a9b8cf;
+  --ui-line: #2c4264;
+  --ui-accent: #2563eb;
+  --ui-accent-secondary: #38bdf8;
+  --ui-highlight: #a5b4fc;
+  --ui-action: #2563eb;
+  --ui-action-hover: #1d4ed8;
+  --ui-brand-50: #1b3153;
+  --ui-brand-100: #25436c;
+  --ui-brand-600: #2563eb;
+  --ui-brand-700: #1d4ed8;
+  --ui-hover: #203a60;
+  --ui-sidebar-bg: #101827;
+  --ui-sidebar-surface: #1b2b45;
+  --ui-sidebar-text: #e2e8f0;
+  --ui-sidebar-muted: #a9b8cf;
+  --ui-input-bg: #101d33;
+  --ui-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.2);
+  min-height: 100vh;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  color-scheme: dark;
+}
+
+html[data-super-admin-theme-mode="light"] [data-role-theme="super-admin"] {
+  --ui-canvas: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f1f5f9;
+  --ui-text: #0f172a;
+  --ui-muted: #475569;
+  --ui-line: #e2e8f0;
+  --ui-accent: #2563eb;
+  --ui-accent-secondary: #0284c7;
+  --ui-highlight: #2563eb;
+  --ui-action: #2563eb;
+  --ui-action-hover: #1d4ed8;
+  --ui-brand-50: #eff6ff;
+  --ui-brand-100: #dbeafe;
+  --ui-brand-600: #2563eb;
+  --ui-brand-700: #1d4ed8;
+  --ui-hover: #f1f5f9;
+  --ui-sidebar-bg: #ffffff;
+  --ui-sidebar-surface: #f1f5f9;
+  --ui-sidebar-text: #0f172a;
+  --ui-sidebar-muted: #475569;
+  --ui-input-bg: #ffffff;
+  --ui-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.07);
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  color-scheme: light;
+}
+
+html[data-theme-mode="light"] [data-role-theme="company-admin"],
+html[data-theme-mode="light"] [data-role-theme="manager"],
+html[data-theme-mode="light"] [data-role-theme="employee"] {
+  --ui-canvas: #f8fafc;
+  --ui-surface: #ffffff;
+  --ui-color-scheme: light;
+  --ui-shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme-mode="light"] [data-role-theme="company-admin"] {
+  --ui-surface-muted: #f0fdf4;
+  --ui-text: #064e3b;
+  --ui-muted: #45665c;
+  --ui-line: #cce9db;
+  --ui-accent: #059669;
+  --ui-accent-secondary: #10b981;
+  --ui-highlight: #d1fae5;
+  --ui-action: #047857;
+  --ui-action-hover: #065f46;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-bg: #ecfdf5;
+  --ui-sidebar-surface: #d1fae5;
+  --ui-sidebar-text: #064e3b;
+  --ui-sidebar-muted: #45665c;
+}
+
+html[data-theme-mode="light"] [data-role-theme="manager"] {
+  --ui-surface-muted: #f5f3ff;
+  --ui-text: #3b0764;
+  --ui-muted: #6d5a80;
+  --ui-line: #e6dcf4;
+  --ui-accent: #7c3aed;
+  --ui-accent-secondary: #8b5cf6;
+  --ui-highlight: #ede9fe;
+  --ui-action: #6d28d9;
+  --ui-action-hover: #5b21b6;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-bg: #f5f3ff;
+  --ui-sidebar-surface: #ede9fe;
+  --ui-sidebar-text: #3b0764;
+  --ui-sidebar-muted: #6d5a80;
+}
+
+html[data-theme-mode="light"] [data-role-theme="employee"] {
+  --ui-canvas: #fffbeb;
+  --ui-surface-muted: #fef3c7;
+  --ui-text: #78350f;
+  --ui-muted: #80644b;
+  --ui-line: #f1dfb5;
+  --ui-accent: #d97706;
+  --ui-accent-secondary: #f59e0b;
+  --ui-highlight: #fef3c7;
+  --ui-action: #92400e;
+  --ui-action-hover: #78350f;
+  --ui-brand-600: var(--ui-action);
+  --ui-brand-700: var(--ui-action-hover);
+  --ui-sidebar-bg: #fffbeb;
+  --ui-sidebar-surface: #fef3c7;
+  --ui-sidebar-text: #78350f;
+  --ui-sidebar-muted: #80644b;
+}
+
+[data-role-theme] :where(.bg-white) {
+  background-color: var(--ui-surface);
+}
+[data-role-theme="super-admin"] :where(.bg-canvas) {
+  background-color: var(--ui-canvas);
+}
+[data-role-theme] :where(.bg-slate-50, .bg-slate-100) {
+  background-color: var(--ui-surface-muted);
+}
+[data-role-theme] :where(.bg-slate-50\/60, .bg-slate-50\/70, .bg-white\/95) {
+  background-color: color-mix(in srgb, var(--ui-surface) 94%, transparent);
+}
+[data-role-theme] :where(.bg-blue-50, .bg-blue-100, .bg-brand-50, .bg-brand-100, [class~="bg-blue-50/70"]) {
+  background-color: var(--ui-brand-50);
+}
+[data-role-theme] :where(.text-slate-900, .text-slate-800, .text-slate-700) {
+  color: var(--ui-text);
+}
+[data-role-theme="super-admin"] :where(.text-ink) {
+  color: var(--ui-text);
+}
+[data-role-theme] :where(.text-slate-600, .text-slate-500, .text-slate-400) {
+  color: var(--ui-muted);
+}
+[data-role-theme] :where(.text-blue-900, .text-blue-800, .text-blue-700, .text-brand-700, .text-brand-600) {
+  color: var(--ui-accent);
+}
+[data-role-theme="super-admin"] :where(.text-blue-900, .text-blue-800, .text-blue-700, .text-brand-700, .text-brand-600) {
+  color: var(--ui-highlight);
+}
+html[data-super-admin-theme-mode="light"] [data-role-theme="super-admin"] :where(.hover\:text-white:hover) {
+  color: var(--ui-text);
+}
+[data-role-theme] :where(.border-blue-100, .border-blue-200, .border-slate-200, .border-line) {
+  border-color: var(--ui-line);
+}
+[data-role-theme] :where(.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover, .hover\:bg-slate-50\/70:hover, [class~="hover:bg-blue-50"]:hover) {
+  background-color: var(--ui-hover);
+}
+[data-role-theme] :where(.hover\:text-slate-800:hover) {
+  color: var(--ui-text);
+}
+[data-role-theme] :where(button, a, input, select):focus-visible {
+  outline-color: var(--ui-accent-secondary);
+}
+[data-role-theme="super-admin"] :where(input, select, textarea) {
+  background-color: var(--ui-input-bg);
+  border-color: var(--ui-line);
+  color: var(--ui-text);
+}
+[data-role-theme="super-admin"] :where(input, select, textarea)::placeholder {
+  color: var(--ui-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-role-theme], [data-role-theme] :where(.bg-white, .bg-slate-50, .bg-slate-100) {
+    transition-duration: 0ms;
+  }
+}

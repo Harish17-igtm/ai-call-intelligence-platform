@@ -1,0 +1,15 @@
+{
+ "runId": "p20261129044839",
+ "validator_ok": true,
+ "validator_errors": [],
+ "stages": 89,
+ "failed_stages": [],
+ "plan_sha256": "7b6f2553cc933ff28a28052f615282891a5dd6308b3dc1980ce8339f13bbfeaf",
+ "manifest_sha256": "4dc9ffe9b51533a7b7fd18af3fc68cb1f816a9c7c4acc737c929f970a5a1a7b2",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "integration": {
+  "total": 37,
+  "passed": 37,
+  "failed": 0
+ }
+}

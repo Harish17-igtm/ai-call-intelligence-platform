@@ -1,0 +1,4 @@
+{
+ "observed": "it.tenant_event",
+ "expected": "only the three accepted audit rows exist"
+}

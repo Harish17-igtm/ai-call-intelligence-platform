@@ -1,5 +1,4 @@
 export type OrganizationStatus = "Active" | "Inactive";
-export type RecordingStatus = "Uploaded" | "Validating" | "Queued" | "Transcribing" | "Analysing" | "Completed" | "Failed";
 
 export interface Organization {
   id: string;
@@ -70,13 +69,124 @@ export interface EmployeeChangesInput {
   joiningDate?: string | null;
 }
 
-export interface Recording {
+/** An active call category or product/service of the organization (Day 3, C11). */
+export interface LookupItem {
   id: string;
-  customer: string;
-  employee: string;
-  date: string;
-  duration: string;
-  fileStatus: "Ready" | "Validating" | "Failed";
-  processing: RecordingStatus;
-  category: string;
+  name: string;
+}
+
+/** A recording as returned by the recordings API (Day 3, C10). Never contains a storage location. */
+export interface ApiRecording {
+  recordingId: string;
+  originalFilename: string;
+  /** YYYY-MM-DD */
+  recordingDate: string;
+  categoryName: string;
+  productServiceName: string;
+  uploadStatus: "uploading" | "uploaded" | "failed";
+  recordingStatus: string | null;
+  fileSizeBytes: number | null;
+  /** ISO 8601, or null while not uploaded. */
+  uploadedAt: string | null;
+  createdAt: string;
+}
+
+/** The details sent with one upload (POST /api/recordings). */
+export interface RecordingUploadInput {
+  file: File;
+  /** YYYY-MM-DD */
+  recordingDate: string;
+  categoryId: string;
+  productServiceId: string;
+  customerReference: string | null;
+  callOutcome: string | null;
+  consentAccepted: boolean;
+}
+
+/** A person on a recording row (Day 4, C13). */
+export interface RecordingEmployee {
+  employeeId: string;
+  employeeCode: string;
+  fullName: string;
+}
+
+/** A recording as returned by GET /api/recordings (Day 4, C13). Never contains a storage location. */
+export interface ApiRecordingRow {
+  recordingId: string;
+  employee: RecordingEmployee;
+  originalFilename: string;
+  /** YYYY-MM-DD */
+  recordingDate: string;
+  categoryName: string;
+  productServiceName: string;
+  customerReference: string | null;
+  callOutcome: string | null;
+  uploadStatus: "uploading" | "uploaded" | "failed";
+  recordingStatus: string | null;
+  /** AI analysis is not built yet: always "pending". */
+  analysisStatus: "pending";
+  fileSizeBytes: number | null;
+  uploadedAt: string | null;
+  createdAt: string;
+}
+
+/** GET /api/recordings/:recordingId (Day 4, C14). */
+export interface ApiRecordingDetail extends ApiRecordingRow {
+  description: string | null;
+  consentVersion: string;
+  consentDeclaredAt: string;
+  contentType: string;
+  durationSeconds: number | null;
+  canPlay: boolean;
+}
+
+export interface ApiRecordingPage {
+  recordings: ApiRecordingRow[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+/** The filters the history page uses; the API supports a few more (category, product). */
+export interface RecordingFilters {
+  page: number;
+  pageSize: number;
+  /** YYYY-MM-DD, or "" */
+  from: string;
+  to: string;
+  uploadStatus: "" | "uploading" | "uploaded" | "failed";
+  /** A literal substring (at least 2 characters), or "" for no search. */
+  search: string;
+  /** An employee id to narrow to, or "". Managers and admins only; the server still limits the view. */
+  employeeId: string;
+  /** "" = the server's default order (call date, newest first). */
+  sortBy: "" | "uploadedAt" | "filename";
+  /** Only sent together with sortBy. */
+  sortDirection: "asc" | "desc";
+}
+
+/** One employee choice for the history filter (GET /api/recordings/employee-options). */
+export interface RecordingEmployeeOption {
+  employeeId: string;
+  employeeCode: string;
+  fullName: string;
+}
+
+/** POST /api/recordings/:recordingId/playback-url (Day 4, C14). The link is short-lived and secret. */
+export interface ApiPlayback {
+  url: string;
+  expiresAt: string;
+  expiresInSeconds: number;
+  contentType: string;
+}
+
+/** GET /api/dashboard/stats (Day 4, C15). */
+export interface ApiDashboardStats {
+  scope: "own" | "team" | "organization";
+  totals: { recordings: number; uploaded: number; failed: number; uploading: number };
+  employees: { total: number; active: number } | null;
+  analysis: { pending: number; analysed: number };
+  byEmployee: { employeeId: string; employeeCode: string; fullName: string; recordings: number }[];
+  byCategory: { categoryId: string; name: string; recordings: number }[];
+  byDay: { date: string; recordings: number }[];
 }

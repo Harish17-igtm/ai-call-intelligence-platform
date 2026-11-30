@@ -1,0 +1,13 @@
+# Keep secrets, dependencies and build output out of the image build context.
+.env
+.env.*
+!.env.example
+node_modules
+.next
+coverage
+tests
+scripts
+tsconfig.tsbuildinfo
+*.log
+Dockerfile
+.dockerignore

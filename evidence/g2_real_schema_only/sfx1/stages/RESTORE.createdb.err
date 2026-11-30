@@ -1,0 +1,1 @@
+ERROR:  CREATE DATABASE cannot run inside a transaction block

@@ -1,0 +1,19 @@
+{
+ "rows": 13,
+ "all_pass": true,
+ "lines": [
+  "P01,role exists,PASS",
+  "P02,can log in,PASS",
+  "P03,not a superuser,PASS",
+  "P04,BYPASSRLS set directly,PASS",
+  "P05,\"no CREATEROLE, CREATEDB or REPLICATION\",PASS",
+  "P06,connection limit is set (> 0),PASS",
+  "P07,inherits ai_call_platform privileges,PASS",
+  "P08,membership grant has INHERIT true and SET false,PASS",
+  "P09,not a member of ai_call_app in any way,PASS",
+  "P10,member of no role other than ai_call_platform,PASS",
+  "P11,\"owns no relation, function or schema in this database\",PASS",
+  "P12,the platform and tenant identity helpers exist (018),PASS",
+  "Z99,all checks pass,PASS"
+ ]
+}

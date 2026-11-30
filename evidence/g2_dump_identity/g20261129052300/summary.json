@@ -1,0 +1,50 @@
+{
+ "runId": "g20261129052300",
+ "validator_ok": false,
+ "validator_errors": [
+  "PRIV.g2_dump_schema.matrix: exit 1 != expected 0",
+  "PRIV.g2_dump_schema.matrix: error text in a successful stage",
+  "PRIV.g2_dump_schema.matrix: stage not ok (exit 1 != expected 0)",
+  "PRIV.g2_dump_schema.matrix.verdict: exit 1 != expected 0",
+  "PRIV.g2_dump_schema.matrix.verdict: stage not ok (tables: got undefined want 16; select_missing: got undefined want 0; table_write_granted: got undefined want 0; column_write_granted: got undefined want 0; sequences: got undefined want 13; sequence_select_missing: got undefined want 0; sequence_write_granted: got undefined want 0; schema_usage: got undefined want true; schema_create: got undefined want false; other_schema_create: got undefined want 0; db_connect: got undefined want true; db_create: got undefined want false; db_temp: got undefined want false; other_db_connect: got undefined want 0; owned_objects: got undefined want 0; memberships: got undefined want 0; members: got undefined want 0; super: got undefined want false; createdb: got undefined want false; createrole: got undefined want false; replication: got undefined want false; bypassrls: got undefined want false; login: got undefined want true; connlimit: got undefined want 1; valid_until_future: got undefined want true)",
+  "PRIV.g2_dump_data.matrix: exit 1 != expected 0",
+  "PRIV.g2_dump_data.matrix: error text in a successful stage",
+  "PRIV.g2_dump_data.matrix: stage not ok (exit 1 != expected 0)",
+  "PRIV.g2_dump_data.matrix.verdict: exit 1 != expected 0",
+  "PRIV.g2_dump_data.matrix.verdict: stage not ok (tables: got undefined want 16; select_missing: got undefined want 0; table_write_granted: got undefined want 0; column_write_granted: got undefined want 0; sequences: got undefined want 13; sequence_select_missing: got undefined want 0; sequence_write_granted: got undefined want 0; schema_usage: got undefined want true; schema_create: got undefined want false; other_schema_create: got undefined want 0; db_connect: got undefined want true; db_create: got undefined want false; db_temp: got undefined want false; other_db_connect: got undefined want 0; owned_objects: got undefined want 0; memberships: got undefined want 0; members: got undefined want 0; super: got undefined want false; createdb: got undefined want false; createrole: got undefined want false; replication: got undefined want false; bypassrls: got undefined want true; login: got undefined want true; connlimit: got undefined want 1; valid_until_future: got undefined want true)",
+  "NEG.g2_dump_schema.update: stage not ok (expected stderr pattern(s) missing: permission denied|must be owner|must have)",
+  "NEG.g2_dump_data.update: stage not ok (expected stderr pattern(s) missing: permission denied|must be owner|must have)"
+ ],
+ "stages": 113,
+ "failed_stages": [
+  "PRIV.g2_dump_schema.matrix: exit 1 != expected 0",
+  "PRIV.g2_dump_schema.matrix.verdict: tables: got undefined want 16; select_missing: got undefined want 0; table_write_granted: got undefined want 0; column_write_granted: got undefined want 0; sequences: got undefined want 13; sequence_select_missing: got undefined want 0; sequence_write_granted: got undefined want 0; schema_usage: got undefined want true; schema_create: got undefined want false; other_schema_create: got undefined want 0; db_connect: got undefined want true; db_create: got undefined want false; db_temp: got undefined want false; other_db_connect: got undefined want 0; owned_objects: got undefined want 0; memberships: got undefined want 0; members: got undefined want 0; super: got undefined want false; createdb: got undefined want false; createrole: got undefined want false; replication: got undefined want false; bypassrls: got undefined want false; login: got undefined want true; connlimit: got undefined want 1; valid_until_future: got undefined want true",
+  "PRIV.g2_dump_data.matrix: exit 1 != expected 0",
+  "PRIV.g2_dump_data.matrix.verdict: tables: got undefined want 16; select_missing: got undefined want 0; table_write_granted: got undefined want 0; column_write_granted: got undefined want 0; sequences: got undefined want 13; sequence_select_missing: got undefined want 0; sequence_write_granted: got undefined want 0; schema_usage: got undefined want true; schema_create: got undefined want false; other_schema_create: got undefined want 0; db_connect: got undefined want true; db_create: got undefined want false; db_temp: got undefined want false; other_db_connect: got undefined want 0; owned_objects: got undefined want 0; memberships: got undefined want 0; members: got undefined want 0; super: got undefined want false; createdb: got undefined want false; createrole: got undefined want false; replication: got undefined want false; bypassrls: got undefined want true; login: got undefined want true; connlimit: got undefined want 1; valid_until_future: got undefined want true",
+  "NEG.g2_dump_schema.update: expected stderr pattern(s) missing: permission denied|must be owner|must have",
+  "NEG.g2_dump_data.update: expected stderr pattern(s) missing: permission denied|must be owner|must have"
+ ],
+ "plan_sha256": "98e1f6e6b26d5b3663b72e5851915fdd8b0b59864b5ffc932ba49c754c03d486",
+ "manifest_sha256": "27f9706261e845a2e8fce9036a123c69d2a82d0ce8c01bffe4d46162b1b9d88d",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "tables": 16,
+ "included": 11,
+ "dump_files": {
+  "data.dump": {
+   "sha256": "1577e816b38a9b8db9ebab2245569127e41715af5d85c2de17bacb1b4390b7ff",
+   "bytes": 133498
+  },
+  "refused.dump": {
+   "sha256": "4cb4262ab6124c2982644e949d7389bc7e894f02288fece8aaa15b4e003b2c6a",
+   "bytes": 132489
+  },
+  "schema_a.dump": {
+   "sha256": "bc691be8d431b72ae9df94239eb510d79352ca1e66a2c2c2674a11fe5ba58313",
+   "bytes": 123767
+  },
+  "schema_b.dump": {
+   "sha256": "946e6177f728c20be818860da15c49c702bfc41e1ee2c175062364d620a644d4",
+   "bytes": 123767
+  }
+ }
+}

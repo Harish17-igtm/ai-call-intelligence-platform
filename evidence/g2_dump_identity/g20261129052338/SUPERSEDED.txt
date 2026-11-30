@@ -1,0 +1,1 @@
+SUPERSEDED: the privilege matrix wrongly expected 0 reachable other databases (CONNECT there comes from PUBLIC). Fixed in the script. Not final evidence. Final run: g20261129052410.

@@ -1,0 +1,26 @@
+{
+ "runId": "p20261129083310",
+ "validator_ok": false,
+ "validator_errors": [
+  "TS.integration: exit 1 != expected 0",
+  "TS.integration: stage not ok (exit 1 != expected 0)",
+  "TS.integration.verdict: exit 1 != expected 0",
+  "TS.integration.verdict: stage not ok (integration test did not pass completely)",
+  "E2E.H19: exit 1 != expected 0",
+  "E2E.H19: stage not ok (failed: {\"duplicate_status\":201,\"organizations_with_that_code\":2})"
+ ],
+ "stages": 134,
+ "failed_stages": [
+  "TS.integration: exit 1 != expected 0",
+  "TS.integration.verdict: integration test did not pass completely",
+  "E2E.H19: failed: {\"duplicate_status\":201,\"organizations_with_that_code\":2}"
+ ],
+ "plan_sha256": "fecfd03e199d093668aba4bd8e5fae5bd5c9f7501c2f8d2a6a8d0858cc63d211",
+ "manifest_sha256": "66cb000a26a179063fcf834ef420eb79b74f34c87cfd1dfa736f500a1b0526cb",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "integration": {
+  "total": 62,
+  "passed": 60,
+  "failed": 2
+ }
+}

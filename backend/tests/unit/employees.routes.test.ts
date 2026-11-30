@@ -68,7 +68,7 @@ const CLAIMS = {
 };
 const PASSWORD = 'FAKE-route-employee-password-01';
 const EMPLOYEE = {
-  employeeId: '601',
+  employeeId: '00000000-0000-4000-8000-000000000601',
   employeeCode: 'FAKE-EMP-001',
   fullName: 'Fake Employee',
   email: 'fake.employee@example.test',
@@ -78,7 +78,7 @@ const EMPLOYEE = {
   designation: null,
   joiningDate: '2026-11-01',
   department: { departmentId: '12', name: 'Fake Sales Team' },
-  manager: { employeeId: '600', fullName: 'Fake Manager' },
+  manager: { employeeId: '00000000-0000-4000-8000-000000000600', fullName: 'Fake Manager' },
   manageable: true,
 };
 const VALID_BODY = {
@@ -88,7 +88,7 @@ const VALID_BODY = {
   password: PASSWORD,
   roleCode: 'EMPLOYEE',
   departmentId: '12',
-  managerEmployeeId: '600',
+  managerEmployeeId: '00000000-0000-4000-8000-000000000600',
   joiningDate: '2026-11-01',
 };
 
@@ -167,8 +167,8 @@ const withAuth = (test: Test, header: string | null): Test => (header === null ?
 const ROUTES: [string, (header: string | null) => Test][] = [
   ['GET /api/employees', (header) => withAuth(request(app()).get('/api/employees'), header)],
   ['POST /api/employees', (header) => withAuth(request(app()).post('/api/employees'), header).send(VALID_BODY)],
-  ['PATCH /api/employees/601', (header) => withAuth(request(app()).patch('/api/employees/601'), header).send({ fullName: 'Fake' })],
-  ['PATCH /api/employees/601/deactivate', (header) => withAuth(request(app()).patch('/api/employees/601/deactivate'), header)],
+  ['PATCH /api/employees/00000000-0000-4000-8000-000000000601', (header) => withAuth(request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601'), header).send({ fullName: 'Fake' })],
+  ['PATCH /api/employees/00000000-0000-4000-8000-000000000601/deactivate', (header) => withAuth(request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601/deactivate'), header)],
 ];
 
 function loggedText(): string {
@@ -214,7 +214,7 @@ describe('access control', () => {
       .set('Authorization', AUTH_HEADER)
       .send({ ...VALID_BODY, organizationId: 'org_other' });
     const inHeader = await request(app())
-      .patch('/api/employees/601')
+      .patch('/api/employees/00000000-0000-4000-8000-000000000601')
       .set('Authorization', AUTH_HEADER)
       .set('X-Organization-Id', 'org_other')
       .send({ fullName: 'Fake' });
@@ -269,7 +269,7 @@ describe('POST /api/employees', () => {
         password: PASSWORD,
         roleCode: 'EMPLOYEE',
         departmentId: '12',
-        managerEmployeeId: '600',
+        managerEmployeeId: '00000000-0000-4000-8000-000000000600',
         designation: null,
         joiningDate: '2026-11-01',
       },
@@ -319,6 +319,7 @@ describe('POST /api/employees', () => {
     ['a numeric department id', { ...VALID_BODY, departmentId: 12 }],
     ['a zero department id', { ...VALID_BODY, departmentId: '0' }],
     ['a negative manager id', { ...VALID_BODY, managerEmployeeId: '-5' }],
+    ['a numeric manager id (the old BIGINT form)', { ...VALID_BODY, managerEmployeeId: '600' }],
     ['a manager id with a leading zero', { ...VALID_BODY, managerEmployeeId: '0600' }],
     ['an impossible joining date', { ...VALID_BODY, joiningDate: '2026-02-30' }],
     ['a joining date in another format', { ...VALID_BODY, joiningDate: '01/11/2026' }],
@@ -344,6 +345,7 @@ describe('POST /api/employees', () => {
     ['invalid_department', 422, 'UNPROCESSABLE_ENTITY', 'The selected department is not available.'],
     ['invalid_manager', 422, 'UNPROCESSABLE_ENTITY', 'The selected manager is not available.'],
     ['invalid_reference', 422, 'UNPROCESSABLE_ENTITY', 'The selected department or manager is not available.'],
+    ['limit_reached', 409, 'LIMIT_EXCEEDED', "Your plan's employee limit has been reached. Please contact your platform administrator."],
   ] as const)('maps the refusal %s to %i %s', async (reason, status, code, message) => {
     mocks.createEmployee.mockRejectedValue(new service.EmployeeRequestError(reason));
 
@@ -371,19 +373,19 @@ describe('POST /api/employees', () => {
 describe('PATCH /api/employees/:employeeId', () => {
   it('200: passes only the keys that were sent, keeping "absent" and "null" apart', async () => {
     const res = await request(app())
-      .patch('/api/employees/601')
+      .patch('/api/employees/00000000-0000-4000-8000-000000000601')
       .set('Authorization', AUTH_HEADER)
       .send({ fullName: '  Fake Renamed ', departmentId: null });
 
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ employee: EMPLOYEE });
-    expect(mocks.updateEmployee).toHaveBeenCalledWith({ organizationId: ORGANIZATION_ID, userId: CALLER }, '601', {
+    expect(mocks.updateEmployee).toHaveBeenCalledWith({ organizationId: ORGANIZATION_ID, userId: CALLER }, '00000000-0000-4000-8000-000000000601', {
       fullName: 'Fake Renamed',
       departmentId: null,
     });
   });
 
-  it.each(['abc', '0', '0601', '-5', '9223372036854775808', '1.5'])('404 for the malformed id %s, without a service call', async (id) => {
+  it.each(['abc', '0', '601', '0601', '-5', '9223372036854775808', '1.5', '00000000-0000-4000-8000-00000000060', '{00000000-0000-4000-8000-000000000601}', '00000000000040008000000000000601', '00000000-0000-4000-8000-00000000060g'])('404 for the malformed id %s, without a service call', async (id) => {
     const res = await request(app()).patch(`/api/employees/${id}`).set('Authorization', AUTH_HEADER).send({ fullName: 'Fake' });
 
     expect(res.status).toBe(404);
@@ -401,7 +403,7 @@ describe('PATCH /api/employees/:employeeId', () => {
     ['a null full name', { fullName: null }],
     ['an invalid manager id', { managerEmployeeId: 'x' }],
   ])('400 for %s, without a service call', async (_label, body) => {
-    const res = await request(app()).patch('/api/employees/601').set('Authorization', AUTH_HEADER).send(body);
+    const res = await request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601').set('Authorization', AUTH_HEADER).send(body);
 
     expect(res.status).toBe(400);
     expect(res.body.error).toMatchObject({ code: 'BAD_REQUEST' });
@@ -417,7 +419,7 @@ describe('PATCH /api/employees/:employeeId', () => {
   ] as const)('maps the refusal %s to %i', async (reason, status, message) => {
     mocks.updateEmployee.mockRejectedValue(new service.EmployeeRequestError(reason));
 
-    const res = await request(app()).patch('/api/employees/601').set('Authorization', AUTH_HEADER).send({ managerEmployeeId: '600' });
+    const res = await request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601').set('Authorization', AUTH_HEADER).send({ managerEmployeeId: '00000000-0000-4000-8000-000000000600' });
 
     expect(res.status).toBe(status);
     expect(res.body.error).toMatchObject({ message });
@@ -431,16 +433,16 @@ describe('PATCH /api/employees/:employeeId', () => {
 describe('PATCH /api/employees/:employeeId/deactivate', () => {
   it('200 with no body or an empty object; the response shows the inactive status', async () => {
     for (const send of [undefined, {}]) {
-      const pending = request(app()).patch('/api/employees/601/deactivate').set('Authorization', AUTH_HEADER);
+      const pending = request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601/deactivate').set('Authorization', AUTH_HEADER);
       const res = await (send === undefined ? pending : pending.send(send));
       expect(res.status).toBe(200);
       expect(res.body.employee).toMatchObject({ employmentStatus: 'inactive', accountStatus: 'inactive' });
     }
-    expect(mocks.deactivateEmployee).toHaveBeenCalledWith({ organizationId: ORGANIZATION_ID, userId: CALLER }, '601');
+    expect(mocks.deactivateEmployee).toHaveBeenCalledWith({ organizationId: ORGANIZATION_ID, userId: CALLER }, '00000000-0000-4000-8000-000000000601');
   });
 
   it('400 for a body with fields, 404 for a malformed id; no service call', async () => {
-    const withFields = await request(app()).patch('/api/employees/601/deactivate').set('Authorization', AUTH_HEADER).send({ reason: 'x' });
+    const withFields = await request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601/deactivate').set('Authorization', AUTH_HEADER).send({ reason: 'x' });
     const malformed = await request(app()).patch('/api/employees/abc/deactivate').set('Authorization', AUTH_HEADER);
 
     expect(withFields.status).toBe(400);
@@ -456,14 +458,14 @@ describe('PATCH /api/employees/:employeeId/deactivate', () => {
   ] as const)('maps the refusal %s to %i', async (reason, status, message) => {
     mocks.deactivateEmployee.mockRejectedValue(new service.EmployeeRequestError(reason));
 
-    const res = await request(app()).patch('/api/employees/601/deactivate').set('Authorization', AUTH_HEADER);
+    const res = await request(app()).patch('/api/employees/00000000-0000-4000-8000-000000000601/deactivate').set('Authorization', AUTH_HEADER);
 
     expect(res.status).toBe(status);
     expect(res.body.error).toMatchObject({ message });
   });
 
   it('there is no DELETE route', async () => {
-    const res = await request(app()).delete('/api/employees/601').set('Authorization', AUTH_HEADER);
+    const res = await request(app()).delete('/api/employees/00000000-0000-4000-8000-000000000601').set('Authorization', AUTH_HEADER);
 
     expect(res.status).toBe(404);
     expect(serviceCalls()).toBe(0);

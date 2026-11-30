@@ -282,11 +282,16 @@ describe('database access', () => {
   it('the connection module exposes no pool and no general query helper', () => {
     expect(Object.keys(connection).sort()).toEqual([
       'DatabaseConfigurationError',
+      'PlatformActorRejectedError',
       'PlatformDatabaseNotConfiguredError',
+      'PlatformIdentityRejectedError',
       'TenantContextError',
       'closeDatabasePools',
+      'platformActorFromVerifiedUserId',
       'queryLoginAccountRows',
       'withOrganizationSetupTransaction',
+      'withPlatformActorTransaction',
+      'withPlatformTransaction',
       'withTenantTransaction',
     ]);
     expect(connection.queryLoginAccountRows.length).toBe(2); // (identifier, organizationCode) only

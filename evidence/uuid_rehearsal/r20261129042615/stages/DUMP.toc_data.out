@@ -1,0 +1,39 @@
+;
+; Archive created at 2026-11-29 09:56:25
+;     dbname: dump_src
+;     TOC Entries: 219
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)
+;     Dumped by pg_dump version: 18.6
+;
+;
+; Selected TOC Entries:
+;
+3836; 0 16593 TABLE DATA public call_categories m1s_migrator
+3840; 0 16649 TABLE DATA public call_recordings m1s_migrator
+3832; 0 16518 TABLE DATA public departments m1s_migrator
+3834; 0 16547 TABLE DATA public employees m1s_migrator
+3823; 0 16398 TABLE DATA public organizations m1s_migrator
+3827; 0 16442 TABLE DATA public permissions m1s_migrator
+3838; 0 16621 TABLE DATA public product_services m1s_migrator
+3828; 0 16458 TABLE DATA public role_permissions m1s_migrator
+3825; 0 16423 TABLE DATA public roles m1s_migrator
+3844; 0 16824 TABLE DATA public subscription_plans m1s_migrator
+3830; 0 16479 TABLE DATA public users m1s_migrator
+3853; 0 0 SEQUENCE SET public audit_logs_audit_log_id_seq m1s_migrator
+3854; 0 0 SEQUENCE SET public call_categories_category_id_seq m1s_migrator
+3855; 0 0 SEQUENCE SET public call_recordings_recording_id_seq m1s_migrator
+3856; 0 0 SEQUENCE SET public departments_department_id_seq m1s_migrator
+3857; 0 0 SEQUENCE SET public employees_employee_id_seq m1s_migrator
+3858; 0 0 SEQUENCE SET public notifications_notification_id_seq m1s_migrator
+3859; 0 0 SEQUENCE SET public organization_subscriptions_subscription_id_seq m1s_migrator
+3860; 0 0 SEQUENCE SET public permissions_permission_id_seq m1s_migrator
+3861; 0 0 SEQUENCE SET public product_services_product_service_id_seq m1s_migrator
+3862; 0 0 SEQUENCE SET public roles_role_id_seq m1s_migrator
+3863; 0 0 SEQUENCE SET public subscription_plans_plan_id_seq m1s_migrator
+3864; 0 0 SEQUENCE SET public usage_logs_usage_log_id_seq m1s_migrator
+3865; 0 0 SEQUENCE SET public users_user_id_seq m1s_migrator

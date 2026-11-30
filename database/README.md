@@ -166,6 +166,11 @@ NNN_short_description.sql
 | `012_create_tenant_security.sql` | RLS, tenant-context functions, login lookup, group roles and grants, SUPER_ADMIN / platform-account trigger |
 | `013_create_indexes_and_constraints.sql` | Non-unique indexes and `updated_at` triggers |
 | `014_create_platform_audit_controls.sql` | Validates the actor of every `audit_logs` insert (platform-level records, platform identity, active actors, platform-only system events) |
+| `015`–`017` (`015_employee_uuid_expand.sql`, `016_employee_uuid_backfill_validate.sql`, `017_employee_uuid_cutover.sql`) | Employee BIGINT → UUID migration (expand, backfill and validate, cutover). **016 and 017 must be run by a role that bypasses row-level security** (see `../docs/DATABASE/uuid-migration-limitations-and-findings.md`). Rollbacks: `uuid_migration/`. Verification: `verification/uuid_rehearsal/` |
+| `018_platform_identity_helper.sql` | Design D7: `app_is_platform_identity()` / `app_is_tenant_identity()` (SECURITY INVOKER, PUBLIC EXECUTE revoked) and the audit-trigger rewrite (superusers and other roles can no longer write audit rows). Rollback: `rollback/rollback_018_platform_identity_helper.sql` |
+| `019_platform_least_privilege_grants.sql` | Design D9: replaces the broad `ai_call_platform` table grants with column-level grants per endpoint (`../docs/SECURITY/platform-endpoint-permission-matrix.md`). Rollback: `rollback/rollback_019_platform_least_privilege_grants.sql` |
+
+The dedicated platform LOGIN (design D8) is **not** a migration (a migration owner must never be able to create a BYPASSRLS login): see `provisioning/D8_platform_login.sql` and its verifier. Both 018 and 019 were rehearsed, rolled back and re-applied on a disposable PostgreSQL 18 instance (`verification/platform_rehearsal/`); they have **not** been applied to any shared or production database.
 
 Dependencies: 005 needs 001–004; 006 needs 005; 007 needs 006; 012 needs every table
 from 001–011; 013 needs 001–012 (the `users` trigger in 012 references the

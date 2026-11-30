@@ -1,0 +1,30 @@
+{
+ "runId": "g20261129052410",
+ "validator_ok": true,
+ "validator_errors": [],
+ "stages": 113,
+ "failed_stages": [],
+ "plan_sha256": "98e1f6e6b26d5b3663b72e5851915fdd8b0b59864b5ffc932ba49c754c03d486",
+ "manifest_sha256": "086c29ccacefc60bbbbb51c88cd93f435270f7e8cbc4bed37fed23981f4a360c",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "tables": 16,
+ "included": 11,
+ "dump_files": {
+  "data.dump": {
+   "sha256": "96744d031db55ac879deadc13b901e2569af0781176756f534fa490e30099bdc",
+   "bytes": 133504
+  },
+  "refused.dump": {
+   "sha256": "9064abe07d6a96e7f235fd0d60713bde17a5b61a5f963e9774551d04a58f81b5",
+   "bytes": 132489
+  },
+  "schema_a.dump": {
+   "sha256": "dc0d84e9bcd913a20fea58e29f5ce032da092d3d9fe9bf76059ace829a05ffae",
+   "bytes": 123767
+  },
+  "schema_b.dump": {
+   "sha256": "870c0c5748f54cf6b1e583ade11cbe46ef95a261792c037cbba76e16b30c5255",
+   "bytes": 123767
+  }
+ }
+}

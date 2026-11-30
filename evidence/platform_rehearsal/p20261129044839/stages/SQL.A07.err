@@ -1,0 +1,2 @@
+ERROR:  audit_logs.user_id must match the authenticated user context
+CONTEXT:  PL/pgSQL function audit_logs_validate_actor() line 40 at RAISE

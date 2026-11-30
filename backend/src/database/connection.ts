@@ -17,12 +17,17 @@
  *    credentials are not configured, creating it fails with
  *    PlatformDatabaseNotConfiguredError.
  *
- *    Platform transaction access is intentionally UNAVAILABLE through the current public
- *    database API: nothing exported here can reach the platform pool or a platform
- *    client. Platform authorization is NOT enforced anywhere yet. A future
- *    implementation must add a separately reviewed authorization boundary, after
- *    authentication and Super Admin authorization exist, before any platform
- *    transaction helper is exposed.
+ *    Two exports reach the platform pool, and BOTH hand out arbitrary SQL under BYPASSRLS, so
+ *    only named modules may import them (tests/unit/platform-import-boundary.test.ts):
+ *      - withPlatformTransaction: no actor context. Used ONLY by the platform authentication
+ *        middleware to re-check the account of a presented token.
+ *      - withPlatformActorTransaction (design D10): takes a verified PlatformActorId, checks in
+ *        the transaction that the database connection really is the platform identity, sets the
+ *        actor transaction-locally, re-checks that the actor is an active Super Admin, and
+ *        commits business writes and the audit insert together. Only the platform repository
+ *        may call it.
+ *    A PlatformActorId can only be produced by platformActorFromVerifiedUserId(), which only
+ *    the platform authentication middleware may call.
  *
  * Pools are created lazily on first use, so importing this module creates no pool and
  * opens no connection (it only loads the shared logger, which validates the environment
@@ -103,6 +108,41 @@ export class PlatformDatabaseNotConfiguredError extends Error {
     super('Platform database access is not configured.');
     this.name = 'PlatformDatabaseNotConfiguredError';
   }
+}
+
+/**
+ * Raised when the connection checked out for a platform operation is NOT the platform identity according to the database itself
+ * (public.app_is_platform_identity(), migration 018). The connection is discarded, never reused.
+ */
+export class PlatformIdentityRejectedError extends Error {
+  constructor() {
+    super('The database connection is not the platform identity.');
+    this.name = 'PlatformIdentityRejectedError';
+  }
+}
+
+/** Raised when the acting user is not an active Super Admin at the moment the platform transaction starts. */
+export class PlatformActorRejectedError extends Error {
+  constructor() {
+    super('The acting user is not an active Super Admin.');
+    this.name = 'PlatformActorRejectedError';
+  }
+}
+
+declare const platformActorBrand: unique symbol;
+
+/**
+ * A user id that has been VERIFIED as the authenticated platform actor. The only legitimate producer is the platform
+ * authentication middleware (see tests/unit/platform-import-boundary.test.ts); request data must never be passed here.
+ */
+export type PlatformActorId = string & { readonly [platformActorBrand]: true };
+
+/** Brands an already-verified platform user id. Rejects anything that is not a plain positive BIGINT. */
+export function platformActorFromVerifiedUserId(userId: string): PlatformActorId {
+  if (typeof userId !== 'string' || !/^[1-9][0-9]{0,17}$/.test(userId)) {
+    throw new PlatformActorRejectedError();
+  }
+  return userId as PlatformActorId;
 }
 
 /** Raised when the configured credentials violate the pool-separation rules. */
@@ -459,6 +499,7 @@ async function runInTransaction<T>(
   contextSql: string | null,
   contextParams: readonly string[],
   work: (client: TransactionQueryClient) => Promise<T>,
+  verifyContext?: (rows: readonly unknown[]) => void,
 ): Promise<T> {
   const client = await pool.connect();
   let discardClient = false;
@@ -483,7 +524,18 @@ async function runInTransaction<T>(
   try {
     await client.query('BEGIN');
     if (contextSql !== null) {
-      await client.query(contextSql, [...contextParams]);
+      const contextResult = await client.query(contextSql, [...contextParams]);
+      if (verifyContext !== undefined) {
+        try {
+          verifyContext(contextResult.rows);
+        } catch (verificationError: unknown) {
+          // A connection that is not the expected identity is never returned to the pool.
+          if (verificationError instanceof PlatformIdentityRejectedError) {
+            discardClient = true;
+          }
+          throw verificationError;
+        }
+      }
     }
 
     const scope = createCallbackScope(client);
@@ -602,6 +654,60 @@ export async function withOrganizationSetupTransaction<T>(
     throw new TenantContextError();
   }
   return runInTransaction(getAppPool(), 'app', SET_ORGANIZATION_SETUP_CONTEXT_SQL, [organizationId], work);
+}
+
+/**
+ * Private platform database transaction used only by platform authentication and
+ * authorization. It never falls back to the application or tenant pool.
+ */
+export async function withPlatformTransaction<T>(
+  work: (client: TransactionQueryClient) => Promise<T>,
+): Promise<T> {
+  return runInTransaction(getPlatformPool(), 'platform', null, [], work);
+}
+
+/**
+ * First statement of every verified platform transaction (design D10), after BEGIN:
+ *  - the database itself says whether this connection is the platform identity (migration 018);
+ *  - the verified actor id is set TRANSACTION-LOCALLY (is_local = true), so it can never outlive the transaction or leak to the
+ *    next user of a pooled connection; the audit trigger compares audit_logs.user_id against it;
+ *  - the actor must be an ACTIVE Super Admin right now (a token issued before a suspension stops working immediately).
+ * $1 is always cast explicitly so the parameter has one unambiguous type.
+ */
+const PLATFORM_ACTOR_CONTEXT_SQL =
+  'SELECT public.app_is_platform_identity() AS platform_identity, ' +
+  "set_config('app.current_user_id', $1::text, true) AS actor_setting, " +
+  '(SELECT count(*) FROM public.users u JOIN public.roles r ON r.role_id = u.role_id ' +
+  "WHERE u.user_id = $1::text::bigint AND u.organization_id IS NULL AND r.role_code = 'SUPER_ADMIN' AND u.status = 'active') AS active_super_admins";
+
+function verifyPlatformActorContext(actor: PlatformActorId): (rows: readonly unknown[]) => void {
+  return (rows) => {
+    const row = rows.length === 1 ? (rows[0] as Record<string, unknown>) : undefined;
+    if (row === undefined || row['platform_identity'] !== true) {
+      throw new PlatformIdentityRejectedError();
+    }
+    if (row['actor_setting'] !== actor) {
+      // The setting did not take: treat the connection as untrustworthy.
+      throw new PlatformIdentityRejectedError();
+    }
+    if (Number(row['active_super_admins']) !== 1) {
+      throw new PlatformActorRejectedError();
+    }
+  };
+}
+
+/**
+ * Runs `work` in ONE transaction on the PRIVATE platform pool with a verified actor (design D10). Business writes and the
+ * audit insert made inside `work` commit or roll back together; a failed audit write rolls the business change back.
+ *
+ * The callback receives a TransactionQueryClient (arbitrary SQL under BYPASSRLS), so this function must only be called from
+ * the platform repository module; tests/unit/platform-import-boundary.test.ts enforces that.
+ */
+export async function withPlatformActorTransaction<T>(
+  actor: PlatformActorId,
+  work: (client: TransactionQueryClient) => Promise<T>,
+): Promise<T> {
+  return runInTransaction(getPlatformPool(), 'platform', PLATFORM_ACTOR_CONTEXT_SQL, [actor], work, verifyPlatformActorContext(actor));
 }
 
 /**

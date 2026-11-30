@@ -80,6 +80,18 @@ export const IDENTIFIERS_TAKEN_SQL =
   'OR EXISTS (SELECT 1 FROM public.employees WHERE organization_id = $1 ' +
   'AND lower(employee_code) IN (lower($2), lower($3)))) AS taken';
 
+/**
+ * Plan limit on employees (design: docs/SUPER_ADMIN/limit-enforcement-design.md, phase 1). The organization's current subscription
+ * (one at most: unique index uq_organization_subscriptions_one_current) and the number of ACTIVE employees, read in the same
+ * transaction that holds the organization lock. No row = no subscription = unlimited; max_employees NULL = unlimited.
+ * The tenant role may only read organization_subscriptions (migration 012), and RLS limits it to its own organization.
+ */
+export const EMPLOYEE_LIMIT_SQL =
+  'SELECT s.max_employees, ' +
+  "(SELECT count(*) FROM public.employees e WHERE e.organization_id = $1 AND e.employment_status = 'active') AS active_employees " +
+  'FROM public.organization_subscriptions s ' +
+  "WHERE s.organization_id = $1 AND s.status IN ('trial', 'active', 'suspended')";
+
 export const INSERT_USER_SQL =
   'INSERT INTO public.users (organization_id, role_id, full_name, email, password_hash, status) ' +
   "VALUES ($1, $2, $3, $4, $5, 'active') RETURNING user_id";
@@ -111,7 +123,7 @@ export const UPDATE_EMPLOYEE_SQL =
   'UPDATE public.employees SET ' +
   'full_name = CASE WHEN $3::boolean THEN $4 ELSE full_name END, ' +
   'department_id = CASE WHEN $5::boolean THEN $6::bigint ELSE department_id END, ' +
-  'manager_employee_id = CASE WHEN $7::boolean THEN $8::bigint ELSE manager_employee_id END, ' +
+  'manager_employee_id = CASE WHEN $7::boolean THEN $8::uuid ELSE manager_employee_id END, ' +
   'designation = CASE WHEN $9::boolean THEN $10 ELSE designation END, ' +
   'joining_date = CASE WHEN $11::boolean THEN $12::date ELSE joining_date END ' +
   'WHERE organization_id = $1 AND employee_id = $2';
@@ -179,7 +191,8 @@ export type EmployeeRefusal =
   | 'not_manageable'
   | 'inactive'
   | 'already_inactive'
-  | 'has_reports';
+  | 'has_reports'
+  | 'limit_reached';
 
 /** An expected refusal; the transaction was rolled back. Contains no request data. */
 export class EmployeeRequestError extends Error {
@@ -276,6 +289,33 @@ function singleString(rows: readonly Record<string, unknown>[], column: string):
 
 async function lockOrganization(client: TransactionQueryClient, organizationId: string): Promise<void> {
   await client.query(LOCK_SQL, [`${LOCK_KEY_PREFIX}${organizationId}`]);
+}
+
+/**
+ * Refuses a NEW employee when the plan's employee limit is already reached. Only new work is blocked: nothing is deleted or hidden when
+ * a limit is lowered below the current headcount. An unreadable or inconsistent answer fails closed (unexpected data, answered as unavailable).
+ */
+async function requireEmployeeCapacity(client: TransactionQueryClient, organizationId: string): Promise<void> {
+  const result = await client.query(EMPLOYEE_LIMIT_SQL, [organizationId]);
+  if (result.rows.length === 0) {
+    return; // no current subscription: unlimited
+  }
+  const row = result.rows[0];
+  if (result.rows.length !== 1 || row === undefined) {
+    throw new UnexpectedEmployeeDataError();
+  }
+  const max = row['max_employees'];
+  if (max === null) {
+    return; // unlimited
+  }
+  const limit = Number(max);
+  const active = Number(row['active_employees']);
+  if (!Number.isSafeInteger(limit) || limit < 0 || !Number.isSafeInteger(active) || active < 0) {
+    throw new UnexpectedEmployeeDataError();
+  }
+  if (active >= limit) {
+    throw new EmployeeRequestError('limit_reached');
+  }
 }
 
 async function requireActiveDepartment(client: TransactionQueryClient, organizationId: string, departmentId: string): Promise<void> {
@@ -387,6 +427,8 @@ export async function createEmployee(context: AuthenticatedTenantContext, input:
       if (identifiers.rows[0]?.['taken'] !== false) {
         throw new EmployeeRequestError('duplicate');
       }
+
+      await requireEmployeeCapacity(client, organizationId);
 
       const user = await client.query(INSERT_USER_SQL, [
         organizationId,

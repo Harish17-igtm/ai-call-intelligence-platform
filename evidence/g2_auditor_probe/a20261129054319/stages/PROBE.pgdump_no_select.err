@@ -1,0 +1,2 @@
+pg_dump: error: query failed: ERROR:  permission denied for table organizations
+pg_dump: detail: Query was: LOCK TABLE public.organizations, public.roles, public.permissions, public.role_permissions, public.users, public.departments, public.employees, public.call_categories, public.product_services, public.call_recordings, public.recording_metadata, public.audit_logs, public.notifications, public.subscription_plans, public.organization_subscriptions, public.usage_logs IN ACCESS SHARE MODE

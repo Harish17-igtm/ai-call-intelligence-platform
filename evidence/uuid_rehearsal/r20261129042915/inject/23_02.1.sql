@@ -1,0 +1,1 @@
+DROP TRIGGER trg_call_recordings_set_updated_at ON public.call_recordings;

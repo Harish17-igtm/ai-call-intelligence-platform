@@ -1,0 +1,23 @@
+{
+ "runId": "p20261129064258",
+ "validator_ok": false,
+ "validator_errors": [
+  "TS.integration: exit 1 != expected 0",
+  "TS.integration: stage not ok (exit 1 != expected 0)",
+  "TS.integration.verdict: exit 1 != expected 0",
+  "TS.integration.verdict: stage not ok (integration test did not pass completely)"
+ ],
+ "stages": 117,
+ "failed_stages": [
+  "TS.integration: exit 1 != expected 0",
+  "TS.integration.verdict: integration test did not pass completely"
+ ],
+ "plan_sha256": "efd3585f774bc7dc84df543612a7fce429e163a9a93dfd3387376976ad477278",
+ "manifest_sha256": "03405b31abeee46b8596b6ea2e4c02927a961e920775095b107cd1f2b7733d68",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "integration": {
+  "total": 43,
+  "passed": 39,
+  "failed": 4
+ }
+}

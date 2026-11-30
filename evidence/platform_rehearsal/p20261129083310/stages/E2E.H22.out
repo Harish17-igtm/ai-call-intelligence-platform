@@ -1,0 +1,6 @@
+{
+ "weak": 422,
+ "wrong_current": 403,
+ "reuse_temporary": 422,
+ "valid": 200
+}

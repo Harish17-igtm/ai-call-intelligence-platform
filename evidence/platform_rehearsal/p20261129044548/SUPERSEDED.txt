@@ -1,0 +1,1 @@
+SUPERSEDED. This run failed because D8_platform_login.sql used psql variables inside a dollar-quoted DO block (psql does not substitute there). Fixed; see the later run directory.

@@ -1,0 +1,3 @@
+ERROR:  permission denied to create temporary tables in database "dump_src"
+LINE 1: CREATE TEMP TABLE g2_probe (id int)
+                          ^

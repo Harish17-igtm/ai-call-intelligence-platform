@@ -1,0 +1,49 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+record,database,run_as,session_as,server,in_recovery,stage,declared_source,declared_dump_sha256
+RUN,case_18b_2,postgres,postgres,"PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",f,final,rehearsal_18b_2,00000000000000000000000000000000000000000000000000000000000000000
+id,area,descr,status,failing,detail
+D00,scope,"required tables, columns and identity sequence exist",PASS,0,all present
+D01,guard,verification identity proven able to see every row,PASS,0,"direct rolsuper-or-rolbypassrls=true; current_user=session_user=true; row_security_inactive_on_5_tables=true; rls_state_ok(final)=true [enabled=5/5, forced=5/5]"
+D02,rls,RLS ENABLED on all 12 tenant tables in the clone,PASS,0,
+D03,rls,FORCE RLS on all 12 tenant tables in the clone,PASS,0,
+D04,rls,26 tenant policies present in the clone,PASS,0,
+D05,scope,employees table is not empty,PASS,0,employees=10
+D06,scope,call_recordings table is not empty,PASS,0,recordings=13
+D07,scope,organizations table is not empty,PASS,0,organizations=2
+D08,orgs,every employee organization_id exists in organizations,PASS,0,
+D09,orgs,every recording organization_id exists in organizations,PASS,0,
+D10,orgs,organization coverage (counts only; shown only when D01 is satisfied),INFO,,organizations=2; with_employees=2; with_recordings=2; without_employees=0
+D11,parity,clone row counts equal the operator-supplied source counts for the 5 data tables,PASS,0,clone: org=2 usr=9 dep=3 emp=10 rec=13
+D12,nulls,"NULL employee_id, legacy_employee_id or organization_id in employees",PASS,0,
+D13,nulls,"NULL employee_id, legacy_employee_id or organization_id in call_recordings",PASS,0,
+D14,dups,duplicate employee UUIDs,PASS,0,
+D15,dups,duplicate legacy employee ids,PASS,0,
+D16,dups,"duplicate (employee_id, organization_id) or (legacy_employee_id, organization_id) pairs",PASS,0,
+D17,dups,nil (all-zero) employee UUID,PASS,0,
+D20,manager,manager UUID set but legacy manager id not (or the reverse),PASS,0,
+D21,manager,manager UUID points at no employee (missing),PASS,0,
+D22,manager,legacy manager id points at no employee (missing),PASS,0,
+D23,manager,manager UUID belongs to another organization,PASS,0,
+D24,manager,legacy manager id belongs to another organization,PASS,0,
+D25,manager,UUID and legacy manager both resolve but to different employees,PASS,0,
+D26,manager,employee is their own manager (UUID),PASS,0,
+D27,manager,employee is their own manager (legacy id),PASS,0,
+D28,manager,TOTAL: any manager link not tied to ONE same-organization employee by BOTH ids,PASS,0,
+D30,recording,recording employee UUID points at no employee (missing),PASS,0,
+D31,recording,recording legacy employee id points at no employee (missing),PASS,0,
+D32,recording,recording employee UUID belongs to another organization,PASS,0,
+D33,recording,recording legacy employee id belongs to another organization,PASS,0,
+D34,recording,UUID and legacy id both resolve but to different employees,PASS,0,
+D35,recording,TOTAL: any recording not tied to ONE same-organization employee by BOTH ids,PASS,0,
+D40,sequence,"sequence properties: bigint, start 1, increment 1, min 1, max 2^63-1, no cycle",PASS,0,
+D41,sequence,"next value (is_called, last_value, increment) is greater than max(legacy_employee_id)",PASS,0,
+D42,sequence,next value is not past the sequence maximum (not exhausted),PASS,0,
+D43,sequence,sequence state (numbers only),INFO,,last_value=10; is_called=true; max_legacy_id=10
+I01,identity,stage is exactly data-only or final,PASS,0,stage=final
+I02,identity,clone_source is supplied and non-empty,PASS,0,clone_source=rehearsal_18b_2
+I03,identity,dump_sha256 is exactly 64 hexadecimal characters,FAIL,1,format check only; the value itself is operator-supplied
+Z99,overall,PASS only if no check is FAIL or BLOCKED (INFO and N/A never count as PASS),FAIL,1,
+ROLLBACK

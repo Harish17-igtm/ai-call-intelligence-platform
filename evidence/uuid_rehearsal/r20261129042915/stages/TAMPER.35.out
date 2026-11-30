@@ -1,0 +1,8 @@
+{
+ "validator_ok": false,
+ "first_errors": [
+  "missing stage ENV.docker_version",
+  "hash chain broken at ENV.image_digest",
+  "row hash mismatch at ENV.image_digest"
+ ]
+}

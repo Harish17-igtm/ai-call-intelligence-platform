@@ -1,0 +1,49 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+record,database,run_as,session_as,server,in_recovery,stage,declared_source,declared_dump_sha256
+RUN,clone_0c,postgres,postgres,"PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",f,data-only,ai_call_uuid_migration_test,f2018a43c08799b17379f50d961a9c746739e842e4c0bcef07a91d020ac5b5c2
+id,area,descr,status,failing,detail
+D00,scope,"required tables, columns and identity sequence exist",PASS,0,all present
+D01,guard,verification identity proven able to see every row,FAIL,1,"direct rolsuper-or-rolbypassrls=true; current_user=session_user=true; row_security_inactive_on_5_tables=true; rls_state_ok(data-only)=false [enabled=0/5, forced=5/5]"
+D02,rls,RLS ENABLED on all 12 tenant tables in the clone,N/A,12,"organizations,users,departments,employees,call_categories,product_services,call_recordings,recording_metadata,audit_logs,notifications,organization_subscriptions,usage_logs"
+D03,rls,FORCE RLS on all 12 tenant tables in the clone,N/A,0,
+D04,rls,26 tenant policies present in the clone,N/A,1,
+D05,scope,employees table is not empty,BLOCKED,,UNAVAILABLE: full visibility not verified (D01)
+D06,scope,call_recordings table is not empty,BLOCKED,,UNAVAILABLE: full visibility not verified (D01)
+D07,scope,organizations table is not empty,BLOCKED,,UNAVAILABLE: full visibility not verified (D01)
+D08,orgs,every employee organization_id exists in organizations,BLOCKED,,
+D09,orgs,every recording organization_id exists in organizations,BLOCKED,,
+D10,orgs,organization coverage (counts only; shown only when D01 is satisfied),INFO,,COVERAGE UNAVAILABLE: full row visibility is not verified (D01 not satisfied); any visible subset is not authoritative
+D11,parity,clone row counts equal the operator-supplied source counts for the 5 data tables,BLOCKED,,UNAVAILABLE: full visibility not verified (D01)
+D12,nulls,"NULL employee_id, legacy_employee_id or organization_id in employees",BLOCKED,,
+D13,nulls,"NULL employee_id, legacy_employee_id or organization_id in call_recordings",BLOCKED,,
+D14,dups,duplicate employee UUIDs,BLOCKED,,
+D15,dups,duplicate legacy employee ids,BLOCKED,,
+D16,dups,"duplicate (employee_id, organization_id) or (legacy_employee_id, organization_id) pairs",BLOCKED,,
+D17,dups,nil (all-zero) employee UUID,BLOCKED,,
+D20,manager,manager UUID set but legacy manager id not (or the reverse),BLOCKED,,
+D21,manager,manager UUID points at no employee (missing),BLOCKED,,
+D22,manager,legacy manager id points at no employee (missing),BLOCKED,,
+D23,manager,manager UUID belongs to another organization,BLOCKED,,
+D24,manager,legacy manager id belongs to another organization,BLOCKED,,
+D25,manager,UUID and legacy manager both resolve but to different employees,BLOCKED,,
+D26,manager,employee is their own manager (UUID),BLOCKED,,
+D27,manager,employee is their own manager (legacy id),BLOCKED,,
+D28,manager,TOTAL: any manager link not tied to ONE same-organization employee by BOTH ids,BLOCKED,,
+D30,recording,recording employee UUID points at no employee (missing),BLOCKED,,
+D31,recording,recording legacy employee id points at no employee (missing),BLOCKED,,
+D32,recording,recording employee UUID belongs to another organization,BLOCKED,,
+D33,recording,recording legacy employee id belongs to another organization,BLOCKED,,
+D34,recording,UUID and legacy id both resolve but to different employees,BLOCKED,,
+D35,recording,TOTAL: any recording not tied to ONE same-organization employee by BOTH ids,BLOCKED,,
+D40,sequence,"sequence properties: bigint, start 1, increment 1, min 1, max 2^63-1, no cycle",PASS,0,
+D41,sequence,"next value (is_called, last_value, increment) is greater than max(legacy_employee_id)",BLOCKED,,
+D42,sequence,next value is not past the sequence maximum (not exhausted),PASS,0,
+D43,sequence,sequence state (numbers only),INFO,,last_value=10; is_called=true; max_legacy_id=UNAVAILABLE
+I01,identity,stage is exactly data-only or final,PASS,0,stage=data-only
+I02,identity,clone_source is supplied and non-empty,PASS,0,clone_source=ai_call_uuid_migration_test
+I03,identity,dump_sha256 is exactly 64 hexadecimal characters,PASS,0,format check only; the value itself is operator-supplied
+Z99,overall,PASS only if no check is FAIL or BLOCKED (INFO and N/A never count as PASS),FAIL,29,
+ROLLBACK

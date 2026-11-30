@@ -1,0 +1,73 @@
+{
+ "runId": "s20261129071017",
+ "ok": false,
+ "finished": "2026-11-29T07:10:27.590Z",
+ "steps": [
+  {
+   "step": "docker volume and PostgreSQL 18 container",
+   "ok": true,
+   "detail": "18.7 (Debian 18.7-1.pgdg13+5)"
+  },
+  {
+   "step": "roles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "database",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "migrations 001-014 (m1s_migrator)",
+   "ok": true,
+   "detail": "14 files"
+  },
+  {
+   "step": "migration 015 (m1s_migrator)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "migrations 016 and 017 (staging instance administrator)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "reference rows: the four roles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "login lookup function ownership",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "pre-check: 018 and 019 not applied yet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "migration 018 (m1s_migrator) sha256 2edef664b4bc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "step": "verify 018: identity helpers",
+   "ok": false,
+   "detail": "unexpected helper privileges: true,true,true,false"
+  }
+ ],
+ "target": {
+  "database": "ai_call_staging",
+  "postgresContainer": "aicall-staging-pg",
+  "redisContainer": "aicall-staging-redis",
+  "ports": {
+   "postgres": 56500,
+   "redis": 56501,
+   "api": 4010,
+   "web": 3010
+  }
+ }
+}

@@ -1,0 +1,596 @@
+[
+ {
+  "id": "0",
+  "desc": "control on a fresh copy of the baseline",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "0b",
+  "desc": "control, data-only stage (pre-data + data restored, no post-data)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "0c",
+  "desc": "control on a clone restored in three sections from a dump of the baseline",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "1a",
+  "desc": "duplicate employee UUID, different organizations (violates employees_pkey only)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "1b",
+  "desc": "duplicate employee UUID, same organization (violates employees_pkey and uq_employees_id_org)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "2a",
+  "desc": "duplicate legacy id, different organizations (violates uq_employees_legacy_employee_id only)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "2b",
+  "desc": "duplicate legacy id, same organization (violates both legacy uniques)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "3",
+  "desc": "manager UUID points at no employee",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "4",
+  "desc": "legacy manager id points at no employee",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "5",
+  "desc": "UUID and legacy manager are different employees of the same organization (no constraint removed)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "6",
+  "desc": "manager in another organization (both ids consistent)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "6a",
+  "desc": "only the manager UUID crosses organizations",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "7",
+  "desc": "employee is their own manager (FKs satisfied; only the two self-manager CHECKs block it)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "8",
+  "desc": "recording employee UUID points at no employee",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "9",
+  "desc": "recording legacy employee id points at no employee",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "10",
+  "desc": "recording references an employee of another organization (both ids consistent)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "11",
+  "desc": "employee organization does not exist",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "12",
+  "desc": "recording organization does not exist",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "13",
+  "desc": "RLS hides rows: run as the table owner under FORCE RLS (no bypass)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "14",
+  "desc": "RLS disabled on employees, run as superuser",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "14b",
+  "desc": "mixed RLS state at the data-only stage (employees enabled only)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "15",
+  "desc": "RLS enabled but FORCE RLS disabled on employees",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "15b",
+  "desc": "RLS enabled everywhere, FORCE missing on employees, data-only stage",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "16",
+  "desc": "identity without direct BYPASSRLS and not superuser (data-only stage, no RLS yet)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "16b",
+  "desc": "identity that only inherits a BYPASSRLS role (membership is not a direct attribute)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "17",
+  "desc": "clone_source missing",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "18",
+  "desc": "dump_sha256 missing",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "18b-1",
+  "desc": "dump_sha256 63 characters",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "18b-2",
+  "desc": "dump_sha256 65 characters",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "18b-3",
+  "desc": "dump_sha256 64 characters with a non-hex character",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "19a",
+  "desc": "invalid stage \"Final\"",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "19b",
+  "desc": "invalid stage \"predata\"",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "19c",
+  "desc": "empty stage",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "19d",
+  "desc": "stage omitted",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "20",
+  "desc": "required FK missing",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "21",
+  "desc": "FK exists but NOT VALID",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-01",
+  "desc": "recording CHECK filename_not_empty replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-02",
+  "desc": "recording CHECK customer_ref_not_blank replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-03",
+  "desc": "recording CHECK outcome_not_blank replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-04",
+  "desc": "recording CHECK consent_version_not_empty replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-05",
+  "desc": "recording CHECK storage_provider replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-06",
+  "desc": "recording CHECK bucket_not_empty replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-07",
+  "desc": "recording CHECK storage_key_is_key replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-08",
+  "desc": "recording CHECK mime_type_audio replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-09",
+  "desc": "recording CHECK file_extension replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-10",
+  "desc": "recording CHECK file_size_positive replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-11",
+  "desc": "recording CHECK sha256_format replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-12",
+  "desc": "recording CHECK duration_positive replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-13",
+  "desc": "recording CHECK upload_status replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-14",
+  "desc": "recording CHECK recording_status replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-15",
+  "desc": "recording CHECK upload_lifecycle replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-16",
+  "desc": "recording CHECK upload_failure_reason replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22-17",
+  "desc": "recording CHECK soft_delete replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22b-01",
+  "desc": "employees CHECK code_not_empty replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22b-02",
+  "desc": "employees CHECK name_not_empty replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22b-03",
+  "desc": "employees CHECK designation_not_blank replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22b-04",
+  "desc": "employees CHECK status replaced by CHECK (true)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22c-01",
+  "desc": "self-manager CHECK chk_employees_not_own_manager weakened",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22c-02",
+  "desc": "self-manager CHECK chk_employees_not_own_legacy_manager weakened",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "22d",
+  "desc": "CHECK weakened but every required token kept (OR true): only the golden hash catches it",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "23-01",
+  "desc": "trigger trg_employees_set_updated_at dropped",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "23-02",
+  "desc": "trigger trg_call_recordings_set_updated_at dropped",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "23-03",
+  "desc": "trigger trg_employees_protect_uuid dropped",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "23-04",
+  "desc": "trigger trg_employees_sync_manager_link dropped",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "23-05",
+  "desc": "trigger trg_call_recordings_sync_employee_link dropped",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "24a",
+  "desc": "trg_employees_protect_uuid recreated without its WHEN",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "24b",
+  "desc": "unexpected extra trigger on employees",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "24c",
+  "desc": "trg_employees_protect_uuid with wrong UPDATE OF columns",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "25",
+  "desc": "invalid index left by a failed CREATE UNIQUE INDEX CONCURRENTLY",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "26",
+  "desc": "identity sequence restarted at 1 (would duplicate legacy ids)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "26b",
+  "desc": "identity sequence set to CYCLE",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "27",
+  "desc": "clone contains no employee or recording data",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "28",
+  "desc": "source/clone count parity fails (wrong employee count supplied)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "29-01",
+  "desc": "direct EXECUTE granted on employees_protect_uuid()",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "29-02",
+  "desc": "direct EXECUTE granted on employees_sync_manager_link()",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "29-03",
+  "desc": "direct EXECUTE granted on call_recordings_sync_employee_link()",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "29b",
+  "desc": "PUBLIC EXECUTE granted on a sync function",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "29c",
+  "desc": "set_updated_at ACL altered",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "30",
+  "desc": "identity sequence attached to an unintended column",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "31",
+  "desc": "trigger function body replaced",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "32",
+  "desc": "function-body hashes not supplied",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "33",
+  "desc": "golden CHECK hashes not supplied",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G01",
+  "desc": "golden parser: golden_chk omitted",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G02",
+  "desc": "golden parser: golden_chk empty string",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G03",
+  "desc": "golden parser: one entry removed (20)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G04",
+  "desc": "golden parser: extra valid-shape entry with an unexpected name (22)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G05",
+  "desc": "golden parser: one entry duplicated, same hash (22)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G06",
+  "desc": "golden parser: one entry duplicated with a different hash (22)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G07",
+  "desc": "golden parser: trailing semicolon",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G08",
+  "desc": "golden parser: empty segment in the middle",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G09",
+  "desc": "golden parser: leading space in a name",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G10",
+  "desc": "golden parser: uppercase hash",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G11",
+  "desc": "golden parser: 31-character hash",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G12",
+  "desc": "golden parser: extra \"=\" component",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G13",
+  "desc": "golden parser: empty name",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "G14",
+  "desc": "golden parser: valid shape, wrong md5",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "34a",
+  "desc": "post-data restore collides with a pre-created index name",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "34b",
+  "desc": "post-data restore run twice on the same target (every object already exists)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "0z",
+  "desc": "final control on a fresh copy of the baseline",
+  "pass": true,
+  "failures": []
+ }
+]

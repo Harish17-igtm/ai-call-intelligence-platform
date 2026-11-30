@@ -1,0 +1,6 @@
+DO
+CREATE ROLE
+GRANT ROLE
+REVOKE
+GRANT
+D8: role created WITHOUT a password. Set it now with:  \password m1s_platform

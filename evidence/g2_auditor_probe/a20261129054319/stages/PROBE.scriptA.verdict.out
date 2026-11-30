@@ -1,0 +1,9 @@
+{
+ "checks": 30,
+ "by_status": {
+  "PASS": 27,
+  "INFO": 3
+ },
+ "z99": "PASS",
+ "not_pass": []
+}

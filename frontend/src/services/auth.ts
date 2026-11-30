@@ -23,7 +23,7 @@ import { ApiError, UnexpectedResponseError, apiRequest } from "./api";
 
 export interface SessionUser {
   readonly userId: string;
-  readonly organizationId: string;
+  readonly organizationId: string | null;
   readonly roleCode: string;
   /** Loaded from GET /api/auth/me; null until then. */
   readonly fullName: string | null;
@@ -141,7 +141,7 @@ function parseLoginResponse(payload: unknown): Session {
     typeof body.expiresAt !== "number" ||
     !Number.isFinite(body.expiresAt) ||
     !isText(user.userId) ||
-    !isText(user.organizationId) ||
+    !(isText(user.organizationId) || user.organizationId === null) ||
     !isText(user.roleCode)
   ) {
     throw new UnexpectedResponseError();
@@ -171,6 +171,7 @@ function parseMeResponse(payload: unknown): SessionUser {
   ) {
     throw new UnexpectedResponseError();
   }
+
   return {
     userId: user.userId,
     organizationId: user.organizationId,
@@ -180,16 +181,38 @@ function parseMeResponse(payload: unknown): SessionUser {
   };
 }
 
+function parsePlatformMeResponse(payload: unknown): SessionUser {
+  const body = (typeof payload === "object" && payload !== null ? payload : {}) as Record<string, unknown>;
+  const user = (typeof body.user === "object" && body.user !== null ? body.user : {}) as Record<string, unknown>;
+  if (
+    !isText(user.userId) ||
+    user.organizationId !== null ||
+    user.roleCode !== "SUPER_ADMIN" ||
+    !isText(user.fullName) ||
+    typeof user.email !== "string"
+  ) {
+    throw new UnexpectedResponseError();
+  }
+  return {
+    userId: user.userId,
+    organizationId: null,
+    roleCode: "SUPER_ADMIN",
+    fullName: user.fullName,
+    organizationName: null,
+  };
+}
+
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
 
 /** Signs in with the organization code, login ID and password. Errors come from services/api. */
 export async function signIn(credentials: LoginCredentials): Promise<Session> {
+  const organizationCode = credentials.organizationCode.trim();
   const payload = await apiRequest<unknown>("/api/auth/login", {
     method: "POST",
     body: {
-      organizationCode: credentials.organizationCode,
+      organizationCode: organizationCode === "" ? null : organizationCode,
       loginIdentifier: credentials.loginIdentifier,
       password: credentials.password,
     },
@@ -202,8 +225,25 @@ export async function signIn(credentials: LoginCredentials): Promise<Session> {
   return next;
 }
 
+/**
+ * Changes the signed-in user's own password (the first sign-in with a temporary password is refused everywhere else until this succeeds).
+ * On success the server issues a fresh token, which replaces the session token in memory. Neither password is stored or logged here.
+ * Errors come from services/api (403 = wrong current password, 422 = weak or reused new password); they do NOT end the session.
+ */
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  const current = session;
+  const payload = await authorizedRequest<unknown>("/api/auth/change-password", { method: "POST", body: { currentPassword, newPassword } });
+  const next = parseLoginResponse(payload);
+  if (current === null || session !== current) {
+    return;   // signed out while the request was running: nothing to replace
+  }
+  profileRequest = null;
+  setSession(next);
+  scheduleExpiry(next.expiresAt);
+}
+
 /** Sends an authenticated request; a 401 answer ends the session (the token is no longer valid). */
-export async function authorizedRequest<T>(path: string, options: { method?: "GET" | "POST" | "PATCH"; body?: unknown } = {}): Promise<T> {
+export async function authorizedRequest<T>(path: string, options: { method?: "GET" | "POST" | "PATCH" | "PUT"; body?: unknown } = {}): Promise<T> {
   const current = session;
   if (current === null) {
     throw new ApiError(401, "UNAUTHORIZED", "Authentication is required.", undefined);
@@ -231,7 +271,9 @@ export function loadCurrentUser(): Promise<SessionUser | null> {
     return Promise.resolve(null);
   }
   const request = (async () => {
-    const user = parseMeResponse(await authorizedRequest<unknown>("/api/auth/me"));
+    const user = current.user.roleCode === "SUPER_ADMIN"
+      ? parsePlatformMeResponse(await authorizedRequest<unknown>("/api/platform/auth/me"))
+      : parseMeResponse(await authorizedRequest<unknown>("/api/auth/me"));
     if (session !== current) {
       return null;
     }
@@ -256,6 +298,7 @@ const ROLE_LABELS: Readonly<Record<string, string>> = {
   COMPANY_ADMIN: "Company Admin",
   MANAGER: "Manager",
   EMPLOYEE: "Employee",
+  SUPER_ADMIN: "Super Admin",
 };
 
 /** A readable name for a role code. */

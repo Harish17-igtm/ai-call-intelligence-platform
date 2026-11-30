@@ -1,0 +1,7 @@
+{
+ "validator_ok": false,
+ "errors": [
+  "34a.restore_postdata: exit 1 != expected 0",
+  "34a.restore_postdata: error text in a successful stage"
+ ]
+}

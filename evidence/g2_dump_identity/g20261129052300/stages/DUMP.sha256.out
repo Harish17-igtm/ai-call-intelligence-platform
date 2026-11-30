@@ -1,0 +1,18 @@
+{
+ "data.dump": {
+  "sha256": "1577e816b38a9b8db9ebab2245569127e41715af5d85c2de17bacb1b4390b7ff",
+  "bytes": 133498
+ },
+ "refused.dump": {
+  "sha256": "4cb4262ab6124c2982644e949d7389bc7e894f02288fece8aaa15b4e003b2c6a",
+  "bytes": 132489
+ },
+ "schema_a.dump": {
+  "sha256": "bc691be8d431b72ae9df94239eb510d79352ca1e66a2c2c2674a11fe5ba58313",
+  "bytes": 123767
+ },
+ "schema_b.dump": {
+  "sha256": "946e6177f728c20be818860da15c49c702bfc41e1ee2c175062364d620a644d4",
+  "bytes": 123767
+ }
+}

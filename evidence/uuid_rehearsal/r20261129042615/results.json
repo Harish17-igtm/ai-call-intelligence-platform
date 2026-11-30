@@ -1,0 +1,936 @@
+[
+ {
+  "id": "0",
+  "desc": "control on a fresh copy of the baseline",
+  "pass": false,
+  "failures": [
+   "0.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "0.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "0.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "0.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "0b",
+  "desc": "control, data-only stage (pre-data + data restored, no post-data)",
+  "pass": false,
+  "failures": [
+   "0b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "0b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "0c",
+  "desc": "control on a clone restored in three sections from a dump of the baseline",
+  "pass": false,
+  "failures": [
+   "0c.B_dataonly.compare: malformed result row: [\"ROLLBACK\"]",
+   "0c.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "0c.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "1a",
+  "desc": "duplicate employee UUID, different organizations (violates employees_pkey only)",
+  "pass": false,
+  "failures": [
+   "1a.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "1a.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "1a.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "1a.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "1b",
+  "desc": "duplicate employee UUID, same organization (violates employees_pkey and uq_employees_id_org)",
+  "pass": false,
+  "failures": [
+   "1b.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "1b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "1b.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "1b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "2a",
+  "desc": "duplicate legacy id, different organizations (violates uq_employees_legacy_employee_id only)",
+  "pass": false,
+  "failures": [
+   "2a.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "2a.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "2a.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "2a.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "2b",
+  "desc": "duplicate legacy id, same organization (violates both legacy uniques)",
+  "pass": false,
+  "failures": [
+   "2b.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "2b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "2b.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "2b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "3",
+  "desc": "manager UUID points at no employee",
+  "pass": false,
+  "failures": [
+   "3.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "3.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "3.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "3.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "4",
+  "desc": "legacy manager id points at no employee",
+  "pass": false,
+  "failures": [
+   "4.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "4.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "4.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "4.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "5",
+  "desc": "UUID and legacy manager are different employees of the same organization (no constraint removed)",
+  "pass": false,
+  "failures": [
+   "5.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "5.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "5.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "5.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "6",
+  "desc": "manager in another organization (both ids consistent)",
+  "pass": false,
+  "failures": [
+   "6.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "6.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "6.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "6.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "6a",
+  "desc": "only the manager UUID crosses organizations",
+  "pass": false,
+  "failures": [
+   "6a.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "6a.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "6a.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "6a.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "7",
+  "desc": "employee is their own manager (FKs satisfied; only the two self-manager CHECKs block it)",
+  "pass": false,
+  "failures": [
+   "7.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "7.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "7.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "7.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "8",
+  "desc": "recording employee UUID points at no employee",
+  "pass": false,
+  "failures": [
+   "8.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "8.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "8.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "8.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "9",
+  "desc": "recording legacy employee id points at no employee",
+  "pass": false,
+  "failures": [
+   "9.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "9.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "9.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "9.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "10",
+  "desc": "recording references an employee of another organization (both ids consistent)",
+  "pass": false,
+  "failures": [
+   "10.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "10.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "10.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "10.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "11",
+  "desc": "employee organization does not exist",
+  "pass": false,
+  "failures": [
+   "11.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "11.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "11.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "11.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "12",
+  "desc": "recording organization does not exist",
+  "pass": false,
+  "failures": [
+   "12.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "12.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "12.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "12.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "13",
+  "desc": "RLS hides rows: run as the table owner under FORCE RLS (no bypass)",
+  "pass": false,
+  "failures": [
+   "13.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "13.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "14",
+  "desc": "RLS disabled on employees, run as superuser",
+  "pass": false,
+  "failures": [
+   "14.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "14.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "14.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "14.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "14b",
+  "desc": "mixed RLS state at the data-only stage (employees enabled only)",
+  "pass": false,
+  "failures": [
+   "14b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "14b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "15",
+  "desc": "RLS enabled but FORCE RLS disabled on employees",
+  "pass": false,
+  "failures": [
+   "15.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "15.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "15.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "15.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "15b",
+  "desc": "RLS enabled everywhere, FORCE missing on employees, data-only stage",
+  "pass": false,
+  "failures": [
+   "15b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "15b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "16",
+  "desc": "identity without direct BYPASSRLS and not superuser (data-only stage, no RLS yet)",
+  "pass": false,
+  "failures": [
+   "16.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "16.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "16b",
+  "desc": "identity that only inherits a BYPASSRLS role (membership is not a direct attribute)",
+  "pass": false,
+  "failures": [
+   "16b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "16b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "17",
+  "desc": "clone_source missing",
+  "pass": false,
+  "failures": [
+   "17.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "17.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "18",
+  "desc": "dump_sha256 missing",
+  "pass": false,
+  "failures": [
+   "18.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "18.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "18b-1",
+  "desc": "dump_sha256 63 characters",
+  "pass": false,
+  "failures": [
+   "18b-1.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "18b-1.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "18b-2",
+  "desc": "dump_sha256 65 characters",
+  "pass": false,
+  "failures": [
+   "18b-2.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "18b-2.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "18b-3",
+  "desc": "dump_sha256 64 characters with a non-hex character",
+  "pass": false,
+  "failures": [
+   "18b-3.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "18b-3.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "19a",
+  "desc": "invalid stage \"Final\"",
+  "pass": false,
+  "failures": [
+   "19a.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "19a.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "19b",
+  "desc": "invalid stage \"predata\"",
+  "pass": false,
+  "failures": [
+   "19b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "19b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "19c",
+  "desc": "empty stage",
+  "pass": false,
+  "failures": [
+   "19c.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "19c.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "19d",
+  "desc": "stage omitted",
+  "pass": false,
+  "failures": [
+   "19d.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "19d.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "20",
+  "desc": "required FK missing",
+  "pass": false,
+  "failures": [
+   "20.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "20.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "21",
+  "desc": "FK exists but NOT VALID",
+  "pass": false,
+  "failures": [
+   "21.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "21.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-01",
+  "desc": "recording CHECK filename_not_empty replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-02",
+  "desc": "recording CHECK customer_ref_not_blank replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-03",
+  "desc": "recording CHECK outcome_not_blank replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-03.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-03.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-04",
+  "desc": "recording CHECK consent_version_not_empty replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-04.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-04.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-05",
+  "desc": "recording CHECK storage_provider replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-05.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-05.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-06",
+  "desc": "recording CHECK bucket_not_empty replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-06.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-06.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-07",
+  "desc": "recording CHECK storage_key_is_key replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-07.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-07.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-08",
+  "desc": "recording CHECK mime_type_audio replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-08.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-08.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-09",
+  "desc": "recording CHECK file_extension replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-09.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-09.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-10",
+  "desc": "recording CHECK file_size_positive replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-10.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-10.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-11",
+  "desc": "recording CHECK sha256_format replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-11.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-11.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-12",
+  "desc": "recording CHECK duration_positive replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-12.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-12.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-13",
+  "desc": "recording CHECK upload_status replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-13.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-13.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-14",
+  "desc": "recording CHECK recording_status replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-14.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-14.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-15",
+  "desc": "recording CHECK upload_lifecycle replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-15.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-15.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-16",
+  "desc": "recording CHECK upload_failure_reason replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-16.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-16.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22-17",
+  "desc": "recording CHECK soft_delete replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22-17.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22-17.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22b-01",
+  "desc": "employees CHECK code_not_empty replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22b-01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22b-01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22b-02",
+  "desc": "employees CHECK name_not_empty replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22b-02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22b-02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22b-03",
+  "desc": "employees CHECK designation_not_blank replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22b-03.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22b-03.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22b-04",
+  "desc": "employees CHECK status replaced by CHECK (true)",
+  "pass": false,
+  "failures": [
+   "22b-04.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22b-04.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22c-01",
+  "desc": "self-manager CHECK chk_employees_not_own_manager weakened",
+  "pass": false,
+  "failures": [
+   "22c-01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22c-01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22c-02",
+  "desc": "self-manager CHECK chk_employees_not_own_legacy_manager weakened",
+  "pass": false,
+  "failures": [
+   "22c-02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22c-02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "22d",
+  "desc": "CHECK weakened but every required token kept (OR true): only the golden hash catches it",
+  "pass": false,
+  "failures": [
+   "22d.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "22d.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "23-01",
+  "desc": "trigger trg_employees_set_updated_at dropped",
+  "pass": false,
+  "failures": [
+   "23-01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "23-01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "23-02",
+  "desc": "trigger trg_call_recordings_set_updated_at dropped",
+  "pass": false,
+  "failures": [
+   "23-02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "23-02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "23-03",
+  "desc": "trigger trg_employees_protect_uuid dropped",
+  "pass": false,
+  "failures": [
+   "23-03.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "23-03.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "23-04",
+  "desc": "trigger trg_employees_sync_manager_link dropped",
+  "pass": false,
+  "failures": [
+   "23-04.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "23-04.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "23-05",
+  "desc": "trigger trg_call_recordings_sync_employee_link dropped",
+  "pass": false,
+  "failures": [
+   "23-05.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "23-05.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "24a",
+  "desc": "trg_employees_protect_uuid recreated without its WHEN",
+  "pass": false,
+  "failures": [
+   "24a.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "24a.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "24b",
+  "desc": "unexpected extra trigger on employees",
+  "pass": false,
+  "failures": [
+   "24b.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "24b.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "24c",
+  "desc": "trg_employees_protect_uuid with wrong UPDATE OF columns",
+  "pass": false,
+  "failures": [
+   "24c.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "24c.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "25",
+  "desc": "invalid index left by a failed CREATE UNIQUE INDEX CONCURRENTLY",
+  "pass": false,
+  "failures": [
+   "25.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "25.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "25.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "25.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "26",
+  "desc": "identity sequence restarted at 1 (would duplicate legacy ids)",
+  "pass": false,
+  "failures": [
+   "26.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "26.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "26.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "26.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "26b",
+  "desc": "identity sequence set to CYCLE",
+  "pass": false,
+  "failures": [
+   "26b.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "26b.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "26b.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "26b.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "27",
+  "desc": "clone contains no employee or recording data",
+  "pass": false,
+  "failures": [
+   "27.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "27.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "27.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "27.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "28",
+  "desc": "source/clone count parity fails (wrong employee count supplied)",
+  "pass": false,
+  "failures": [
+   "28.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "28.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "29-01",
+  "desc": "direct EXECUTE granted on employees_protect_uuid()",
+  "pass": false,
+  "failures": [
+   "29-01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "29-01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "29-02",
+  "desc": "direct EXECUTE granted on employees_sync_manager_link()",
+  "pass": false,
+  "failures": [
+   "29-02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "29-02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "29-03",
+  "desc": "direct EXECUTE granted on call_recordings_sync_employee_link()",
+  "pass": false,
+  "failures": [
+   "29-03.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "29-03.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "29b",
+  "desc": "PUBLIC EXECUTE granted on a sync function",
+  "pass": false,
+  "failures": [
+   "29b.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "29b.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "29c",
+  "desc": "set_updated_at ACL altered",
+  "pass": false,
+  "failures": [
+   "29c.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "29c.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "30",
+  "desc": "identity sequence attached to an unintended column",
+  "pass": false,
+  "failures": [
+   "30.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "30.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "30.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "30.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "31",
+  "desc": "trigger function body replaced",
+  "pass": false,
+  "failures": [
+   "31.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "31.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "32",
+  "desc": "function-body hashes not supplied",
+  "pass": false,
+  "failures": [
+   "32.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "32.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "33",
+  "desc": "golden CHECK hashes not supplied",
+  "pass": false,
+  "failures": [
+   "33.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "33.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G01",
+  "desc": "golden parser: golden_chk omitted",
+  "pass": false,
+  "failures": [
+   "G01.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G01.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G02",
+  "desc": "golden parser: golden_chk empty string",
+  "pass": false,
+  "failures": [
+   "G02.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G02.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G03",
+  "desc": "golden parser: one entry removed (20)",
+  "pass": false,
+  "failures": [
+   "G03.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G03.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G04",
+  "desc": "golden parser: extra valid-shape entry with an unexpected name (22)",
+  "pass": false,
+  "failures": [
+   "G04.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G04.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G05",
+  "desc": "golden parser: one entry duplicated, same hash (22)",
+  "pass": false,
+  "failures": [
+   "G05.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G05.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G06",
+  "desc": "golden parser: one entry duplicated with a different hash (22)",
+  "pass": false,
+  "failures": [
+   "G06.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G06.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G07",
+  "desc": "golden parser: trailing semicolon",
+  "pass": false,
+  "failures": [
+   "G07.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G07.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G08",
+  "desc": "golden parser: empty segment in the middle",
+  "pass": false,
+  "failures": [
+   "G08.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G08.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G09",
+  "desc": "golden parser: leading space in a name",
+  "pass": false,
+  "failures": [
+   "G09.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G09.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G10",
+  "desc": "golden parser: uppercase hash",
+  "pass": false,
+  "failures": [
+   "G10.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G10.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G11",
+  "desc": "golden parser: 31-character hash",
+  "pass": false,
+  "failures": [
+   "G11.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G11.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G12",
+  "desc": "golden parser: extra \"=\" component",
+  "pass": false,
+  "failures": [
+   "G12.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G12.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G13",
+  "desc": "golden parser: empty name",
+  "pass": false,
+  "failures": [
+   "G13.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G13.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "G14",
+  "desc": "golden parser: valid shape, wrong md5",
+  "pass": false,
+  "failures": [
+   "G14.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "G14.A.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ },
+ {
+  "id": "34a",
+  "desc": "post-data restore collides with a pre-created index name",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "34b",
+  "desc": "post-data restore run twice on the same target (every object already exists)",
+  "pass": true,
+  "failures": []
+ },
+ {
+  "id": "0z",
+  "desc": "final control on a fresh copy of the baseline",
+  "pass": false,
+  "failures": [
+   "0z.pre.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "0z.pre.B.compare: malformed result row: [\"ROLLBACK\"]",
+   "0z.A.compare: malformed result row: [\"ROLLBACK\"]",
+   "0z.B.compare: malformed result row: [\"ROLLBACK\"]"
+  ]
+ }
+]

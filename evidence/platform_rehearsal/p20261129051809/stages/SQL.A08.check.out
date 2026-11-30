@@ -1,0 +1,5 @@
+{
+ "login": "m1s_app",
+ "expected": "(statement succeeded)",
+ "observed": "INSERT 0 1"
+}

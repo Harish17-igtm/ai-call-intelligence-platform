@@ -1,0 +1,16 @@
+BEGIN
+id,descr,status
+P01,role exists,FAIL
+P02,can log in,FAIL
+P03,not a superuser,FAIL
+P04,BYPASSRLS set directly,FAIL
+P05,"no CREATEROLE, CREATEDB or REPLICATION",FAIL
+P06,connection limit is set (> 0),FAIL
+P07,inherits ai_call_platform privileges,FAIL
+P08,membership grant has INHERIT true and SET false,FAIL
+P09,not a member of ai_call_app in any way,FAIL
+P10,member of no role other than ai_call_platform,PASS
+P11,"owns no relation, function or schema in this database",FAIL
+P12,the platform and tenant identity helpers exist (018),PASS
+Z99,all checks pass,FAIL
+ROLLBACK

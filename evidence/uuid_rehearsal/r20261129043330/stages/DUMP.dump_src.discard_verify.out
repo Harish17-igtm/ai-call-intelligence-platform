@@ -1,0 +1,4 @@
+{
+ "database": "dump_src",
+ "exists_after_drop": false
+}

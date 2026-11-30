@@ -1,0 +1,2 @@
+ERROR:  permission denied to alter role
+DETAIL:  Only roles with the CREATEROLE attribute and the ADMIN option on role "g2_dump_schema" may alter this role.

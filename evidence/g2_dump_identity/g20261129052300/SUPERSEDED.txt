@@ -1,0 +1,1 @@
+SUPERSEDED: test-script defect (invalid has_sequence_privilege on a non-sequence; wrong column in the UPDATE denial test). Not final evidence. Final run: g20261129052410.

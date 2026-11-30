@@ -8,6 +8,7 @@
  * - 404 NOT_FOUND for a malformed, unknown or other-organization employee id;
  * - 403 FORBIDDEN for an employee this API may not change (an administrator, or your own record);
  * - 409 CONFLICT for duplicates and for state conflicts (inactive, already inactive, has reports);
+ * - 409 LIMIT_EXCEEDED when the plan's employee limit is reached (creating only);
  * - 422 UNPROCESSABLE_ENTITY for a department or manager that is not available;
  * - 503 when the database cannot be used (the same convention as GET /api/auth/me).
  * The organization is never taken from the request, and the request body is never logged.
@@ -25,7 +26,8 @@ import {
   listEmployees,
   updateEmployee,
 } from './employees.service.js';
-import { createEmployeeSchema, deactivateEmployeeSchema, isPositiveId, updateEmployeeSchema } from './employees.validation.js';
+import { normalizeEmployeeId } from '../../common/tenant-identifiers.js';
+import { createEmployeeSchema, deactivateEmployeeSchema, updateEmployeeSchema } from './employees.validation.js';
 
 export const INVALID_EMPLOYEE_MESSAGE = 'The employee details are not valid.';
 
@@ -43,6 +45,11 @@ export const REFUSAL_ANSWERS: Readonly<Record<EmployeeRefusal, { readonly status
   inactive: { status: 409, code: 'CONFLICT', message: 'This employee is inactive.' },
   already_inactive: { status: 409, code: 'CONFLICT', message: 'This employee is already inactive.' },
   has_reports: { status: 409, code: 'CONFLICT', message: "Reassign this manager's team members before deactivating." },
+  limit_reached: {
+    status: 409,
+    code: 'LIMIT_EXCEEDED',
+    message: "Your plan's employee limit has been reached. Please contact your platform administrator.",
+  },
 };
 
 const refusal = (reason: EmployeeRefusal): HttpError => {
@@ -56,10 +63,9 @@ const answerFor = (error: unknown): Error =>
 
 const badRequest = (): HttpError => new HttpError(400, 'BAD_REQUEST', INVALID_EMPLOYEE_MESSAGE);
 
-/** The :employeeId path value, or null when it is not a positive id (answered like an unknown id). */
+/** The :employeeId path value (a UUID, lower-cased), or null when it is not one (answered like an unknown id). */
 function employeeIdFrom(req: Request): string | null {
-  const value: unknown = req.params['employeeId'];
-  return isPositiveId(value) ? value : null;
+  return normalizeEmployeeId(req.params['employeeId']);
 }
 
 /** GET /api/employees */

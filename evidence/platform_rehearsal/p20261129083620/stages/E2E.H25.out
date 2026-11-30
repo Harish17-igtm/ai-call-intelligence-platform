@@ -1,0 +1,6 @@
+{
+ "before_any_subscription": 200,
+ "assign_expired": 201,
+ "tenant_after_expiry": 403,
+ "super_admin_unaffected": 200
+}

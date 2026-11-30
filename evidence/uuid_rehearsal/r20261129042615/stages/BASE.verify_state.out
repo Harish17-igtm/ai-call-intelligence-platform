@@ -1,0 +1,211 @@
+Pager usage is off.
+Null display is "<null>".
+DO
+       detected_state        |          database           | connected_as | is_superuser |                                                   server_version                                                   
+-----------------------------+-----------------------------+--------------+--------------+--------------------------------------------------------------------------------------------------------------------
+ AFTER_017 (cutover applied) | ai_call_uuid_migration_test | postgres     | t            | PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+(1 row)
+
+--- 1. columns
+   table_name    |        column_name         |         type          | not_null | identity |   default_expr    
+-----------------+----------------------------+-----------------------+----------+----------+-------------------
+ call_recordings | recording_id               | bigint                | t        | a        | <null>
+ call_recordings | organization_id            | character varying(50) | t        |          | <null>
+ call_recordings | legacy_employee_id         | bigint                | t        |          | <null>
+ call_recordings | employee_id                | uuid                  | t        |          | <null>
+ employees       | legacy_employee_id         | bigint                | t        | a        | <null>
+ employees       | organization_id            | character varying(50) | t        |          | <null>
+ employees       | user_id                    | bigint                | f        |          | <null>
+ employees       | legacy_manager_employee_id | bigint                | f        |          | <null>
+ employees       | employee_code              | character varying(50) | t        |          | <null>
+ employees       | employee_id                | uuid                  | t        |          | gen_random_uuid()
+ employees       | manager_employee_id        | uuid                  | f        |          | <null>
+(11 rows)
+
+--- 2. constraints (key columns, referenced columns, validated, deferrable, deferred, delete/update action)
+   table_name    |                    conname                    | kind |                                columns                                 | references_table |         referenced_columns         | validated | deferrable | deferred | on_delete | on_update 
+-----------------+-----------------------------------------------+------+------------------------------------------------------------------------+------------------+------------------------------------+-----------+------------+----------+-----------+-----------
+ call_recordings | chk_call_recordings_bucket_not_empty          | c    | storage_bucket                                                         | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_consent_version_not_empty | c    | consent_version                                                        | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_customer_ref_not_blank    | c    | customer_reference                                                     | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_duration_positive         | c    | duration_seconds                                                       | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_file_extension            | c    | file_extension                                                         | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_file_size_positive        | c    | file_size_bytes                                                        | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_filename_not_empty        | c    | original_filename                                                      | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_mime_type_audio           | c    | mime_type                                                              | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_outcome_not_blank         | c    | call_outcome                                                           | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_recording_status          | c    | recording_status                                                       | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_sha256_format             | c    | file_sha256                                                            | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_soft_delete               | c    | deleted_at,deleted_by_user_id                                          | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_storage_key_is_key        | c    | storage_key                                                            | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_storage_provider          | c    | storage_provider                                                       | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_upload_failure_reason     | c    | upload_status,upload_failure_reason                                    | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_upload_lifecycle          | c    | upload_status,uploaded_at,file_size_bytes,file_sha256,recording_status | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | chk_call_recordings_upload_status             | c    | upload_status                                                          | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | fk_call_recordings_category_same_org          | f    | category_id,organization_id                                            | call_categories  | category_id,organization_id        | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_deleted_by_same_org        | f    | deleted_by_user_id,organization_id                                     | users            | user_id,organization_id            | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_employee_same_org          | f    | employee_id,organization_id                                            | employees        | employee_id,organization_id        | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_legacy_employee_same_org   | f    | legacy_employee_id,organization_id                                     | employees        | legacy_employee_id,organization_id | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_organization               | f    | organization_id                                                        | organizations    | organization_id                    | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_product_service_same_org   | f    | product_service_id,organization_id                                     | product_services | product_service_id,organization_id | t         | f          | f        | r         | a
+ call_recordings | fk_call_recordings_uploader_same_org          | f    | uploaded_by_user_id,organization_id                                    | users            | user_id,organization_id            | t         | f          | f        | r         | a
+ call_recordings | call_recordings_category_id_not_null          | n    | category_id                                                            | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_consent_declared_at_not_null  | n    | consent_declared_at                                                    | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_consent_version_not_null      | n    | consent_version                                                        | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_created_at_not_null           | n    | created_at                                                             | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_employee_id_not_null          | n    | legacy_employee_id                                                     | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_employee_uuid_not_null        | n    | employee_id                                                            | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_file_extension_not_null       | n    | file_extension                                                         | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_mime_type_not_null            | n    | mime_type                                                              | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_organization_id_not_null      | n    | organization_id                                                        | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_original_filename_not_null    | n    | original_filename                                                      | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_product_service_id_not_null   | n    | product_service_id                                                     | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_recording_date_not_null       | n    | recording_date                                                         | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_recording_id_not_null         | n    | recording_id                                                           | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_storage_bucket_not_null       | n    | storage_bucket                                                         | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_storage_key_not_null          | n    | storage_key                                                            | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_storage_provider_not_null     | n    | storage_provider                                                       | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_updated_at_not_null           | n    | updated_at                                                             | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_upload_status_not_null        | n    | upload_status                                                          | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_uploaded_by_user_id_not_null  | n    | uploaded_by_user_id                                                    | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | call_recordings_pkey                          | p    | recording_id                                                           | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | uq_call_recordings_id_org                     | u    | recording_id,organization_id                                           | -                | <null>                             | t         | f          | f        |           |  
+ call_recordings | uq_call_recordings_storage_object             | u    | storage_bucket,storage_key                                             | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_code_not_empty                  | c    | employee_code                                                          | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_designation_not_blank           | c    | designation                                                            | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_name_not_empty                  | c    | full_name                                                              | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_not_own_legacy_manager          | c    | legacy_manager_employee_id,legacy_employee_id                          | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_not_own_manager                 | c    | manager_employee_id,employee_id                                        | -                | <null>                             | t         | f          | f        |           |  
+ employees       | chk_employees_status                          | c    | employment_status                                                      | -                | <null>                             | t         | f          | f        |           |  
+ employees       | fk_employees_department_same_org              | f    | department_id,organization_id                                          | departments      | department_id,organization_id      | t         | f          | f        | r         | a
+ employees       | fk_employees_legacy_manager_same_org          | f    | legacy_manager_employee_id,organization_id                             | employees        | legacy_employee_id,organization_id | t         | f          | f        | r         | a
+ employees       | fk_employees_manager_same_org                 | f    | manager_employee_id,organization_id                                    | employees        | employee_id,organization_id        | t         | f          | f        | r         | a
+ employees       | fk_employees_organization                     | f    | organization_id                                                        | organizations    | organization_id                    | t         | f          | f        | r         | a
+ employees       | fk_employees_user_same_org                    | f    | user_id,organization_id                                                | users            | user_id,organization_id            | t         | f          | f        | r         | a
+ employees       | employees_created_at_not_null                 | n    | created_at                                                             | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_employee_code_not_null              | n    | employee_code                                                          | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_employee_id_not_null                | n    | legacy_employee_id                                                     | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_employee_uuid_not_null              | n    | employee_id                                                            | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_employment_status_not_null          | n    | employment_status                                                      | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_full_name_not_null                  | n    | full_name                                                              | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_organization_id_not_null            | n    | organization_id                                                        | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_updated_at_not_null                 | n    | updated_at                                                             | -                | <null>                             | t         | f          | f        |           |  
+ employees       | employees_pkey                                | p    | employee_id                                                            | -                | <null>                             | t         | f          | f        |           |  
+ employees       | uq_employees_id_org                           | u    | employee_id,organization_id                                            | -                | <null>                             | t         | f          | f        |           |  
+ employees       | uq_employees_legacy_employee_id               | u    | legacy_employee_id                                                     | -                | <null>                             | t         | f          | f        |           |  
+ employees       | uq_employees_legacy_id_org                    | u    | legacy_employee_id,organization_id                                     | -                | <null>                             | t         | f          | f        |           |  
+ employees       | uq_employees_user_id                          | u    | user_id                                                                | -                | <null>                             | t         | f          | f        |           |  
+(70 rows)
+
+--- 3. indexes
+    tablename    |                  indexname                   |                                                                                          indexdef                                                                                           
+-----------------+----------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ call_recordings | call_recordings_pkey                         | CREATE UNIQUE INDEX call_recordings_pkey ON public.call_recordings USING btree (recording_id)
+ call_recordings | idx_call_recordings_org_category             | CREATE INDEX idx_call_recordings_org_category ON public.call_recordings USING btree (organization_id, category_id)
+ call_recordings | idx_call_recordings_org_date                 | CREATE INDEX idx_call_recordings_org_date ON public.call_recordings USING btree (organization_id, recording_date DESC, recording_id DESC)
+ call_recordings | idx_call_recordings_org_deleted_by           | CREATE INDEX idx_call_recordings_org_deleted_by ON public.call_recordings USING btree (organization_id, deleted_by_user_id) WHERE (deleted_by_user_id IS NOT NULL)
+ call_recordings | idx_call_recordings_org_employee_date        | CREATE INDEX idx_call_recordings_org_employee_date ON public.call_recordings USING btree (organization_id, employee_id, recording_date DESC, recording_id DESC)
+ call_recordings | idx_call_recordings_org_legacy_employee_date | CREATE INDEX idx_call_recordings_org_legacy_employee_date ON public.call_recordings USING btree (organization_id, legacy_employee_id, recording_date DESC, recording_id DESC)
+ call_recordings | idx_call_recordings_org_product_service      | CREATE INDEX idx_call_recordings_org_product_service ON public.call_recordings USING btree (organization_id, product_service_id)
+ call_recordings | idx_call_recordings_org_sha256               | CREATE INDEX idx_call_recordings_org_sha256 ON public.call_recordings USING btree (organization_id, file_sha256) WHERE (file_sha256 IS NOT NULL)
+ call_recordings | idx_call_recordings_org_status               | CREATE INDEX idx_call_recordings_org_status ON public.call_recordings USING btree (organization_id, recording_status, created_at) WHERE (recording_status IS NOT NULL)
+ call_recordings | idx_call_recordings_org_upload_incomplete    | CREATE INDEX idx_call_recordings_org_upload_incomplete ON public.call_recordings USING btree (organization_id, upload_status, created_at) WHERE ((upload_status)::text <> 'uploaded'::text)
+ call_recordings | idx_call_recordings_org_uploader             | CREATE INDEX idx_call_recordings_org_uploader ON public.call_recordings USING btree (organization_id, uploaded_by_user_id)
+ call_recordings | idx_call_recordings_retention_due            | CREATE INDEX idx_call_recordings_retention_due ON public.call_recordings USING btree (retention_expires_at) WHERE ((deleted_at IS NULL) AND (retention_expires_at IS NOT NULL))
+ call_recordings | uq_call_recordings_id_org                    | CREATE UNIQUE INDEX uq_call_recordings_id_org ON public.call_recordings USING btree (recording_id, organization_id)
+ call_recordings | uq_call_recordings_storage_object            | CREATE UNIQUE INDEX uq_call_recordings_storage_object ON public.call_recordings USING btree (storage_bucket, storage_key)
+ employees       | employees_pkey                               | CREATE UNIQUE INDEX employees_pkey ON public.employees USING btree (employee_id)
+ employees       | idx_employees_employee_code_lower            | CREATE INDEX idx_employees_employee_code_lower ON public.employees USING btree (lower((employee_code)::text))
+ employees       | idx_employees_org_department                 | CREATE INDEX idx_employees_org_department ON public.employees USING btree (organization_id, department_id)
+ employees       | idx_employees_org_legacy_manager             | CREATE INDEX idx_employees_org_legacy_manager ON public.employees USING btree (organization_id, legacy_manager_employee_id) WHERE (legacy_manager_employee_id IS NOT NULL)
+ employees       | idx_employees_org_manager                    | CREATE INDEX idx_employees_org_manager ON public.employees USING btree (organization_id, manager_employee_id) WHERE (manager_employee_id IS NOT NULL)
+ employees       | uq_employees_id_org                          | CREATE UNIQUE INDEX uq_employees_id_org ON public.employees USING btree (employee_id, organization_id)
+ employees       | uq_employees_legacy_employee_id              | CREATE UNIQUE INDEX uq_employees_legacy_employee_id ON public.employees USING btree (legacy_employee_id)
+ employees       | uq_employees_legacy_id_org                   | CREATE UNIQUE INDEX uq_employees_legacy_id_org ON public.employees USING btree (legacy_employee_id, organization_id)
+ employees       | uq_employees_org_code                        | CREATE UNIQUE INDEX uq_employees_org_code ON public.employees USING btree (organization_id, lower((employee_code)::text))
+ employees       | uq_employees_user_id                         | CREATE UNIQUE INDEX uq_employees_user_id ON public.employees USING btree (user_id)
+(24 rows)
+
+--- 4. triggers (non-internal)
+   table_name    |                 tgname                 | enabled |                                                                                                  definition                                                                                                   
+-----------------+----------------------------------------+---------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ employees       | trg_employees_protect_uuid             | O       | CREATE TRIGGER trg_employees_protect_uuid BEFORE UPDATE OF employee_id ON public.employees FOR EACH ROW WHEN ((old.employee_id IS DISTINCT FROM new.employee_id)) EXECUTE FUNCTION employees_protect_uuid()
+ employees       | trg_employees_set_updated_at           | O       | CREATE TRIGGER trg_employees_set_updated_at BEFORE UPDATE ON public.employees FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION set_updated_at()
+ employees       | trg_employees_sync_manager_link        | O       | CREATE TRIGGER trg_employees_sync_manager_link BEFORE INSERT OR UPDATE OF manager_employee_id, legacy_manager_employee_id ON public.employees FOR EACH ROW EXECUTE FUNCTION employees_sync_manager_link()
+ call_recordings | trg_call_recordings_set_updated_at     | O       | CREATE TRIGGER trg_call_recordings_set_updated_at BEFORE UPDATE ON public.call_recordings FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION set_updated_at()
+ call_recordings | trg_call_recordings_sync_employee_link | O       | CREATE TRIGGER trg_call_recordings_sync_employee_link BEFORE INSERT OR UPDATE OF employee_id, legacy_employee_id ON public.call_recordings FOR EACH ROW EXECUTE FUNCTION call_recordings_sync_employee_link()
+(5 rows)
+
+--- 5. row-level security
+   table_name    | rls_enabled | rls_forced | policies |    owner     
+-----------------+-------------+------------+----------+--------------
+ call_recordings | t           | t          |        2 | m1s_migrator
+ employees       | t           | t          |        2 | m1s_migrator
+(2 rows)
+
+--- 6. privileges, sizes, functions that mention the employee id columns
+          object           | kind |                                                 acl                                                 |               size                
+---------------------------+------+-----------------------------------------------------------------------------------------------------+-----------------------------------
+ employees_employee_id_seq | S    | {m1s_migrator=rwU/m1s_migrator,ai_call_app=U/m1s_migrator,ai_call_platform=U/m1s_migrator}          | <null>
+ employees                 | r    | {m1s_migrator=arwdDxtm/m1s_migrator,ai_call_app=arw/m1s_migrator,ai_call_platform=arw/m1s_migrator} | 8192 bytes table / 160 kB indexes
+ call_recordings           | r    | {m1s_migrator=arwdDxtm/m1s_migrator,ai_call_app=arw/m1s_migrator,ai_call_platform=arw/m1s_migrator} | 48 kB table / 200 kB indexes
+(3 rows)
+
+  identity_sequence_owner_column  
+----------------------------------
+ public.employees_employee_id_seq
+(1 row)
+
+           function_name            |  owner   | security_definer 
+------------------------------------+----------+------------------
+ call_recordings_sync_employee_link | postgres | f
+ employees_sync_manager_link        | postgres | f
+(2 rows)
+
+--- 7. per-organization counts and integrity checks (each "check" row must be 0 unless marked EXPECTED)
+CREATE TABLE
+DO
+  organization  |                    label                     | value 
+----------------+----------------------------------------------+-------
+ uuidtest_org_a | employees                                    |    10
+ uuidtest_org_a | employees with a manager                     |     7
+ uuidtest_org_a | employees without a login                    |     2
+ uuidtest_org_a | recordings                                   |    13
+ uuidtest_org_a | UUIDs missing on employees                   |     0
+ uuidtest_org_a | check: duplicate employee codes              |     1
+ uuidtest_org_a | check: duplicate employee UUIDs              |     0
+ uuidtest_org_a | check: employee manages themselves           |     0
+ uuidtest_org_a | check: employee user in another organization |     0
+ uuidtest_org_a | check: manager orphan (legacy id)            |     0
+ uuidtest_org_a | check: manager orphan (UUID)                 |     0
+ uuidtest_org_a | check: manager pair mismatch (id vs UUID)    |     0
+ uuidtest_org_a | check: manager UUID set without legacy id    |     0
+ uuidtest_org_a | check: recording orphan (legacy id)          |     0
+ uuidtest_org_a | check: recording orphan (UUID)               |     0
+ uuidtest_org_a | check: recording pair mismatch (id vs UUID)  |     0
+ uuidtest_org_a | check: recordings without UUID               |     0
+ uuidtest_org_b | employees                                    |    10
+ uuidtest_org_b | employees with a manager                     |     7
+ uuidtest_org_b | employees without a login                    |     2
+ uuidtest_org_b | recordings                                   |    13
+ uuidtest_org_b | UUIDs missing on employees                   |     0
+ uuidtest_org_b | check: duplicate employee codes              |     1
+ uuidtest_org_b | check: duplicate employee UUIDs              |     0
+ uuidtest_org_b | check: employee manages themselves           |     0
+ uuidtest_org_b | check: employee user in another organization |     0
+ uuidtest_org_b | check: manager orphan (legacy id)            |     0
+ uuidtest_org_b | check: manager orphan (UUID)                 |     0
+ uuidtest_org_b | check: manager pair mismatch (id vs UUID)    |     0
+ uuidtest_org_b | check: manager UUID set without legacy id    |     0
+ uuidtest_org_b | check: recording orphan (legacy id)          |     0
+ uuidtest_org_b | check: recording orphan (UUID)               |     0
+ uuidtest_org_b | check: recording pair mismatch (id vs UUID)  |     0
+ uuidtest_org_b | check: recordings without UUID               |     0
+(34 rows)
+
+                     summary                     | failing_checks 
+-------------------------------------------------+----------------
+ checks that are not 0 (excluding EXPECTED rows) |              2
+(1 row)
+
+DROP TABLE

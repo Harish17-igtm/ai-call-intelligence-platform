@@ -16,13 +16,14 @@
  * - The client IP is the TCP peer address: Express "trust proxy" is not enabled. Behind a
  *   reverse proxy every client would share the proxy's address until that is configured.
  */
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { authenticate } from '../middleware/authentication.middleware.js';
+import { authenticate, authenticateAllowingPasswordChange } from '../middleware/authentication.middleware.js';
 import { HttpError } from '../middleware/error.middleware.js';
 import { requireTenantContext } from '../middleware/tenant.middleware.js';
-import { loginHandler, meHandler } from '../modules/auth/auth.controller.js';
+import { changePasswordHandler, loginHandler, meHandler } from '../modules/auth/auth.controller.js';
 import { prepareLoginService } from '../modules/auth/login.service.js';
+import { createPlatformIpRateLimitMiddleware } from '../modules/platform-auth/platform-rate-limiter.js';
 
 export const LOGIN_RATE_LIMIT_WINDOW_MS = 60_000;
 export const LOGIN_RATE_LIMIT_MAX = 10;
@@ -47,8 +48,37 @@ export function createAuthRouter(): Router {
     },
   });
 
-  router.post('/login', loginLimiter, loginHandler);
+  const platformLoginLimiter = createPlatformIpRateLimitMiddleware();
+  const unifiedLoginLimiter: RequestHandler = (req, res, next) => {
+    const body = req.body as unknown;
+    const isPlatformLogin =
+      typeof body === 'object' &&
+      body !== null &&
+      ('organizationCode' in body
+        ? (body.organizationCode === undefined || body.organizationCode === null || body.organizationCode === '')
+        : true);
+    if (isPlatformLogin) {
+      platformLoginLimiter(req, res, next);
+      return;
+    }
+    loginLimiter(req, res, next);
+  };
+
+  router.post('/login', unifiedLoginLimiter, loginHandler);
   router.get('/me', authenticate, requireTenantContext, meHandler);
+
+  // Password change: its own limiter (the current password is checked, so repeated guesses must be slowed down), and the one tenant route
+  // that accepts an account still holding a temporary password.
+  const passwordChangeLimiter = rateLimit({
+    windowMs: LOGIN_RATE_LIMIT_WINDOW_MS,
+    limit: LOGIN_RATE_LIMIT_MAX,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    handler: (_req, _res, next) => {
+      next(new HttpError(429, 'TOO_MANY_REQUESTS', TOO_MANY_LOGIN_ATTEMPTS_MESSAGE));
+    },
+  });
+  router.post('/change-password', passwordChangeLimiter, authenticateAllowingPasswordChange, requireTenantContext, changePasswordHandler);
 
   // Create the dummy password hash now, so the first failed login is not slower than later
   // ones. A failure here is not fatal: the login path retries and answers 503 if it fails.

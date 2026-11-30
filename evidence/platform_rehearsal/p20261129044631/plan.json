@@ -1,0 +1,442 @@
+[
+ {
+  "id": "ENV.psql_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.image_digest",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.hashes",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.volumes_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_run",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.sentinel",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.target_check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig001",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig002",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig003",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig004",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig005",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig006",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig007",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig008",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig009",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig010",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig011",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig012",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig013",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig014",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.seed",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig015",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig016",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig017",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig018",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig019",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.rename",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "D8.create",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "D8.password",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "D8.verify",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "D8.verify.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "FIX.fixtures",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "FIX.super_id",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "FIX.admin_id",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I01",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I01.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I02",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I02.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I03",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I03.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I04",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied for function"
+ },
+ {
+  "id": "SQL.I05",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied for function"
+ },
+ {
+  "id": "SQL.I06",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied for function"
+ },
+ {
+  "id": "SQL.I07",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I07.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I08",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I08.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I09",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I09.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I10",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied to set role"
+ },
+ {
+  "id": "SQL.I11",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.I11.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A01",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A01.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A02",
+  "expectedExit": 3,
+  "stderrPattern": "Only the platform identity"
+ },
+ {
+  "id": "SQL.A03",
+  "expectedExit": 3,
+  "stderrPattern": "Audit records may only be written by the tenant application identity or the platform identity"
+ },
+ {
+  "id": "SQL.A04",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied"
+ },
+ {
+  "id": "SQL.A05",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A05.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A06",
+  "expectedExit": 3,
+  "stderrPattern": "must be attributed to a SUPER_ADMIN"
+ },
+ {
+  "id": "SQL.A07",
+  "expectedExit": 3,
+  "stderrPattern": "must match the authenticated user context"
+ },
+ {
+  "id": "SQL.A08",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A08.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A09",
+  "expectedExit": 3,
+  "stderrPattern": "row-level security|does not belong"
+ },
+ {
+  "id": "SQL.A10",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied"
+ },
+ {
+  "id": "SQL.A11",
+  "expectedExit": 3,
+  "stderrPattern": "permission denied|append-only"
+ },
+ {
+  "id": "SQL.A_audit_rows",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "SQL.A_audit_rows.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.copy",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.rollback019",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.rollback018",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.check.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.reapply018",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.reapply019",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.check2",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.check2.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.discard",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RB.discard_verify",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "TS.integration",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "TS.integration.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.docker_rm",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.volumes_after",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.container_gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ }
+]

@@ -1,0 +1,10 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+record,database,run_as,session_as,server,in_recovery,stage,declared_source,declared_dump_sha256
+RUN,case_30,postgres,postgres,"PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",f,final,rehearsal_30,0000000000000000000000000000000000000000000000000000000000000000
+id,area,descr,status,failing,detail
+D00,scope,"required tables, columns and identity sequence exist in the clone",FAIL,1,identity sequence of legacy_employee_id not found uniquely
+Z99,overall,verification could not run,FAIL,1,see D00
+ROLLBACK

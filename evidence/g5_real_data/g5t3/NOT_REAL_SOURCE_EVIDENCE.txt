@@ -1,0 +1,1 @@
+TEST RUN of the G5 validator on SYNTHETIC rehearsal output or deliberately altered copies. Not evidence about any real database.

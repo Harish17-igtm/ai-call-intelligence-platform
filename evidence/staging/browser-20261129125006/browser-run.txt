@@ -1,0 +1,145 @@
+url        http://localhost:3010/login
+http       200
+load       14757ms
+title      "AI Call Intelligence"
+bodyChars  461
+patchright c:\Users\HARISH R\.vscode\extensions\danielsanmedium.dscodegpt-3.24.87\standalone\
+browser    pinned Chromium  C:\Users\HARISH R\AppData\Local\ms-playwright\chromium-1248\chrome-win64\chrome.exe
+text       AI Call Intelligence YOUR WORKSPACE Welcome back. Sign in with your organization credentials to continue to your workspace. Call management for your organization. SIGN IN Welcome back Enter your detai
+script     {
+ "results": [
+  {
+   "id": "B01",
+   "title": "Super Admin login (empty organization code) lands on /dashboard with the Platform Dashboard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "B02",
+   "title": "the dashboard shows live platform figures and the platform activity panel",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "B03",
+   "title": "the sidebar shows the Super Admin menu (no mock Organizations item, \"Organization Management\" present)",
+   "ok": true,
+   "detail": "Dashboard | Organization Management | Company Accounts | Subscription Plans | Organization Usage | AI Limits | Analytics | Audit Logs | Platform Settings | Profile"
+  },
+  {
+   "id": "P-Company Accounts",
+   "title": "page \"Company Accounts\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/company-accounts"
+  },
+  {
+   "id": "P-Subscription Plans",
+   "title": "page \"Subscription Plans\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/subscription-plans"
+  },
+  {
+   "id": "P-Organization Usage",
+   "title": "page \"Organization Usage\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/organization-usage"
+  },
+  {
+   "id": "P-AI Limits",
+   "title": "page \"AI Limits\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/ai-limits"
+  },
+  {
+   "id": "P-Analytics",
+   "title": "page \"Analytics\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/analytics"
+  },
+  {
+   "id": "P-Audit Logs",
+   "title": "page \"Audit Logs\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/audit-logs"
+  },
+  {
+   "id": "P-Platform Settings",
+   "title": "page \"Platform Settings\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/platform-settings"
+  },
+  {
+   "id": "P-Profile",
+   "title": "page \"Profile\" opens, loads without an error state",
+   "ok": true,
+   "detail": "/super-admin/profile"
+  },
+  {
+   "id": "B04",
+   "title": "the pages called the real platform API (overview, organizations, plans, usage, ai-limits, audit-logs, settings)",
+   "ok": true,
+   "detail": "/api/platform/overview /api/platform/audit-logs /api/platform/auth/me /api/platform/organizations /api/platform/subscription-plans /api/platform/usage /api/platform/ai-limits /api/platform/settings"
+  },
+  {
+   "id": "B05",
+   "title": "Sign out returns to the login page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "B06",
+   "title": "after sign-out, going back shows no platform data (the in-memory token is gone)",
+   "ok": true,
+   "detail": "/login"
+  },
+  {
+   "id": "B07",
+   "title": "opening /dashboard without a session redirects to the login page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "C01",
+   "title": "the tenant company admin lands on a TENANT dashboard (not the Platform Dashboard)",
+   "ok": true,
+   "detail": "/dashboard"
+  },
+  {
+   "id": "C02",
+   "title": "the tenant sidebar has no Super Admin entries",
+   "ok": true,
+   "detail": "Dashboard | Recordings | Employees | Categories"
+  },
+  {
+   "id": "C04",
+   "title": "NO platform API request was sent by the tenant session (all of its page loads)",
+   "ok": true,
+   "detail": "0 request(s)"
+  }
+ ],
+ "failedApiResponses": [],
+ "platformApiPathsSeenInSuperAdminPhase": [
+  "GET /api/platform/overview",
+  "GET /api/platform/audit-logs",
+  "GET /api/platform/auth/me",
+  "GET /api/platform/organizations",
+  "GET /api/platform/subscription-plans",
+  "GET /api/platform/usage",
+  "GET /api/platform/ai-limits",
+  "GET /api/platform/settings"
+ ]
+}
+
+console errors/warnings (1):
+  [error] Failed to load resource: the server responded with a status of 404 (Not Found)
+
+requests failed (11):
+  net::ERR_ABORTED http://localhost:3010/dashboard?_rsc=5c339
+  net::ERR_ABORTED http://localhost:3010/super-admin/subscription-plans?_rsc=8nzsj
+  net::ERR_ABORTED http://localhost:3010/super-admin/organization-usage?_rsc=h3bv1
+  net::ERR_ABORTED http://localhost:3010/super-admin/analytics?_rsc=1xfda
+  net::ERR_ABORTED http://localhost:3010/super-admin/audit-logs?_rsc=1j3lb
+  net::ERR_ABORTED http://localhost:3010/super-admin/platform-settings?_rsc=wceem
+  net::ERR_ABORTED http://localhost:3010/super-admin/profile?_rsc=1cuor
+  net::ERR_ABORTED http://localhost:3010/login?_rsc=1u9rn
+  net::ERR_ABORTED http://localhost:3010/login?_rsc=1cuor

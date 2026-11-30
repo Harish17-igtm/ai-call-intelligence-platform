@@ -26,6 +26,7 @@ const {
   DEACTIVATE_EMPLOYEE_SQL,
   DEACTIVATE_USER_SQL,
   ELIGIBLE_MANAGER_SQL,
+  EMPLOYEE_LIMIT_SQL,
   EMPLOYEE_VIEW_SQL,
   EmployeeRequestError,
   IDENTIFIERS_TAKEN_SQL,
@@ -53,6 +54,7 @@ const NAMES: ReadonlyMap<string, string> = new Map([
   [ACTIVE_DEPARTMENT_SQL, 'department'],
   [ELIGIBLE_MANAGER_SQL, 'manager'],
   [IDENTIFIERS_TAKEN_SQL, 'identifiers'],
+  [EMPLOYEE_LIMIT_SQL, 'limit'],
   [INSERT_USER_SQL, 'insertUser'],
   [INSERT_EMPLOYEE_SQL, 'insertEmployee'],
   [EMPLOYEE_VIEW_SQL, 'view'],
@@ -67,7 +69,7 @@ const NAMES: ReadonlyMap<string, string> = new Map([
 ]);
 
 const VIEW_ROW = {
-  employee_id: '601',
+  employee_id: '00000000-0000-4000-8000-000000000601',
   employee_code: 'FAKE-EMP-001',
   full_name: 'Fake Employee',
   designation: null,
@@ -79,12 +81,12 @@ const VIEW_ROW = {
   role_code: 'EMPLOYEE',
   department_id: '12',
   department_name: 'Fake Sales Team',
-  manager_employee_id: '600',
+  manager_employee_id: '00000000-0000-4000-8000-000000000600',
   manager_full_name: 'Fake Manager',
 };
 
 const VIEW = {
-  employeeId: '601',
+  employeeId: '00000000-0000-4000-8000-000000000601',
   employeeCode: 'FAKE-EMP-001',
   fullName: 'Fake Employee',
   email: 'fake.employee@example.test',
@@ -94,7 +96,7 @@ const VIEW = {
   designation: null,
   joiningDate: '2026-11-01',
   department: { departmentId: '12', name: 'Fake Sales Team' },
-  manager: { employeeId: '600', fullName: 'Fake Manager' },
+  manager: { employeeId: '00000000-0000-4000-8000-000000000600', fullName: 'Fake Manager' },
   manageable: true,
 };
 
@@ -108,11 +110,12 @@ const defaults = (): Record<string, Answer> => ({
   department: [{ ok: 1 }],
   manager: [{ ok: 1 }],
   identifiers: [{ taken: false }],
+  limit: [], // no current subscription: unlimited
   insertUser: [{ user_id: '501' }],
-  insertEmployee: [{ employee_id: '601' }],
+  insertEmployee: [{ employee_id: '00000000-0000-4000-8000-000000000601' }],
   view: [VIEW_ROW],
   list: [VIEW_ROW],
-  target: [{ employee_id: '601', user_id: '501', employment_status: 'active', role_code: 'EMPLOYEE' }],
+  target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: '501', employment_status: 'active', role_code: 'EMPLOYEE' }],
   chain: [{ blocked: false }],
   updateEmployee: [],
   updateUserName: [],
@@ -169,7 +172,7 @@ const NEW_EMPLOYEE = {
   password: PASSWORD,
   roleCode: 'EMPLOYEE' as const,
   departmentId: '12',
-  managerEmployeeId: '600',
+  managerEmployeeId: '00000000-0000-4000-8000-000000000600',
   designation: null,
   joiningDate: '2026-11-01',
 };
@@ -239,21 +242,21 @@ describe('listEmployees', () => {
 
   it('marks administrators and the caller as not manageable; employees without a login stay manageable', async () => {
     answers['list'] = [
-      { ...VIEW_ROW, employee_id: '1', role_code: 'COMPANY_ADMIN' },
-      { ...VIEW_ROW, employee_id: '2', user_id: CALLER },
-      { ...VIEW_ROW, employee_id: '3', role_code: 'MANAGER' },
-      { ...VIEW_ROW, employee_id: '4', user_id: null, email: null, account_status: null, role_code: null },
-      { ...VIEW_ROW, employee_id: '5', department_id: null, department_name: null, manager_employee_id: null, manager_full_name: null },
+      { ...VIEW_ROW, employee_id: '00000000-0000-4000-8000-000000000001', role_code: 'COMPANY_ADMIN' },
+      { ...VIEW_ROW, employee_id: '00000000-0000-4000-8000-000000000002', user_id: CALLER },
+      { ...VIEW_ROW, employee_id: '00000000-0000-4000-8000-000000000003', role_code: 'MANAGER' },
+      { ...VIEW_ROW, employee_id: '00000000-0000-4000-8000-000000000004', user_id: null, email: null, account_status: null, role_code: null },
+      { ...VIEW_ROW, employee_id: '00000000-0000-4000-8000-000000000005', department_id: null, department_name: null, manager_employee_id: null, manager_full_name: null },
     ];
 
     const employees = await service.listEmployees(CONTEXT);
 
     expect(employees.map((employee) => [employee.employeeId, employee.manageable])).toEqual([
-      ['1', false],
-      ['2', false],
-      ['3', true],
-      ['4', true],
-      ['5', true],
+      ['00000000-0000-4000-8000-000000000001', false],
+      ['00000000-0000-4000-8000-000000000002', false],
+      ['00000000-0000-4000-8000-000000000003', true],
+      ['00000000-0000-4000-8000-000000000004', true],
+      ['00000000-0000-4000-8000-000000000005', true],
     ]);
     expect(employees[3]).toMatchObject({ email: null, roleCode: null, accountStatus: null });
     expect(employees[4]).toMatchObject({ department: null, manager: null });
@@ -278,7 +281,7 @@ describe('listEmployees', () => {
 // ---------------------------------------------------------------------------
 
 describe('createEmployee', () => {
-  it('hashes first, then: lock, role, department, manager, identifiers, user, employee, view; and commits', async () => {
+  it('hashes first, then: lock, role, department, manager, identifiers, limit, user, employee, view; and commits', async () => {
     const employee = await service.createEmployee(CONTEXT, NEW_EMPLOYEE);
 
     expect(employee).toEqual(VIEW);
@@ -286,14 +289,15 @@ describe('createEmployee', () => {
     expect(mocks.hashPassword.mock.invocationCallOrder[0]).toBeLessThan(
       mocks.withTenantTransaction.mock.invocationCallOrder[0] ?? 0,
     );
-    expect(names()).toEqual(['lock', 'role', 'department', 'manager', 'identifiers', 'insertUser', 'insertEmployee', 'view']);
+    expect(names()).toEqual(['lock', 'role', 'department', 'manager', 'identifiers', 'limit', 'insertUser', 'insertEmployee', 'view']);
+    expect(paramsOf('limit')).toEqual([ORG]);
     expect(paramsOf('lock')).toEqual([`employees.write:${ORG}`]);
     expect(paramsOf('role')).toEqual(['EMPLOYEE']);
     expect(paramsOf('department')).toEqual([ORG, '12']);
-    expect(paramsOf('manager')).toEqual([ORG, '600']);
+    expect(paramsOf('manager')).toEqual([ORG, '00000000-0000-4000-8000-000000000600']);
     expect(paramsOf('identifiers')).toEqual([ORG, 'fake.employee@example.test', 'FAKE-EMP-001']);
     expect(paramsOf('insertUser')).toEqual([ORG, '4', 'Fake Employee', 'fake.employee@example.test', FAKE_HASH]);
-    expect(paramsOf('insertEmployee')).toEqual([ORG, '501', 'FAKE-EMP-001', 'Fake Employee', '12', '600', null, '2026-11-01']);
+    expect(paramsOf('insertEmployee')).toEqual([ORG, '501', 'FAKE-EMP-001', 'Fake Employee', '12', '00000000-0000-4000-8000-000000000600', null, '2026-11-01']);
     expect(JSON.stringify(statements)).not.toContain(PASSWORD);
     expect(outcome).toEqual({ committed: true, rolledBack: false });
   });
@@ -302,7 +306,7 @@ describe('createEmployee', () => {
     await service.createEmployee(CONTEXT, { ...NEW_EMPLOYEE, roleCode: 'MANAGER', departmentId: null, managerEmployeeId: null });
 
     expect(paramsOf('role')).toEqual(['MANAGER']);
-    expect(names()).toEqual(['lock', 'role', 'identifiers', 'insertUser', 'insertEmployee', 'view']);
+    expect(names()).toEqual(['lock', 'role', 'identifiers', 'limit', 'insertUser', 'insertEmployee', 'view']);
     expect(paramsOf('insertEmployee')?.slice(4, 6)).toEqual([null, null]);
   });
 
@@ -329,6 +333,79 @@ describe('createEmployee', () => {
 
     await expect(refusalOf(service.createEmployee(CONTEXT, NEW_EMPLOYEE))).resolves.toBe(reason);
     expect(outcome).toEqual({ committed: false, rolledBack: true });
+  });
+
+  describe('plan limit on employees', () => {
+    it.each([
+      ['below the limit', { max_employees: 5, active_employees: '4' }],
+      ['unlimited (max_employees is NULL), however many are active', { max_employees: null, active_employees: '100000' }],
+    ])('creates the employee when the organization is %s', async (_label, row) => {
+      answers['limit'] = [row];
+
+      await expect(service.createEmployee(CONTEXT, NEW_EMPLOYEE)).resolves.toEqual(VIEW);
+      expect(names()).toContain('insertEmployee');
+      expect(outcome).toEqual({ committed: true, rolledBack: false });
+    });
+
+    it.each([
+      ['exactly at the limit', { max_employees: 5, active_employees: '5' }],
+      ['over the limit (the limit was lowered below the headcount)', { max_employees: 3, active_employees: '7' }],
+      ['a limit of 0', { max_employees: 0, active_employees: '0' }],
+    ])('refuses a new employee %s: rolled back, nothing inserted, and nothing else changed', async (_label, row) => {
+      answers['limit'] = [row];
+
+      await expect(refusalOf(service.createEmployee(CONTEXT, NEW_EMPLOYEE))).resolves.toBe('limit_reached');
+      expect(names()).not.toContain('insertUser');
+      expect(names()).not.toContain('insertEmployee');
+      expect(outcome).toEqual({ committed: false, rolledBack: true });
+    });
+
+    it('is checked after the organization lock and the input checks, in the same transaction as the insert', async () => {
+      answers['limit'] = [{ max_employees: 9, active_employees: '1' }];
+
+      await service.createEmployee(CONTEXT, NEW_EMPLOYEE);
+
+      const order = names();
+      expect(order.indexOf('lock')).toBeLessThan(order.indexOf('limit'));
+      expect(order.indexOf('identifiers')).toBeLessThan(order.indexOf('limit'));
+      expect(order.indexOf('limit')).toBeLessThan(order.indexOf('insertUser'));
+      expect(mocks.withTenantTransaction).toHaveBeenCalledTimes(1);
+    });
+
+    it('reports an input problem (duplicate) before the limit', async () => {
+      answers['identifiers'] = [{ taken: true }];
+      answers['limit'] = [{ max_employees: 1, active_employees: '1' }];
+
+      await expect(refusalOf(service.createEmployee(CONTEXT, NEW_EMPLOYEE))).resolves.toBe('duplicate');
+    });
+
+    it.each([
+      ['a non-numeric limit', [{ max_employees: 'many', active_employees: '1' }]],
+      ['a negative limit', [{ max_employees: -1, active_employees: '1' }]],
+      ['a missing count', [{ max_employees: 5 }]],
+      ['two subscription rows', [{ max_employees: 5, active_employees: '1' }, { max_employees: 5, active_employees: '1' }]],
+    ])('fails closed (unexpected data, nothing inserted) on %s', async (_label, rows) => {
+      answers['limit'] = rows;
+
+      await expect(service.createEmployee(CONTEXT, NEW_EMPLOYEE)).rejects.toBeInstanceOf(UnexpectedEmployeeDataError);
+      expect(names()).not.toContain('insertUser');
+      expect(outcome.rolledBack).toBe(true);
+    });
+
+    it('a failing limit query fails the request and inserts nothing', async () => {
+      answers['limit'] = pgError('08006');
+
+      await expect(service.createEmployee(CONTEXT, NEW_EMPLOYEE)).rejects.toThrow('fake database error 08006');
+      expect(names()).not.toContain('insertUser');
+    });
+
+    it('editing an employee does not consult the limit', async () => {
+      answers['limit'] = [{ max_employees: 0, active_employees: '9' }];
+
+      await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { designation: 'Fake lead' });
+
+      expect(names()).not.toContain('limit');
+    });
   });
 
   it('a missing role row is unexpected data (answered as unavailable), not a refusal', async () => {
@@ -359,38 +436,38 @@ describe('createEmployee', () => {
 
 describe('updateEmployee', () => {
   it('updates only the given fields with static SQL, keeps the login name in sync, and commits', async () => {
-    const employee = await service.updateEmployee(CONTEXT, '601', { fullName: 'Fake Renamed' });
+    const employee = await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { fullName: 'Fake Renamed' });
 
     expect(employee).toEqual(VIEW);
     expect(names()).toEqual(['lock', 'target', 'updateEmployee', 'updateUserName', 'view']);
-    expect(paramsOf('target')).toEqual([ORG, '601']);
-    expect(paramsOf('updateEmployee')).toEqual([ORG, '601', true, 'Fake Renamed', false, null, false, null, false, null, false, null]);
+    expect(paramsOf('target')).toEqual([ORG, '00000000-0000-4000-8000-000000000601']);
+    expect(paramsOf('updateEmployee')).toEqual([ORG, '00000000-0000-4000-8000-000000000601', true, 'Fake Renamed', false, null, false, null, false, null, false, null]);
     expect(paramsOf('updateUserName')).toEqual([ORG, '501', 'Fake Renamed']);
     expect(outcome.committed).toBe(true);
   });
 
   it('clears the department and manager with null, without checking them', async () => {
-    await service.updateEmployee(CONTEXT, '601', { departmentId: null, managerEmployeeId: null });
+    await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { departmentId: null, managerEmployeeId: null });
 
     expect(names()).toEqual(['lock', 'target', 'updateEmployee', 'view']);
-    expect(paramsOf('updateEmployee')).toEqual([ORG, '601', false, null, true, null, true, null, false, null, false, null]);
+    expect(paramsOf('updateEmployee')).toEqual([ORG, '00000000-0000-4000-8000-000000000601', false, null, true, null, true, null, false, null, false, null]);
   });
 
   it('checks a new department and a new manager, including the reporting chain', async () => {
-    await service.updateEmployee(CONTEXT, '601', { departmentId: '13', managerEmployeeId: '600', designation: 'Fake Lead', joiningDate: '2026-01-15' });
+    await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { departmentId: '13', managerEmployeeId: '00000000-0000-4000-8000-000000000600', designation: 'Fake Lead', joiningDate: '2026-01-15' });
 
     expect(names()).toEqual(['lock', 'target', 'department', 'manager', 'chain', 'updateEmployee', 'view']);
-    expect(paramsOf('chain')).toEqual([ORG, '600', '601']);
-    expect(paramsOf('updateEmployee')).toEqual([ORG, '601', false, null, true, '13', true, '600', true, 'Fake Lead', true, '2026-01-15']);
+    expect(paramsOf('chain')).toEqual([ORG, '00000000-0000-4000-8000-000000000600', '00000000-0000-4000-8000-000000000601']);
+    expect(paramsOf('updateEmployee')).toEqual([ORG, '00000000-0000-4000-8000-000000000601', false, null, true, '13', true, '00000000-0000-4000-8000-000000000600', true, 'Fake Lead', true, '2026-01-15']);
   });
 
   it('does not touch the user name when the name is unchanged or the employee has no login', async () => {
-    await service.updateEmployee(CONTEXT, '601', { designation: 'Fake Lead' });
+    await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { designation: 'Fake Lead' });
     expect(names()).not.toContain('updateUserName');
 
     statements = [];
-    answers['target'] = [{ employee_id: '601', user_id: null, employment_status: 'active', role_code: null }];
-    await service.updateEmployee(CONTEXT, '601', { fullName: 'Fake Renamed' });
+    answers['target'] = [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: null, employment_status: 'active', role_code: null }];
+    await service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', { fullName: 'Fake Renamed' });
     expect(names()).not.toContain('updateUserName');
   });
 
@@ -398,32 +475,32 @@ describe('updateEmployee', () => {
     ['an unknown or other-organization employee', { target: [] }, { fullName: 'X' }, 'not_found'],
     [
       'an administrator record',
-      { target: [{ employee_id: '601', user_id: '501', employment_status: 'active', role_code: 'COMPANY_ADMIN' }] },
+      { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: '501', employment_status: 'active', role_code: 'COMPANY_ADMIN' }] },
       { fullName: 'X' },
       'not_manageable',
     ],
     [
       "the caller's own record",
-      { target: [{ employee_id: '601', user_id: CALLER, employment_status: 'active', role_code: 'MANAGER' }] },
+      { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: CALLER, employment_status: 'active', role_code: 'MANAGER' }] },
       { fullName: 'X' },
       'not_manageable',
     ],
     [
       'an inactive employee',
-      { target: [{ employee_id: '601', user_id: '501', employment_status: 'inactive', role_code: 'EMPLOYEE' }] },
+      { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: '501', employment_status: 'inactive', role_code: 'EMPLOYEE' }] },
       { fullName: 'X' },
       'inactive',
     ],
     ['an unavailable department', { department: [] }, { departmentId: '99' }, 'invalid_department'],
-    ['themselves as manager', {}, { managerEmployeeId: '601' }, 'invalid_manager'],
-    ['a manager who is not an active MANAGER', { manager: [] }, { managerEmployeeId: '600' }, 'invalid_manager'],
-    ['a manager that would create a reporting cycle', { chain: [{ blocked: true }] }, { managerEmployeeId: '600' }, 'invalid_manager'],
+    ['themselves as manager', {}, { managerEmployeeId: '00000000-0000-4000-8000-000000000601' }, 'invalid_manager'],
+    ['a manager who is not an active MANAGER', { manager: [] }, { managerEmployeeId: '00000000-0000-4000-8000-000000000600' }, 'invalid_manager'],
+    ['a manager that would create a reporting cycle', { chain: [{ blocked: true }] }, { managerEmployeeId: '00000000-0000-4000-8000-000000000600' }, 'invalid_manager'],
   ];
 
   it.each(refusals)('refuses %s, rolls back and updates nothing', async (_label, changedAnswers, changes, reason) => {
     Object.assign(answers, changedAnswers);
 
-    await expect(refusalOf(service.updateEmployee(CONTEXT, '601', changes))).resolves.toBe(reason);
+    await expect(refusalOf(service.updateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601', changes))).resolves.toBe(reason);
     expect(names()).not.toContain('updateEmployee');
     expect(names()).not.toContain('updateUserName');
     expect(outcome).toEqual({ committed: false, rolledBack: true });
@@ -438,34 +515,34 @@ describe('deactivateEmployee', () => {
   it('sets the employee AND the login inactive in one transaction', async () => {
     answers['view'] = [{ ...VIEW_ROW, employment_status: 'inactive', account_status: 'inactive' }];
 
-    const employee = await service.deactivateEmployee(CONTEXT, '601');
+    const employee = await service.deactivateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601');
 
     expect(employee).toMatchObject({ employmentStatus: 'inactive', accountStatus: 'inactive' });
     expect(names()).toEqual(['lock', 'target', 'reports', 'deactivateEmployee', 'deactivateUser', 'view']);
-    expect(paramsOf('reports')).toEqual([ORG, '601']);
-    expect(paramsOf('deactivateEmployee')).toEqual([ORG, '601']);
+    expect(paramsOf('reports')).toEqual([ORG, '00000000-0000-4000-8000-000000000601']);
+    expect(paramsOf('deactivateEmployee')).toEqual([ORG, '00000000-0000-4000-8000-000000000601']);
     expect(paramsOf('deactivateUser')).toEqual([ORG, '501']);
     expect(outcome.committed).toBe(true);
   });
 
   it('deactivates an employee without a login without touching users', async () => {
-    answers['target'] = [{ employee_id: '601', user_id: null, employment_status: 'active', role_code: null }];
+    answers['target'] = [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: null, employment_status: 'active', role_code: null }];
 
-    await service.deactivateEmployee(CONTEXT, '601');
+    await service.deactivateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601');
 
     expect(names()).not.toContain('deactivateUser');
   });
 
   it.each([
     ['an unknown employee', { target: [] }, 'not_found'],
-    ['an administrator', { target: [{ employee_id: '601', user_id: '501', employment_status: 'active', role_code: 'COMPANY_ADMIN' }] }, 'not_manageable'],
-    ['the caller themselves', { target: [{ employee_id: '601', user_id: CALLER, employment_status: 'active', role_code: 'MANAGER' }] }, 'not_manageable'],
-    ['an already inactive employee', { target: [{ employee_id: '601', user_id: '501', employment_status: 'inactive', role_code: 'EMPLOYEE' }] }, 'already_inactive'],
+    ['an administrator', { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: '501', employment_status: 'active', role_code: 'COMPANY_ADMIN' }] }, 'not_manageable'],
+    ['the caller themselves', { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: CALLER, employment_status: 'active', role_code: 'MANAGER' }] }, 'not_manageable'],
+    ['an already inactive employee', { target: [{ employee_id: '00000000-0000-4000-8000-000000000601', user_id: '501', employment_status: 'inactive', role_code: 'EMPLOYEE' }] }, 'already_inactive'],
     ['a manager who still has active direct reports', { reports: [{ has_reports: true }] }, 'has_reports'],
   ])('refuses %s and changes nothing', async (_label, changedAnswers, reason) => {
     Object.assign(answers, changedAnswers);
 
-    await expect(refusalOf(service.deactivateEmployee(CONTEXT, '601'))).resolves.toBe(reason);
+    await expect(refusalOf(service.deactivateEmployee(CONTEXT, '00000000-0000-4000-8000-000000000601'))).resolves.toBe(reason);
     expect(names()).not.toContain('deactivateEmployee');
     expect(names()).not.toContain('deactivateUser');
     expect(outcome).toEqual({ committed: false, rolledBack: true });

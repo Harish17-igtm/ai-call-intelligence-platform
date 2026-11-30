@@ -1,0 +1,167 @@
+;
+; Archive created at 2026-11-29 10:39:25
+;     dbname: dump_src
+;     TOC Entries: 219
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7 (Debian 18.7-1.pgdg13+5)
+;     Dumped by pg_dump version: 18.6
+;
+;
+; Selected TOC Entries:
+;
+3569; 2606 16776 CONSTRAINT public audit_logs audit_logs_pkey m1s_migrator
+3540; 2606 16611 CONSTRAINT public call_categories call_categories_pkey m1s_migrator
+3550; 2606 16693 CONSTRAINT public call_recordings call_recordings_pkey m1s_migrator
+3520; 2606 16535 CONSTRAINT public departments departments_pkey m1s_migrator
+3525; 2606 17011 CONSTRAINT public employees employees_pkey m1s_migrator
+3576; 2606 16812 CONSTRAINT public notifications notifications_pkey m1s_migrator
+3584; 2606 16866 CONSTRAINT public organization_subscriptions organization_subscriptions_pkey m1s_migrator
+3496; 2606 16419 CONSTRAINT public organizations organizations_organization_code_key m1s_migrator
+3498; 2606 16417 CONSTRAINT public organizations organizations_pkey m1s_migrator
+3504; 2606 16457 CONSTRAINT public permissions permissions_permission_code_key m1s_migrator
+3506; 2606 16455 CONSTRAINT public permissions permissions_pkey m1s_migrator
+3509; 2606 16466 CONSTRAINT public role_permissions pk_role_permissions m1s_migrator
+3545; 2606 16639 CONSTRAINT public product_services product_services_pkey m1s_migrator
+3567; 2606 16748 CONSTRAINT public recording_metadata recording_metadata_pkey m1s_migrator
+3500; 2606 16438 CONSTRAINT public roles roles_pkey m1s_migrator
+3502; 2606 16440 CONSTRAINT public roles roles_role_code_key m1s_migrator
+3578; 2606 16844 CONSTRAINT public subscription_plans subscription_plans_pkey m1s_migrator
+3580; 2606 16846 CONSTRAINT public subscription_plans subscription_plans_plan_code_key m1s_migrator
+3542; 2606 16613 CONSTRAINT public call_categories uq_call_categories_id_org m1s_migrator
+3563; 2606 16695 CONSTRAINT public call_recordings uq_call_recordings_id_org m1s_migrator
+3565; 2606 16697 CONSTRAINT public call_recordings uq_call_recordings_storage_object m1s_migrator
+3522; 2606 16543 CONSTRAINT public departments uq_departments_id_org m1s_migrator
+3531; 2606 16986 CONSTRAINT public employees uq_employees_id_org m1s_migrator
+3533; 2606 17009 CONSTRAINT public employees uq_employees_legacy_employee_id m1s_migrator
+3535; 2606 16568 CONSTRAINT public employees uq_employees_legacy_id_org m1s_migrator
+3538; 2606 16570 CONSTRAINT public employees uq_employees_user_id m1s_migrator
+3547; 2606 16641 CONSTRAINT public product_services uq_product_services_id_org m1s_migrator
+3589; 2606 16903 CONSTRAINT public usage_logs uq_usage_logs_org_idempotency_key m1s_migrator
+3514; 2606 16545 CONSTRAINT public users uq_users_id_org m1s_migrator
+3591; 2606 16901 CONSTRAINT public usage_logs usage_logs_pkey m1s_migrator
+3518; 2606 16502 CONSTRAINT public users users_pkey m1s_migrator
+3570; 1259 16959 INDEX public idx_audit_logs_org_created m1s_migrator
+3571; 1259 16961 INDEX public idx_audit_logs_org_entity m1s_migrator
+3572; 1259 16960 INDEX public idx_audit_logs_user_created m1s_migrator
+3551; 1259 16956 INDEX public idx_call_recordings_org_category m1s_migrator
+3552; 1259 16950 INDEX public idx_call_recordings_org_date m1s_migrator
+3553; 1259 16955 INDEX public idx_call_recordings_org_deleted_by m1s_migrator
+3554; 1259 17005 INDEX public idx_call_recordings_org_employee_date m1s_migrator
+3555; 1259 16949 INDEX public idx_call_recordings_org_legacy_employee_date m1s_migrator
+3556; 1259 16957 INDEX public idx_call_recordings_org_product_service m1s_migrator
+3557; 1259 16953 INDEX public idx_call_recordings_org_sha256 m1s_migrator
+3558; 1259 16951 INDEX public idx_call_recordings_org_status m1s_migrator
+3559; 1259 16952 INDEX public idx_call_recordings_org_upload_incomplete m1s_migrator
+3560; 1259 16954 INDEX public idx_call_recordings_org_uploader m1s_migrator
+3561; 1259 16958 INDEX public idx_call_recordings_retention_due m1s_migrator
+3526; 1259 16946 INDEX public idx_employees_employee_code_lower m1s_migrator
+3527; 1259 16947 INDEX public idx_employees_org_department m1s_migrator
+3528; 1259 16948 INDEX public idx_employees_org_legacy_manager m1s_migrator
+3529; 1259 17004 INDEX public idx_employees_org_manager m1s_migrator
+3573; 1259 16962 INDEX public idx_notifications_recipient_created m1s_migrator
+3574; 1259 16963 INDEX public idx_notifications_recipient_unread m1s_migrator
+3581; 1259 16964 INDEX public idx_organization_subscriptions_org_start m1s_migrator
+3582; 1259 16965 INDEX public idx_organization_subscriptions_plan m1s_migrator
+3493; 1259 16420 INDEX public idx_organizations_company_name m1s_migrator
+3494; 1259 16421 INDEX public idx_organizations_status m1s_migrator
+3507; 1259 16477 INDEX public idx_role_permissions_permission_id m1s_migrator
+3586; 1259 16966 INDEX public idx_usage_logs_org_type_created m1s_migrator
+3587; 1259 16967 INDEX public idx_usage_logs_org_user m1s_migrator
+3510; 1259 16945 INDEX public idx_users_email_lower m1s_migrator
+3511; 1259 16515 INDEX public idx_users_organization_id m1s_migrator
+3512; 1259 16516 INDEX public idx_users_role_id m1s_migrator
+3543; 1259 16619 INDEX public uq_call_categories_org_name m1s_migrator
+3523; 1259 16541 INDEX public uq_departments_org_name m1s_migrator
+3536; 1259 16591 INDEX public uq_employees_org_code m1s_migrator
+3585; 1259 16877 INDEX public uq_organization_subscriptions_one_current m1s_migrator
+3548; 1259 16647 INDEX public uq_product_services_org_name m1s_migrator
+3515; 1259 16513 INDEX public uq_users_org_email m1s_migrator
+3516; 1259 16514 INDEX public uq_users_platform_email m1s_migrator
+3633; 2620 16789 TRIGGER public audit_logs trg_audit_logs_no_truncate m1s_migrator
+3634; 2620 16788 TRIGGER public audit_logs trg_audit_logs_no_update_delete m1s_migrator
+3635; 2620 16981 TRIGGER public audit_logs trg_audit_logs_validate_actor m1s_migrator
+3628; 2620 16974 TRIGGER public call_categories trg_call_categories_set_updated_at m1s_migrator
+3630; 2620 16976 TRIGGER public call_recordings trg_call_recordings_set_updated_at m1s_migrator
+3631; 2620 17017 TRIGGER public call_recordings trg_call_recordings_sync_employee_link m1s_migrator
+3624; 2620 16972 TRIGGER public departments trg_departments_set_updated_at m1s_migrator
+3625; 2620 17015 TRIGGER public employees trg_employees_protect_uuid m1s_migrator
+3626; 2620 16973 TRIGGER public employees trg_employees_set_updated_at m1s_migrator
+3627; 2620 17016 TRIGGER public employees trg_employees_sync_manager_link m1s_migrator
+3637; 2620 16979 TRIGGER public organization_subscriptions trg_organization_subscriptions_set_updated_at m1s_migrator
+3620; 2620 16969 TRIGGER public organizations trg_organizations_set_updated_at m1s_migrator
+3629; 2620 16975 TRIGGER public product_services trg_product_services_set_updated_at m1s_migrator
+3632; 2620 16977 TRIGGER public recording_metadata trg_recording_metadata_set_updated_at m1s_migrator
+3621; 2620 16970 TRIGGER public roles trg_roles_set_updated_at m1s_migrator
+3636; 2620 16978 TRIGGER public subscription_plans trg_subscription_plans_set_updated_at m1s_migrator
+3622; 2620 16944 TRIGGER public users trg_users_enforce_role_rules m1s_migrator
+3623; 2620 16971 TRIGGER public users trg_users_set_updated_at m1s_migrator
+3612; 2606 16777 FK CONSTRAINT public audit_logs fk_audit_logs_organization m1s_migrator
+3613; 2606 16782 FK CONSTRAINT public audit_logs fk_audit_logs_user m1s_migrator
+3602; 2606 16614 FK CONSTRAINT public call_categories fk_call_categories_organization m1s_migrator
+3604; 2606 16708 FK CONSTRAINT public call_recordings fk_call_recordings_category_same_org m1s_migrator
+3605; 2606 16723 FK CONSTRAINT public call_recordings fk_call_recordings_deleted_by_same_org m1s_migrator
+3606; 2606 16999 FK CONSTRAINT public call_recordings fk_call_recordings_employee_same_org m1s_migrator
+3607; 2606 16703 FK CONSTRAINT public call_recordings fk_call_recordings_legacy_employee_same_org m1s_migrator
+3608; 2606 16698 FK CONSTRAINT public call_recordings fk_call_recordings_organization m1s_migrator
+3609; 2606 16713 FK CONSTRAINT public call_recordings fk_call_recordings_product_service_same_org m1s_migrator
+3610; 2606 16718 FK CONSTRAINT public call_recordings fk_call_recordings_uploader_same_org m1s_migrator
+3596; 2606 16536 FK CONSTRAINT public departments fk_departments_organization m1s_migrator
+3597; 2606 16576 FK CONSTRAINT public employees fk_employees_department_same_org m1s_migrator
+3598; 2606 16586 FK CONSTRAINT public employees fk_employees_legacy_manager_same_org m1s_migrator
+3599; 2606 16994 FK CONSTRAINT public employees fk_employees_manager_same_org m1s_migrator
+3600; 2606 16571 FK CONSTRAINT public employees fk_employees_organization m1s_migrator
+3601; 2606 16581 FK CONSTRAINT public employees fk_employees_user_same_org m1s_migrator
+3614; 2606 16813 FK CONSTRAINT public notifications fk_notifications_organization m1s_migrator
+3615; 2606 16818 FK CONSTRAINT public notifications fk_notifications_recipient_same_org m1s_migrator
+3616; 2606 16867 FK CONSTRAINT public organization_subscriptions fk_organization_subscriptions_organization m1s_migrator
+3617; 2606 16872 FK CONSTRAINT public organization_subscriptions fk_organization_subscriptions_plan m1s_migrator
+3603; 2606 16642 FK CONSTRAINT public product_services fk_product_services_organization m1s_migrator
+3611; 2606 16749 FK CONSTRAINT public recording_metadata fk_recording_metadata_recording_same_org m1s_migrator
+3592; 2606 16472 FK CONSTRAINT public role_permissions fk_role_permissions_permission m1s_migrator
+3593; 2606 16467 FK CONSTRAINT public role_permissions fk_role_permissions_role m1s_migrator
+3618; 2606 16904 FK CONSTRAINT public usage_logs fk_usage_logs_organization m1s_migrator
+3619; 2606 16909 FK CONSTRAINT public usage_logs fk_usage_logs_user_same_org m1s_migrator
+3594; 2606 16503 FK CONSTRAINT public users fk_users_organization m1s_migrator
+3595; 2606 16508 FK CONSTRAINT public users fk_users_role m1s_migrator
+3793; 0 16755 ROW SECURITY public audit_logs m1s_migrator
+3814; 3256 16933 POLICY public audit_logs audit_logs_tenant_access m1s_migrator
+3813; 3256 16932 POLICY public audit_logs audit_logs_tenant_guard m1s_migrator
+3789; 0 16593 ROW SECURITY public call_categories m1s_migrator
+3806; 3256 16925 POLICY public call_categories call_categories_tenant_access m1s_migrator
+3805; 3256 16924 POLICY public call_categories call_categories_tenant_guard m1s_migrator
+3791; 0 16649 ROW SECURITY public call_recordings m1s_migrator
+3810; 3256 16929 POLICY public call_recordings call_recordings_tenant_access m1s_migrator
+3809; 3256 16928 POLICY public call_recordings call_recordings_tenant_guard m1s_migrator
+3787; 0 16518 ROW SECURITY public departments m1s_migrator
+3802; 3256 16921 POLICY public departments departments_tenant_access m1s_migrator
+3801; 3256 16920 POLICY public departments departments_tenant_guard m1s_migrator
+3788; 0 16547 ROW SECURITY public employees m1s_migrator
+3804; 3256 16923 POLICY public employees employees_tenant_access m1s_migrator
+3803; 3256 16922 POLICY public employees employees_tenant_guard m1s_migrator
+3794; 0 16791 ROW SECURITY public notifications m1s_migrator
+3818; 3256 16937 POLICY public notifications notifications_insert_same_org m1s_migrator
+3816; 3256 16935 POLICY public notifications notifications_select_own m1s_migrator
+3815; 3256 16934 POLICY public notifications notifications_tenant_guard m1s_migrator
+3817; 3256 16936 POLICY public notifications notifications_update_own m1s_migrator
+3795; 0 16848 ROW SECURITY public organization_subscriptions m1s_migrator
+3820; 3256 16939 POLICY public organization_subscriptions organization_subscriptions_tenant_access m1s_migrator
+3819; 3256 16938 POLICY public organization_subscriptions organization_subscriptions_tenant_guard m1s_migrator
+3785; 0 16398 ROW SECURITY public organizations m1s_migrator
+3798; 3256 16917 POLICY public organizations organizations_tenant_access m1s_migrator
+3797; 3256 16916 POLICY public organizations organizations_tenant_guard m1s_migrator
+3790; 0 16621 ROW SECURITY public product_services m1s_migrator
+3808; 3256 16927 POLICY public product_services product_services_tenant_access m1s_migrator
+3807; 3256 16926 POLICY public product_services product_services_tenant_guard m1s_migrator
+3792; 0 16728 ROW SECURITY public recording_metadata m1s_migrator
+3812; 3256 16931 POLICY public recording_metadata recording_metadata_tenant_access m1s_migrator
+3811; 3256 16930 POLICY public recording_metadata recording_metadata_tenant_guard m1s_migrator
+3796; 0 16879 ROW SECURITY public usage_logs m1s_migrator
+3822; 3256 16941 POLICY public usage_logs usage_logs_tenant_access m1s_migrator
+3821; 3256 16940 POLICY public usage_logs usage_logs_tenant_guard m1s_migrator
+3786; 0 16479 ROW SECURITY public users m1s_migrator
+3800; 3256 16919 POLICY public users users_tenant_access m1s_migrator
+3799; 3256 16918 POLICY public users users_tenant_guard m1s_migrator

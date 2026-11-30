@@ -1524,11 +1524,16 @@ describe('pool and module boundaries', () => {
     // (tests/unit/provisioning-import-boundary.test.ts).
     expect(Object.keys(connection).sort()).toEqual([
       'DatabaseConfigurationError',
+      'PlatformActorRejectedError',
       'PlatformDatabaseNotConfiguredError',
+      'PlatformIdentityRejectedError',
       'TenantContextError',
       'closeDatabasePools',
+      'platformActorFromVerifiedUserId',
       'queryLoginAccountRows',
       'withOrganizationSetupTransaction',
+      'withPlatformActorTransaction',
+      'withPlatformTransaction',
       'withTenantTransaction',
     ]);
   });
@@ -1878,5 +1883,122 @@ describe('G3: login identity check on every new connection', () => {
     expect(client.identityChecks).toHaveLength(1);
     expect(client.sent).toEqual([{ sql: LOOKUP_SQL, params: [EMAIL, 'FAKEORG'] }]);
     expect(client.release.mock.calls).toEqual([[]]); // pg-pool releases a healthy client without an error
+  });
+});
+
+
+// ---------------------------------------------------------------------------
+// D10: verified platform actor transaction
+// ---------------------------------------------------------------------------
+
+describe('D10: withPlatformActorTransaction', () => {
+  const PLATFORM_IDENTITY: Readonly<Record<string, unknown>> = {
+    ...GOOD_APP_IDENTITY,
+    session_user_name: PLATFORM_DB_USER,
+    bypassrls: true,
+    inherits_app_group: false,
+    member_of_app_group: false,
+    inherits_platform_group: true,
+    member_of_platform_group: true,
+    can_execute_lookup: false,
+  };
+  const CONTEXT_PREFIX = 'SELECT public.app_is_platform_identity()';
+  const goodRow = (over: Record<string, unknown> = {}): Record<string, unknown> => ({
+    platform_identity: true,
+    actor_setting: '42',
+    active_super_admins: '1',
+    ...over,
+  });
+  const answerContext = (row: Record<string, unknown>, others?: Responder): void => {
+    fake.state.identity = () => identityResult(PLATFORM_IDENTITY);
+    respond((client, sql, params) => {
+      if (sql.startsWith(CONTEXT_PREFIX)) {
+        return Promise.resolve({ command: 'SELECT', rows: [row], rowCount: 1 });
+      }
+      return others !== undefined ? others(client, sql, params) : fake.defaultResponder(client, sql, params);
+    });
+  };
+  const sentSql = (): string[] => onlyClient().sent.map((s) => s.sql);
+
+  it('runs BEGIN, the verification statement (actor as a bound parameter), the work and COMMIT, then keeps the connection', async () => {
+    answerContext(goodRow());
+    const actor = connection.platformActorFromVerifiedUserId('42');
+    const result = await connection.withPlatformActorTransaction(actor, async (client) => {
+      await client.query('SELECT 1 AS work');
+      return 'done';
+    });
+    expect(result).toBe('done');
+    const sent = onlyClient().sent;
+    expect(sent.map((s) => s.sql)).toEqual(['BEGIN', expect.stringContaining(CONTEXT_PREFIX), 'SELECT 1 AS work', 'COMMIT']);
+    expect(sent[1]?.params).toEqual(['42']);
+    expect(sent[1]?.sql).toContain("set_config('app.current_user_id', $1::text, true)");
+    expect(onlyClient().release).toHaveBeenCalledWith(false);
+    expect(onlyClient().destroyed).toBe(false);
+  });
+
+  it('rejects a connection that the database does not call the platform identity: no work runs and the connection is discarded', async () => {
+    answerContext(goodRow({ platform_identity: false }));
+    const work = vi.fn(async () => 'never');
+    await expect(connection.withPlatformActorTransaction(connection.platformActorFromVerifiedUserId('42'), work)).rejects.toBeInstanceOf(
+      connection.PlatformIdentityRejectedError,
+    );
+    expect(work).not.toHaveBeenCalled();
+    expect(sentSql()).not.toContain('COMMIT');
+    expect(onlyClient().release).toHaveBeenCalledWith(true);
+    expect(onlyClient().destroyed).toBe(true);
+  });
+
+  it('treats an actor setting that did not take as an untrustworthy connection', async () => {
+    answerContext(goodRow({ actor_setting: '7' }));
+    await expect(
+      connection.withPlatformActorTransaction(connection.platformActorFromVerifiedUserId('42'), async () => 'never'),
+    ).rejects.toBeInstanceOf(connection.PlatformIdentityRejectedError);
+    expect(onlyClient().destroyed).toBe(true);
+  });
+
+  it('rejects an actor that is no longer an active Super Admin: rolls back, keeps the (healthy) connection', async () => {
+    answerContext(goodRow({ active_super_admins: '0' }));
+    const work = vi.fn(async () => 'never');
+    await expect(connection.withPlatformActorTransaction(connection.platformActorFromVerifiedUserId('42'), work)).rejects.toBeInstanceOf(
+      connection.PlatformActorRejectedError,
+    );
+    expect(work).not.toHaveBeenCalled();
+    expect(sentSql()).toContain('ROLLBACK');
+    expect(sentSql()).not.toContain('COMMIT');
+    expect(onlyClient().release).toHaveBeenCalledWith(false);
+  });
+
+  it('rolls the business write back when the audit write fails (same transaction, never committed)', async () => {
+    answerContext(goodRow(), (client, sql, params) => {
+      if (sql.startsWith('INSERT INTO public.audit_logs')) {
+        return Promise.reject(new Error('fabricated audit failure'));
+      }
+      return fake.defaultResponder(client, sql, params);
+    });
+    await expect(
+      connection.withPlatformActorTransaction(connection.platformActorFromVerifiedUserId('42'), async (client) => {
+        await client.query('UPDATE public.organizations SET status = $1 WHERE organization_id = $2', ['suspended', 'org1']);
+        await client.query('INSERT INTO public.audit_logs (action) VALUES ($1)', ['platform.organization.status_changed']);
+      }),
+    ).rejects.toThrow('fabricated audit failure');
+    const sql = sentSql();
+    expect(sql).toContain('ROLLBACK');
+    expect(sql).not.toContain('COMMIT');
+    expect(sql.filter((s) => s.startsWith('UPDATE public.organizations'))).toHaveLength(1);
+  });
+
+  it('a login that is not the platform login cannot use the platform pool (identity check at connect)', async () => {
+    fake.state.identity = () => identityResult(GOOD_APP_IDENTITY); // a tenant-style login configured as the platform login
+    await expect(
+      connection.withPlatformActorTransaction(connection.platformActorFromVerifiedUserId('42'), async () => 'never'),
+    ).rejects.toBeInstanceOf(connection.DatabaseConfigurationError);
+  });
+
+  it('brands only plain positive BIGINT strings as an actor id', () => {
+    for (const bad of ['', '0', '01', ' 1', '1 ', '1;DROP TABLE users', '-5', '1.5', 'abc', '12345678901234567890', '１２']) {
+      expect(() => connection.platformActorFromVerifiedUserId(bad)).toThrow(connection.PlatformActorRejectedError);
+    }
+    expect(connection.platformActorFromVerifiedUserId('1')).toBe('1');
+    expect(connection.platformActorFromVerifiedUserId('123456789012345678')).toBe('123456789012345678');
   });
 });

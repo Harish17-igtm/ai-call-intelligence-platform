@@ -1,0 +1,1 @@
+ALTER TABLE public.employees DROP CONSTRAINT fk_employees_department_same_org;

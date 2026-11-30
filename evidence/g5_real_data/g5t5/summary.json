@@ -1,0 +1,51 @@
+{
+ "runId": "g5t5",
+ "validated_at": "2026-11-29T05:59:32.760Z",
+ "kind": "G5 aggregate-only: Script B (stage final) run directly on the source by the data owner",
+ "operator_stated": {
+  "account": "t",
+  "operator": "t"
+ },
+ "source": {
+  "database": "case_0",
+  "run_as": "postgres",
+  "server": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-",
+  "stage": "final"
+ },
+ "files_sha256": {
+  "output": "8b5b38cd694bafed885ec5f9dc50da556095818b81719cc53c67f8b58d6ce498",
+  "counts_before": "564dcdd20e7e575c6fa1218894fbff51d7953c21be40cfa6e07e5ff860e49218",
+  "counts_after": "564dcdd20e7e575c6fa1218894fbff51d7953c21be40cfa6e07e5ff860e49218",
+  "script_b": "9ab7305cbf5b2cbf0df301877415978edd911f9577d5dd5cd33d5d61c5ac8e9b"
+ },
+ "source_counts_before": {
+  "src_organizations": "2",
+  "src_users": "9",
+  "src_departments": "3",
+  "src_employees": "10",
+  "src_recordings": "13"
+ },
+ "source_counts_after": {
+  "src_organizations": "2",
+  "src_users": "9",
+  "src_departments": "3",
+  "src_employees": "10",
+  "src_recordings": "13"
+ },
+ "counts_identical": true,
+ "checks": 41,
+ "by_status": {
+  "PASS": 38,
+  "INFO": 2,
+  "FAIL": 1
+ },
+ "not_pass": [
+  "D14:FAIL:"
+ ],
+ "problems": [
+  "1 check(s) differ from the expected result: D14 (status FAIL != PASS; failing 3 != 0)"
+ ],
+ "evidence_ok": false,
+ "g5_complete": false,
+ "note": "evidence_ok only means the technical checks passed; G5 is recorded complete only after the owner reviews and accepts this evidence in writing."
+}

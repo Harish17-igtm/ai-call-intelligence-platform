@@ -1,0 +1,19 @@
+{
+ "dbname": "ai_call_m1_scratch",
+ "dumped_from": "18.6",
+ "dumped_by": "18.6",
+ "format": "CUSTOM",
+ "table_data_entries": 0,
+ "entries": 191,
+ "by_type": {
+  "CONSTRAINT": 31,
+  "FK CONSTRAINT": 28,
+  "FUNCTION": 10,
+  "INDEX": 37,
+  "POLICY": 26,
+  "ROW SECURITY": 12,
+  "SEQUENCE": 13,
+  "TABLE": 16,
+  "TRIGGER": 18
+ }
+}

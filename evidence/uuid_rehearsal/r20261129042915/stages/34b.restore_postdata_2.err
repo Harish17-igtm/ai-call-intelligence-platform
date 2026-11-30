@@ -1,0 +1,620 @@
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "audit_logs" are not allowed
+Command was: ALTER TABLE ONLY public.audit_logs
+    ADD CONSTRAINT audit_logs_pkey PRIMARY KEY (audit_log_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "call_categories" are not allowed
+Command was: ALTER TABLE ONLY public.call_categories
+    ADD CONSTRAINT call_categories_pkey PRIMARY KEY (category_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "call_recordings" are not allowed
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT call_recordings_pkey PRIMARY KEY (recording_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "departments" are not allowed
+Command was: ALTER TABLE ONLY public.departments
+    ADD CONSTRAINT departments_pkey PRIMARY KEY (department_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "employees" are not allowed
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT employees_pkey PRIMARY KEY (employee_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "notifications" are not allowed
+Command was: ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT notifications_pkey PRIMARY KEY (notification_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "organization_subscriptions" are not allowed
+Command was: ALTER TABLE ONLY public.organization_subscriptions
+    ADD CONSTRAINT organization_subscriptions_pkey PRIMARY KEY (subscription_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "organizations_organization_code_key" already exists
+Command was: ALTER TABLE ONLY public.organizations
+    ADD CONSTRAINT organizations_organization_code_key UNIQUE (organization_code);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "organizations" are not allowed
+Command was: ALTER TABLE ONLY public.organizations
+    ADD CONSTRAINT organizations_pkey PRIMARY KEY (organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "permissions_permission_code_key" already exists
+Command was: ALTER TABLE ONLY public.permissions
+    ADD CONSTRAINT permissions_permission_code_key UNIQUE (permission_code);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "permissions" are not allowed
+Command was: ALTER TABLE ONLY public.permissions
+    ADD CONSTRAINT permissions_pkey PRIMARY KEY (permission_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "role_permissions" are not allowed
+Command was: ALTER TABLE ONLY public.role_permissions
+    ADD CONSTRAINT pk_role_permissions PRIMARY KEY (role_id, permission_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "product_services" are not allowed
+Command was: ALTER TABLE ONLY public.product_services
+    ADD CONSTRAINT product_services_pkey PRIMARY KEY (product_service_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "recording_metadata" are not allowed
+Command was: ALTER TABLE ONLY public.recording_metadata
+    ADD CONSTRAINT recording_metadata_pkey PRIMARY KEY (recording_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "roles" are not allowed
+Command was: ALTER TABLE ONLY public.roles
+    ADD CONSTRAINT roles_pkey PRIMARY KEY (role_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "roles_role_code_key" already exists
+Command was: ALTER TABLE ONLY public.roles
+    ADD CONSTRAINT roles_role_code_key UNIQUE (role_code);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "subscription_plans" are not allowed
+Command was: ALTER TABLE ONLY public.subscription_plans
+    ADD CONSTRAINT subscription_plans_pkey PRIMARY KEY (plan_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "subscription_plans_plan_code_key" already exists
+Command was: ALTER TABLE ONLY public.subscription_plans
+    ADD CONSTRAINT subscription_plans_plan_code_key UNIQUE (plan_code);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_call_categories_id_org" already exists
+Command was: ALTER TABLE ONLY public.call_categories
+    ADD CONSTRAINT uq_call_categories_id_org UNIQUE (category_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_call_recordings_id_org" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT uq_call_recordings_id_org UNIQUE (recording_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_call_recordings_storage_object" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT uq_call_recordings_storage_object UNIQUE (storage_bucket, storage_key);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_departments_id_org" already exists
+Command was: ALTER TABLE ONLY public.departments
+    ADD CONSTRAINT uq_departments_id_org UNIQUE (department_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_employees_id_org" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT uq_employees_id_org UNIQUE (employee_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_employees_legacy_employee_id" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT uq_employees_legacy_employee_id UNIQUE (legacy_employee_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_employees_legacy_id_org" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT uq_employees_legacy_id_org UNIQUE (legacy_employee_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_employees_user_id" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT uq_employees_user_id UNIQUE (user_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_product_services_id_org" already exists
+Command was: ALTER TABLE ONLY public.product_services
+    ADD CONSTRAINT uq_product_services_id_org UNIQUE (product_service_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_usage_logs_org_idempotency_key" already exists
+Command was: ALTER TABLE ONLY public.usage_logs
+    ADD CONSTRAINT uq_usage_logs_org_idempotency_key UNIQUE (organization_id, idempotency_key);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_users_id_org" already exists
+Command was: ALTER TABLE ONLY public.users
+    ADD CONSTRAINT uq_users_id_org UNIQUE (user_id, organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "usage_logs" are not allowed
+Command was: ALTER TABLE ONLY public.usage_logs
+    ADD CONSTRAINT usage_logs_pkey PRIMARY KEY (usage_log_id);
+
+
+pg_restore: error: could not execute query: ERROR:  multiple primary keys for table "users" are not allowed
+Command was: ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (user_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_audit_logs_org_created" already exists
+Command was: CREATE INDEX idx_audit_logs_org_created ON public.audit_logs USING btree (organization_id, created_at DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_audit_logs_org_entity" already exists
+Command was: CREATE INDEX idx_audit_logs_org_entity ON public.audit_logs USING btree (organization_id, entity_type, entity_id, created_at DESC) WHERE (entity_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_audit_logs_user_created" already exists
+Command was: CREATE INDEX idx_audit_logs_user_created ON public.audit_logs USING btree (user_id, created_at DESC) WHERE (user_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_category" already exists
+Command was: CREATE INDEX idx_call_recordings_org_category ON public.call_recordings USING btree (organization_id, category_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_date" already exists
+Command was: CREATE INDEX idx_call_recordings_org_date ON public.call_recordings USING btree (organization_id, recording_date DESC, recording_id DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_deleted_by" already exists
+Command was: CREATE INDEX idx_call_recordings_org_deleted_by ON public.call_recordings USING btree (organization_id, deleted_by_user_id) WHERE (deleted_by_user_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_employee_date" already exists
+Command was: CREATE INDEX idx_call_recordings_org_employee_date ON public.call_recordings USING btree (organization_id, employee_id, recording_date DESC, recording_id DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_legacy_employee_date" already exists
+Command was: CREATE INDEX idx_call_recordings_org_legacy_employee_date ON public.call_recordings USING btree (organization_id, legacy_employee_id, recording_date DESC, recording_id DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_product_service" already exists
+Command was: CREATE INDEX idx_call_recordings_org_product_service ON public.call_recordings USING btree (organization_id, product_service_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_sha256" already exists
+Command was: CREATE INDEX idx_call_recordings_org_sha256 ON public.call_recordings USING btree (organization_id, file_sha256) WHERE (file_sha256 IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_status" already exists
+Command was: CREATE INDEX idx_call_recordings_org_status ON public.call_recordings USING btree (organization_id, recording_status, created_at) WHERE (recording_status IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_upload_incomplete" already exists
+Command was: CREATE INDEX idx_call_recordings_org_upload_incomplete ON public.call_recordings USING btree (organization_id, upload_status, created_at) WHERE ((upload_status)::text <> 'uploaded'::text);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_org_uploader" already exists
+Command was: CREATE INDEX idx_call_recordings_org_uploader ON public.call_recordings USING btree (organization_id, uploaded_by_user_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_call_recordings_retention_due" already exists
+Command was: CREATE INDEX idx_call_recordings_retention_due ON public.call_recordings USING btree (retention_expires_at) WHERE ((deleted_at IS NULL) AND (retention_expires_at IS NOT NULL));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_employees_employee_code_lower" already exists
+Command was: CREATE INDEX idx_employees_employee_code_lower ON public.employees USING btree (lower((employee_code)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_employees_org_department" already exists
+Command was: CREATE INDEX idx_employees_org_department ON public.employees USING btree (organization_id, department_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_employees_org_legacy_manager" already exists
+Command was: CREATE INDEX idx_employees_org_legacy_manager ON public.employees USING btree (organization_id, legacy_manager_employee_id) WHERE (legacy_manager_employee_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_employees_org_manager" already exists
+Command was: CREATE INDEX idx_employees_org_manager ON public.employees USING btree (organization_id, manager_employee_id) WHERE (manager_employee_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_notifications_recipient_created" already exists
+Command was: CREATE INDEX idx_notifications_recipient_created ON public.notifications USING btree (recipient_user_id, created_at DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_notifications_recipient_unread" already exists
+Command was: CREATE INDEX idx_notifications_recipient_unread ON public.notifications USING btree (recipient_user_id, created_at DESC) WHERE (is_read = false);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_organization_subscriptions_org_start" already exists
+Command was: CREATE INDEX idx_organization_subscriptions_org_start ON public.organization_subscriptions USING btree (organization_id, start_date DESC);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_organization_subscriptions_plan" already exists
+Command was: CREATE INDEX idx_organization_subscriptions_plan ON public.organization_subscriptions USING btree (plan_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_organizations_company_name" already exists
+Command was: CREATE INDEX idx_organizations_company_name ON public.organizations USING btree (company_name);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_organizations_status" already exists
+Command was: CREATE INDEX idx_organizations_status ON public.organizations USING btree (status);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_role_permissions_permission_id" already exists
+Command was: CREATE INDEX idx_role_permissions_permission_id ON public.role_permissions USING btree (permission_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_usage_logs_org_type_created" already exists
+Command was: CREATE INDEX idx_usage_logs_org_type_created ON public.usage_logs USING btree (organization_id, usage_type, created_at);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_usage_logs_org_user" already exists
+Command was: CREATE INDEX idx_usage_logs_org_user ON public.usage_logs USING btree (organization_id, user_id) WHERE (user_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_users_email_lower" already exists
+Command was: CREATE INDEX idx_users_email_lower ON public.users USING btree (lower((email)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_users_organization_id" already exists
+Command was: CREATE INDEX idx_users_organization_id ON public.users USING btree (organization_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "idx_users_role_id" already exists
+Command was: CREATE INDEX idx_users_role_id ON public.users USING btree (role_id);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_call_categories_org_name" already exists
+Command was: CREATE UNIQUE INDEX uq_call_categories_org_name ON public.call_categories USING btree (organization_id, lower((category_name)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_departments_org_name" already exists
+Command was: CREATE UNIQUE INDEX uq_departments_org_name ON public.departments USING btree (organization_id, lower((department_name)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_employees_org_code" already exists
+Command was: CREATE UNIQUE INDEX uq_employees_org_code ON public.employees USING btree (organization_id, lower((employee_code)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_organization_subscriptions_one_current" already exists
+Command was: CREATE UNIQUE INDEX uq_organization_subscriptions_one_current ON public.organization_subscriptions USING btree (organization_id) WHERE ((status)::text = ANY ((ARRAY['trial'::character varying, 'active'::character varying, 'suspended'::character varying])::text[]));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_product_services_org_name" already exists
+Command was: CREATE UNIQUE INDEX uq_product_services_org_name ON public.product_services USING btree (organization_id, lower((product_service_name)::text));
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_users_org_email" already exists
+Command was: CREATE UNIQUE INDEX uq_users_org_email ON public.users USING btree (organization_id, lower((email)::text)) WHERE (organization_id IS NOT NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  relation "uq_users_platform_email" already exists
+Command was: CREATE UNIQUE INDEX uq_users_platform_email ON public.users USING btree (lower((email)::text)) WHERE (organization_id IS NULL);
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_audit_logs_no_truncate" for relation "audit_logs" already exists
+Command was: CREATE TRIGGER trg_audit_logs_no_truncate BEFORE TRUNCATE ON public.audit_logs FOR EACH STATEMENT EXECUTE FUNCTION public.audit_logs_prevent_modification();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_audit_logs_no_update_delete" for relation "audit_logs" already exists
+Command was: CREATE TRIGGER trg_audit_logs_no_update_delete BEFORE DELETE OR UPDATE ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION public.audit_logs_prevent_modification();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_audit_logs_validate_actor" for relation "audit_logs" already exists
+Command was: CREATE TRIGGER trg_audit_logs_validate_actor BEFORE INSERT ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION public.audit_logs_validate_actor();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_call_categories_set_updated_at" for relation "call_categories" already exists
+Command was: CREATE TRIGGER trg_call_categories_set_updated_at BEFORE UPDATE ON public.call_categories FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_call_recordings_set_updated_at" for relation "call_recordings" already exists
+Command was: CREATE TRIGGER trg_call_recordings_set_updated_at BEFORE UPDATE ON public.call_recordings FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_call_recordings_sync_employee_link" for relation "call_recordings" already exists
+Command was: CREATE TRIGGER trg_call_recordings_sync_employee_link BEFORE INSERT OR UPDATE OF employee_id, legacy_employee_id ON public.call_recordings FOR EACH ROW EXECUTE FUNCTION public.call_recordings_sync_employee_link();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_departments_set_updated_at" for relation "departments" already exists
+Command was: CREATE TRIGGER trg_departments_set_updated_at BEFORE UPDATE ON public.departments FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_employees_protect_uuid" for relation "employees" already exists
+Command was: CREATE TRIGGER trg_employees_protect_uuid BEFORE UPDATE OF employee_id ON public.employees FOR EACH ROW WHEN ((old.employee_id IS DISTINCT FROM new.employee_id)) EXECUTE FUNCTION public.employees_protect_uuid();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_employees_set_updated_at" for relation "employees" already exists
+Command was: CREATE TRIGGER trg_employees_set_updated_at BEFORE UPDATE ON public.employees FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_employees_sync_manager_link" for relation "employees" already exists
+Command was: CREATE TRIGGER trg_employees_sync_manager_link BEFORE INSERT OR UPDATE OF manager_employee_id, legacy_manager_employee_id ON public.employees FOR EACH ROW EXECUTE FUNCTION public.employees_sync_manager_link();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_organization_subscriptions_set_updated_at" for relation "organization_subscriptions" already exists
+Command was: CREATE TRIGGER trg_organization_subscriptions_set_updated_at BEFORE UPDATE ON public.organization_subscriptions FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_organizations_set_updated_at" for relation "organizations" already exists
+Command was: CREATE TRIGGER trg_organizations_set_updated_at BEFORE UPDATE ON public.organizations FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_product_services_set_updated_at" for relation "product_services" already exists
+Command was: CREATE TRIGGER trg_product_services_set_updated_at BEFORE UPDATE ON public.product_services FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_recording_metadata_set_updated_at" for relation "recording_metadata" already exists
+Command was: CREATE TRIGGER trg_recording_metadata_set_updated_at BEFORE UPDATE ON public.recording_metadata FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_roles_set_updated_at" for relation "roles" already exists
+Command was: CREATE TRIGGER trg_roles_set_updated_at BEFORE UPDATE ON public.roles FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_subscription_plans_set_updated_at" for relation "subscription_plans" already exists
+Command was: CREATE TRIGGER trg_subscription_plans_set_updated_at BEFORE UPDATE ON public.subscription_plans FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_users_enforce_role_rules" for relation "users" already exists
+Command was: CREATE TRIGGER trg_users_enforce_role_rules BEFORE INSERT OR UPDATE ON public.users FOR EACH ROW EXECUTE FUNCTION public.users_enforce_role_rules();
+
+
+pg_restore: error: could not execute query: ERROR:  trigger "trg_users_set_updated_at" for relation "users" already exists
+Command was: CREATE TRIGGER trg_users_set_updated_at BEFORE UPDATE ON public.users FOR EACH ROW WHEN ((old.* IS DISTINCT FROM new.*)) EXECUTE FUNCTION public.set_updated_at();
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_audit_logs_organization" for relation "audit_logs" already exists
+Command was: ALTER TABLE ONLY public.audit_logs
+    ADD CONSTRAINT fk_audit_logs_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_audit_logs_user" for relation "audit_logs" already exists
+Command was: ALTER TABLE ONLY public.audit_logs
+    ADD CONSTRAINT fk_audit_logs_user FOREIGN KEY (user_id) REFERENCES public.users(user_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_categories_organization" for relation "call_categories" already exists
+Command was: ALTER TABLE ONLY public.call_categories
+    ADD CONSTRAINT fk_call_categories_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_category_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_category_same_org FOREIGN KEY (category_id, organization_id) REFERENCES public.call_categories(category_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_deleted_by_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_deleted_by_same_org FOREIGN KEY (deleted_by_user_id, organization_id) REFERENCES public.users(user_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_employee_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_employee_same_org FOREIGN KEY (employee_id, organization_id) REFERENCES public.employees(employee_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_legacy_employee_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_legacy_employee_same_org FOREIGN KEY (legacy_employee_id, organization_id) REFERENCES public.employees(legacy_employee_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_organization" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_product_service_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_product_service_same_org FOREIGN KEY (product_service_id, organization_id) REFERENCES public.product_services(product_service_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_call_recordings_uploader_same_org" for relation "call_recordings" already exists
+Command was: ALTER TABLE ONLY public.call_recordings
+    ADD CONSTRAINT fk_call_recordings_uploader_same_org FOREIGN KEY (uploaded_by_user_id, organization_id) REFERENCES public.users(user_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_departments_organization" for relation "departments" already exists
+Command was: ALTER TABLE ONLY public.departments
+    ADD CONSTRAINT fk_departments_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_employees_department_same_org" for relation "employees" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT fk_employees_department_same_org FOREIGN KEY (department_id, organization_id) REFERENCES public.departments(department_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_employees_legacy_manager_same_org" for relation "employees" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT fk_employees_legacy_manager_same_org FOREIGN KEY (legacy_manager_employee_id, organization_id) REFERENCES public.employees(legacy_employee_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_employees_manager_same_org" for relation "employees" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT fk_employees_manager_same_org FOREIGN KEY (manager_employee_id, organization_id) REFERENCES public.employees(employee_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_employees_organization" for relation "employees" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT fk_employees_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_employees_user_same_org" for relation "employees" already exists
+Command was: ALTER TABLE ONLY public.employees
+    ADD CONSTRAINT fk_employees_user_same_org FOREIGN KEY (user_id, organization_id) REFERENCES public.users(user_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_notifications_organization" for relation "notifications" already exists
+Command was: ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT fk_notifications_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_notifications_recipient_same_org" for relation "notifications" already exists
+Command was: ALTER TABLE ONLY public.notifications
+    ADD CONSTRAINT fk_notifications_recipient_same_org FOREIGN KEY (recipient_user_id, organization_id) REFERENCES public.users(user_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_organization_subscriptions_organization" for relation "organization_subscriptions" already exists
+Command was: ALTER TABLE ONLY public.organization_subscriptions
+    ADD CONSTRAINT fk_organization_subscriptions_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_organization_subscriptions_plan" for relation "organization_subscriptions" already exists
+Command was: ALTER TABLE ONLY public.organization_subscriptions
+    ADD CONSTRAINT fk_organization_subscriptions_plan FOREIGN KEY (plan_id) REFERENCES public.subscription_plans(plan_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_product_services_organization" for relation "product_services" already exists
+Command was: ALTER TABLE ONLY public.product_services
+    ADD CONSTRAINT fk_product_services_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_recording_metadata_recording_same_org" for relation "recording_metadata" already exists
+Command was: ALTER TABLE ONLY public.recording_metadata
+    ADD CONSTRAINT fk_recording_metadata_recording_same_org FOREIGN KEY (recording_id, organization_id) REFERENCES public.call_recordings(recording_id, organization_id) ON DELETE CASCADE;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_role_permissions_permission" for relation "role_permissions" already exists
+Command was: ALTER TABLE ONLY public.role_permissions
+    ADD CONSTRAINT fk_role_permissions_permission FOREIGN KEY (permission_id) REFERENCES public.permissions(permission_id) ON DELETE CASCADE;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_role_permissions_role" for relation "role_permissions" already exists
+Command was: ALTER TABLE ONLY public.role_permissions
+    ADD CONSTRAINT fk_role_permissions_role FOREIGN KEY (role_id) REFERENCES public.roles(role_id) ON DELETE CASCADE;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_usage_logs_organization" for relation "usage_logs" already exists
+Command was: ALTER TABLE ONLY public.usage_logs
+    ADD CONSTRAINT fk_usage_logs_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_usage_logs_user_same_org" for relation "usage_logs" already exists
+Command was: ALTER TABLE ONLY public.usage_logs
+    ADD CONSTRAINT fk_usage_logs_user_same_org FOREIGN KEY (user_id, organization_id) REFERENCES public.users(user_id, organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_users_organization" for relation "users" already exists
+Command was: ALTER TABLE ONLY public.users
+    ADD CONSTRAINT fk_users_organization FOREIGN KEY (organization_id) REFERENCES public.organizations(organization_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  constraint "fk_users_role" for relation "users" already exists
+Command was: ALTER TABLE ONLY public.users
+    ADD CONSTRAINT fk_users_role FOREIGN KEY (role_id) REFERENCES public.roles(role_id) ON DELETE RESTRICT;
+
+
+pg_restore: error: could not execute query: ERROR:  policy "audit_logs_tenant_access" for table "audit_logs" already exists
+Command was: CREATE POLICY audit_logs_tenant_access ON public.audit_logs USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "audit_logs_tenant_guard" for table "audit_logs" already exists
+Command was: CREATE POLICY audit_logs_tenant_guard ON public.audit_logs AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "call_categories_tenant_access" for table "call_categories" already exists
+Command was: CREATE POLICY call_categories_tenant_access ON public.call_categories USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "call_categories_tenant_guard" for table "call_categories" already exists
+Command was: CREATE POLICY call_categories_tenant_guard ON public.call_categories AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "call_recordings_tenant_access" for table "call_recordings" already exists
+Command was: CREATE POLICY call_recordings_tenant_access ON public.call_recordings USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "call_recordings_tenant_guard" for table "call_recordings" already exists
+Command was: CREATE POLICY call_recordings_tenant_guard ON public.call_recordings AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "departments_tenant_access" for table "departments" already exists
+Command was: CREATE POLICY departments_tenant_access ON public.departments USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "departments_tenant_guard" for table "departments" already exists
+Command was: CREATE POLICY departments_tenant_guard ON public.departments AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "employees_tenant_access" for table "employees" already exists
+Command was: CREATE POLICY employees_tenant_access ON public.employees USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "employees_tenant_guard" for table "employees" already exists
+Command was: CREATE POLICY employees_tenant_guard ON public.employees AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "notifications_insert_same_org" for table "notifications" already exists
+Command was: CREATE POLICY notifications_insert_same_org ON public.notifications FOR INSERT WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "notifications_select_own" for table "notifications" already exists
+Command was: CREATE POLICY notifications_select_own ON public.notifications FOR SELECT USING ((recipient_user_id = public.app_current_user_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "notifications_tenant_guard" for table "notifications" already exists
+Command was: CREATE POLICY notifications_tenant_guard ON public.notifications AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "notifications_update_own" for table "notifications" already exists
+Command was: CREATE POLICY notifications_update_own ON public.notifications FOR UPDATE USING ((recipient_user_id = public.app_current_user_id())) WITH CHECK ((recipient_user_id = public.app_current_user_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "organization_subscriptions_tenant_access" for table "organization_subscriptions" already exists
+Command was: CREATE POLICY organization_subscriptions_tenant_access ON public.organization_subscriptions USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "organization_subscriptions_tenant_guard" for table "organization_subscriptions" already exists
+Command was: CREATE POLICY organization_subscriptions_tenant_guard ON public.organization_subscriptions AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "organizations_tenant_access" for table "organizations" already exists
+Command was: CREATE POLICY organizations_tenant_access ON public.organizations USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "organizations_tenant_guard" for table "organizations" already exists
+Command was: CREATE POLICY organizations_tenant_guard ON public.organizations AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "product_services_tenant_access" for table "product_services" already exists
+Command was: CREATE POLICY product_services_tenant_access ON public.product_services USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "product_services_tenant_guard" for table "product_services" already exists
+Command was: CREATE POLICY product_services_tenant_guard ON public.product_services AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "recording_metadata_tenant_access" for table "recording_metadata" already exists
+Command was: CREATE POLICY recording_metadata_tenant_access ON public.recording_metadata USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "recording_metadata_tenant_guard" for table "recording_metadata" already exists
+Command was: CREATE POLICY recording_metadata_tenant_guard ON public.recording_metadata AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "usage_logs_tenant_access" for table "usage_logs" already exists
+Command was: CREATE POLICY usage_logs_tenant_access ON public.usage_logs USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "usage_logs_tenant_guard" for table "usage_logs" already exists
+Command was: CREATE POLICY usage_logs_tenant_guard ON public.usage_logs AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "users_tenant_access" for table "users" already exists
+Command was: CREATE POLICY users_tenant_access ON public.users USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: error: could not execute query: ERROR:  policy "users_tenant_guard" for table "users" already exists
+Command was: CREATE POLICY users_tenant_guard ON public.users AS RESTRICTIVE USING (((organization_id)::text = public.app_current_organization_id())) WITH CHECK (((organization_id)::text = public.app_current_organization_id()));
+
+
+pg_restore: warning: errors ignored on restore: 140

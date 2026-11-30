@@ -1,0 +1,8 @@
+{
+ "validator_ok": false,
+ "first_errors": [
+  "duplicate stage ENV.pg_restore_version",
+  "0b.pre.B.compare: exit 1 != expected 0",
+  "0b.pre.B.compare: stage not ok (30 check mismatch(es))"
+ ]
+}

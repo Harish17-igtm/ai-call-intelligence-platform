@@ -1,0 +1,4 @@
+{
+ "database": "ctrl_gold",
+ "exists_after_drop": false
+}

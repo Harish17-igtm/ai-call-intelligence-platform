@@ -1,0 +1,8 @@
+{
+ "validator_ok": false,
+ "first_errors": [
+  "row hash mismatch at ENV.target_check",
+  "ENV.target_check: wrong port 5432",
+  "0.pre.A.compare: exit 1 != expected 0"
+ ]
+}

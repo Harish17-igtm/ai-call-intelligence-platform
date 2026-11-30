@@ -1,0 +1,30 @@
+{
+ "checked": 25,
+ "mismatches": [
+  "tables: got undefined want 16",
+  "select_missing: got undefined want 0",
+  "table_write_granted: got undefined want 0",
+  "column_write_granted: got undefined want 0",
+  "sequences: got undefined want 13",
+  "sequence_select_missing: got undefined want 0",
+  "sequence_write_granted: got undefined want 0",
+  "schema_usage: got undefined want true",
+  "schema_create: got undefined want false",
+  "other_schema_create: got undefined want 0",
+  "db_connect: got undefined want true",
+  "db_create: got undefined want false",
+  "db_temp: got undefined want false",
+  "other_db_connect: got undefined want 0",
+  "owned_objects: got undefined want 0",
+  "memberships: got undefined want 0",
+  "members: got undefined want 0",
+  "super: got undefined want false",
+  "createdb: got undefined want false",
+  "createrole: got undefined want false",
+  "replication: got undefined want false",
+  "bypassrls: got undefined want true",
+  "login: got undefined want true",
+  "connlimit: got undefined want 1",
+  "valid_until_future: got undefined want true"
+ ]
+}

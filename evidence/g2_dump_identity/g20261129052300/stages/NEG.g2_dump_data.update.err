@@ -1,0 +1,3 @@
+ERROR:  column "status" does not exist
+LINE 1: UPDATE public.employees SET status = status
+                                             ^

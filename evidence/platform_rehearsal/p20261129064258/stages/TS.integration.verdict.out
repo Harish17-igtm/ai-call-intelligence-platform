@@ -1,0 +1,12 @@
+{
+ "total": 43,
+ "passed": 39,
+ "failed": 4,
+ "skipped_or_pending": 0,
+ "failures": [
+  "platform database layer (disposable PostgreSQL 18) plan limit on employees (real tenant role, forced RLS, real subscription row) refuses a new employee at the limit, allows one below it, and refuses again at the new limit",
+  "platform database layer (disposable PostgreSQL 18) plan limit on employees (real tenant role, forced RLS, real subscription row) concurrent creates with room for one: exactly one succeeds, never more than the limit",
+  "platform database layer (disposable PostgreSQL 18) plan limit on employees (real tenant role, forced RLS, real subscription row) lowering the limit below the headcount deletes nothing and only blocks new employees",
+  "platform database layer (disposable PostgreSQL 18) plan limit on employees (real tenant role, forced RLS, real subscription row) a NULL limit means unlimited"
+ ]
+}

@@ -27,6 +27,7 @@
  */
 import type { Request, RequestHandler, Response } from 'express';
 import { logger } from '../common/logger.js';
+import { getEnvironment } from '../config/environment.js';
 import { withTenantTransaction } from '../database/connection.js';
 import { TENANT_LOGIN_ROLE_CODES } from '../modules/auth/login.service.js';
 import {
@@ -49,6 +50,8 @@ export interface AuthContext {
   readonly tokenId: string;
   /** Token expiry in seconds since the epoch. */
   readonly tokenExpiresAt: number;
+  /** TRUE while the account still uses a temporary password (read from the database for THIS request). */
+  readonly mustChangePassword: boolean;
 }
 
 /** Server-side classification of an authentication failure. Never sent to a client. */
@@ -86,13 +89,25 @@ const BEARER_PATTERN = /^Bearer ([A-Za-z0-9\-._~+/]+=*)$/i;
  * enforces. users.user_id is the primary key and employees.user_id is UNIQUE (migration 005),
  * so at most one row can be returned.
  */
-const ACCOUNT_STATE_SQL =
-  'SELECT u.status AS user_status, r.role_code, o.status AS organization_status, e.employment_status ' +
+/**
+ * Also reads (a) users.must_change_password (a temporary password may only be changed, nothing else) and (b) the organization's LATEST
+ * subscription, to block expired ones. "Past its end date" compares the DATE end_date with today's date in UTC, the same calendar the
+ * platform usage pages use; an end date of today is still valid.
+ */
+export const ACCOUNT_STATE_SQL =
+  'SELECT u.status AS user_status, u.must_change_password, r.role_code, o.status AS organization_status, e.employment_status, ' +
+  'sub.status AS subscription_status, ' +
+  "(sub.end_date IS NOT NULL AND sub.end_date < (CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date) AS subscription_past_end " +
   'FROM public.users u ' +
   'JOIN public.roles r ON r.role_id = u.role_id ' +
   'JOIN public.organizations o ON o.organization_id = u.organization_id ' +
   'LEFT JOIN public.employees e ON e.user_id = u.user_id ' +
+  'LEFT JOIN LATERAL (SELECT s.status, s.end_date FROM public.organization_subscriptions s ' +
+  'WHERE s.organization_id = o.organization_id ORDER BY s.subscription_id DESC LIMIT 1) sub ON TRUE ' +
   'WHERE u.user_id = $1 AND u.organization_id = $2';
+
+export const PASSWORD_CHANGE_REQUIRED_MESSAGE = 'You must change your temporary password before you can continue.';
+export const SUBSCRIPTION_INACTIVE_MESSAGE = "Your organization's subscription is not active. Please contact your administrator.";
 
 // ---------------------------------------------------------------------------
 // Per-request storage (cannot be set or read by the client)
@@ -128,8 +143,34 @@ class AccountRejectedError extends Error {
   }
 }
 
-/** Reads and evaluates the account state. Throws AccountRejectedError or ServiceUnavailableError. */
-async function loadAccountRole(organizationId: string, userId: string): Promise<string> {
+/** The organization's subscription does not allow tenant access (expired, cancelled, or past its end date). */
+class SubscriptionBlockedError extends Error {
+  constructor() {
+    super('The subscription is not active.');
+    this.name = 'SubscriptionBlockedError';
+  }
+}
+
+interface AccountState {
+  readonly roleCode: string;
+  readonly mustChangePassword: boolean;
+}
+
+/**
+ * Subscription rule: a subscription that is expired or cancelled, or a current one past its end date, blocks the organization. An
+ * organization that never had a subscription is allowed unless TENANT_REQUIRE_SUBSCRIPTION=true (organizations that predate
+ * subscriptions keep working). A suspended subscription is not treated differently from an active one: no rule defines it.
+ */
+export function subscriptionBlocksAccess(row: Readonly<Record<string, unknown>>, requireSubscription: boolean): boolean {
+  const status = row['subscription_status'];
+  if (status === null || status === undefined) {
+    return requireSubscription;
+  }
+  return status === 'expired' || status === 'cancelled' || row['subscription_past_end'] === true;
+}
+
+/** Reads and evaluates the account state. Throws AccountRejectedError, SubscriptionBlockedError or ServiceUnavailableError. */
+async function loadAccountRole(organizationId: string, userId: string): Promise<AccountState> {
   let rows: readonly Record<string, unknown>[];
   try {
     rows = await withTenantTransaction({ organizationId, userId }, async (client) => {
@@ -164,14 +205,18 @@ async function loadAccountRole(organizationId: string, userId: string): Promise<
     // Not a value allowed by chk_employees_status: fail closed.
     throw new ServiceUnavailableError();
   }
-  return roleCode;
+  if (subscriptionBlocksAccess(row, getEnvironment().tenantAccess.requireSubscription)) {
+    throw new SubscriptionBlockedError();
+  }
+  return { roleCode, mustChangePassword: row['must_change_password'] === true };
 }
 
 // ---------------------------------------------------------------------------
 // Middleware
 // ---------------------------------------------------------------------------
 
-export const authenticate: RequestHandler = async (req, res, next) => {
+function buildAuthenticate(allowPasswordChangeRequired: boolean): RequestHandler {
+  return async (req, res, next) => {
   const reject = (reason: AuthenticationFailureReason, challenge: string): void => {
     const entry = { requestId: requestIdOf(res), reason };
     if (reason === 'token_missing') {
@@ -211,24 +256,41 @@ export const authenticate: RequestHandler = async (req, res, next) => {
     return;
   }
 
-  let roleCode: string;
+  let account: AccountState;
   try {
-    roleCode = await loadAccountRole(claims.organizationId, claims.userId);
+    account = await loadAccountRole(claims.organizationId, claims.userId);
   } catch (error: unknown) {
     if (error instanceof AccountRejectedError) {
       reject(error.reason, 'Bearer error="invalid_token"');
       return;
     }
+    if (error instanceof SubscriptionBlockedError) {
+      logger.info({ requestId: requestIdOf(res), reason: 'subscription_not_active' }, 'Tenant access refused');
+      next(new HttpError(403, 'SUBSCRIPTION_INACTIVE', SUBSCRIPTION_INACTIVE_MESSAGE));
+      return;
+    }
     next(error);
+    return;
+  }
+  if (account.mustChangePassword && !allowPasswordChangeRequired) {
+    next(new HttpError(403, 'PASSWORD_CHANGE_REQUIRED', PASSWORD_CHANGE_REQUIRED_MESSAGE));
     return;
   }
 
   contexts.set(req, {
     userId: claims.userId,
     organizationId: claims.organizationId,
-    roleCode,
+    roleCode: account.roleCode,
     tokenId: claims.tokenId,
     tokenExpiresAt: claims.expiresAt,
+    mustChangePassword: account.mustChangePassword,
   });
   next();
-};
+  };
+}
+
+/** Every tenant route: refuses an account that still has a temporary password (403 PASSWORD_CHANGE_REQUIRED). */
+export const authenticate: RequestHandler = buildAuthenticate(false);
+
+/** ONLY the password-change route: the same checks, but a temporary password is allowed through so it can be changed. */
+export const authenticateAllowingPasswordChange: RequestHandler = buildAuthenticate(true);

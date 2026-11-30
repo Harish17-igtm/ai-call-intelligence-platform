@@ -1,0 +1,7 @@
+{
+ "cancel": 200,
+ "tenant_after_cancel": 403,
+ "revive_cancelled": 404,
+ "new_subscription": 201,
+ "tenant_after_new_subscription": 200
+}

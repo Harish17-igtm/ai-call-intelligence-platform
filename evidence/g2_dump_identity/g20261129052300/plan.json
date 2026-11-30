@@ -1,0 +1,567 @@
+[
+ {
+  "id": "ENV.psql_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.pg_dump_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.image_digest",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.hashes",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.volumes_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_run",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.sentinel",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.target_check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.server_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig001",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig002",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig003",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig004",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig005",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig006",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig007",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig008",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig009",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig010",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig011",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig012",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig013",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig014",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.seed",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig015",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig016",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig017",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.rename",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.tables",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.acl_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.snapshot_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "G2.create_roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "G2.grants",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "G2.password_note",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.matrix",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.matrix.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.login_identity",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.login_identity.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.rls_active",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_schema.rls_active.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.matrix",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.matrix.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.login_identity",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.login_identity.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.rls_active",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PRIV.g2_dump_data.rls_active.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "NEG.g2_dump_schema.insert",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.update",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.delete",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.truncate",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.create_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.create_temp_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.create_schema",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.alter_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.drop_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.drop_function",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.create_role",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.alter_self",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.set_role",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.copy_program",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_schema.drop_database",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.insert",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.update",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.delete",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.truncate",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.create_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.create_temp_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.create_schema",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.alter_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.drop_table",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.drop_function",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.create_role",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.alter_self",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.set_role",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.copy_program",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.g2_dump_data.drop_database",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied|must be owner|must have"
+ },
+ {
+  "id": "NEG.expired_credential",
+  "expectedExit": 2,
+  "stderrPattern": "password authentication failed"
+ },
+ {
+  "id": "INT.after_denials",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "INT.after_denials.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.a",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.b",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.toc.a",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.toc.b",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.toc.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.toc_data_free",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.restore",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.restore.check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.schema_only.restore.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data_by_schema_role_refused",
+  "expectedExit": 1,
+  "stderrPattern": "row-level security"
+ },
+ {
+  "id": "DUMP.data.dump",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.toc",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.toc.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.restore.pre-data",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.restore.data",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.restore.post-data",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.restore.snapshot",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.restore.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.role_sees_rows",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.data.role_sees_rows.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "DUMP.sha256",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.drop_roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.roles_gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.roles_gone.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.acl_after",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.acl_restored",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.docker_rm",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.volumes_after",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.container_gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "restored": {
+  "tables": 16,
+  "sequences": 13,
+  "functions": 10,
+  "triggers": 18,
+  "policies": 26,
+  "constraints": 248,
+  "indexes": 68,
+  "rls_enabled": 12,
+  "rls_forced": 12
+ },
+ "from_archive_toc": {
+  "tables": 16,
+  "sequences": 13,
+  "triggers": 18,
+  "policies": 26
+ }
+}

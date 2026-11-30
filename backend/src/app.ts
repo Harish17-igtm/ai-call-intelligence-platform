@@ -19,8 +19,16 @@ import { createAuthRouter } from './routes/auth.routes.js';
 import { createDepartmentsRouter } from './routes/departments.routes.js';
 import { createEmployeesRouter } from './routes/employees.routes.js';
 import { healthRouter } from './routes/health.routes.js';
+import { createDashboardRouter } from './routes/dashboard.routes.js';
+import { createCallCategoriesRouter, createProductServicesRouter } from './routes/lookups.routes.js';
+import { createRecordingsRouter } from './routes/recordings.routes.js';
+import { createPlatformAuthRouter } from './routes/platform-auth.routes.js';
+import { createPlatformRouter } from './routes/platform.routes.js';
 
-/** Largest JSON body accepted. Audio uploads will use a separate streaming route later. */
+/**
+ * Largest JSON body accepted. Audio uploads do not use the JSON parser: POST /api/recordings reads
+ * its multipart body as a stream with its own limits (src/modules/recordings/upload-parser.ts).
+ */
 const JSON_BODY_LIMIT = '100kb';
 
 /** Liveness checks are not written to the request log. */
@@ -73,18 +81,32 @@ const requestLogger: RequestHandler = (req, res, next) => {
 export function createApp(): Express {
   const env = getEnvironment();
   const app = express();
+  const localDevelopmentOrigins = new Set([
+    env.corsOrigin,
+    ...[3000, 3001, 3002].flatMap((port) => [`http://localhost:${port}`, `http://127.0.0.1:${port}`]),
+  ]);
 
   app.disable('x-powered-by');
 
   app.use(requestLogger);
   app.use(helmet());
-  app.use(cors({ origin: env.corsOrigin }));
+  app.use(cors({
+    origin: env.isProduction
+      ? env.corsOrigin
+      : (origin, callback) => callback(null, origin === undefined || localDevelopmentOrigins.has(origin)),
+  }));
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
   app.use('/health', healthRouter);
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/platform/auth', createPlatformAuthRouter());
+  app.use('/api/platform', createPlatformRouter());
   app.use('/api/departments', createDepartmentsRouter());
   app.use('/api/employees', createEmployeesRouter());
+  app.use('/api/recordings', createRecordingsRouter());
+  app.use('/api/dashboard', createDashboardRouter());
+  app.use('/api/call-categories', createCallCategoriesRouter());
+  app.use('/api/product-services', createProductServicesRouter());
 
   app.use(notFoundHandler);
   app.use(errorHandler);

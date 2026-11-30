@@ -1,0 +1,26 @@
+SET
+SET
+      expected_database      
+-----------------------------
+ ai_call_uuid_migration_test
+(1 row)
+
+DO
+ALTER TABLE
+ALTER TABLE
+DO
+ALTER TABLE
+UPDATE 10
+UPDATE 7
+ALTER TABLE
+ALTER TABLE
+UPDATE 13
+ALTER TABLE
+DO
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+DO

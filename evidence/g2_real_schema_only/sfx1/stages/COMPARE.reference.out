@@ -1,0 +1,6 @@
+{
+ "identical": false,
+ "only_in_dump": 360,
+ "only_in_reference": 191,
+ "detail_file": "comparison.json"
+}

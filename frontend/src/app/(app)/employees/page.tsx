@@ -15,6 +15,7 @@ import { describeRequestError } from "@/services/api";
 import { roleLabel, useSession } from "@/services/auth";
 import { listDepartments } from "@/services/departments";
 import { deactivateEmployee, listEmployees } from "@/services/employees";
+import { formatCallDate, listRecordingHistory } from "@/services/recordings";
 
 /**
  * Employees page (Day 2, C8): real data from GET /api/employees and GET /api/departments.
@@ -49,6 +50,15 @@ export default function EmployeesPage() {
   const [deactivating, setDeactivating] = useState<ApiEmployee | null>(null);
   const [deactivateError, setDeactivateError] = useState("");
   const [deactivateBusy, setDeactivateBusy] = useState(false);
+  const [viewingEmployee, setViewingEmployee] = useState<ApiEmployee | null>(null);
+  const [contributionReload, setContributionReload] = useState(0);
+  const [contribution, setContribution] = useState<{
+    employeeId: string;
+    loading: boolean;
+    error: string;
+    uploadedTotal: number | null;
+    latestRecordingDate: string | null;
+  } | null>(null);
 
   useEffect(() => {
     if (!isAdmin) {
@@ -74,6 +84,60 @@ export default function EmployeesPage() {
       cancelled = true;
     };
   }, [isAdmin, reloadCount]);
+
+  useEffect(() => {
+    if (!isAdmin || viewingEmployee === null) {
+      return;
+    }
+
+    let cancelled = false;
+    setContribution({
+      employeeId: viewingEmployee.employeeId,
+      loading: true,
+      error: "",
+      uploadedTotal: null,
+      latestRecordingDate: null,
+    });
+
+    listRecordingHistory({
+      page: 1,
+      pageSize: 1,
+      from: "",
+      to: "",
+      uploadStatus: "uploaded",
+      search: "",
+      employeeId: viewingEmployee.employeeId,
+      sortBy: "uploadedAt",
+      sortDirection: "desc",
+    }).then(
+      (result) => {
+        if (!cancelled) {
+          setContribution({
+            employeeId: viewingEmployee.employeeId,
+            loading: false,
+            error: "",
+            uploadedTotal: result.total,
+            latestRecordingDate: result.recordings[0]?.recordingDate ?? null,
+          });
+        }
+      },
+      (failure: unknown) => {
+        if (!cancelled) {
+          setContribution({
+            employeeId: viewingEmployee.employeeId,
+            loading: false,
+            error: describeRequestError(failure),
+            uploadedTotal: null,
+            latestRecordingDate: null,
+          });
+        }
+      },
+    );
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAdmin, viewingEmployee, contributionReload]);
 
   const refresh = () => setReloadCount((count) => count + 1);
 
@@ -247,31 +311,41 @@ export default function EmployeesPage() {
                         </Badge>
                       </td>
                       <td className="px-5 py-4">
-                        {employee.manageable && employee.employmentStatus === "active" ? (
-                          <div className="flex gap-3">
-                            <button
-                              type="button"
-                              onClick={() => setForm({ employee })}
-                              className="font-semibold text-brand-700"
-                              aria-label={`Edit ${employee.fullName}`}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setDeactivateError("");
-                                setDeactivating(employee);
-                              }}
-                              className="font-semibold text-red-700"
-                              aria-label={`Deactivate ${employee.fullName}`}
-                            >
-                              Deactivate
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="text-xs text-slate-400">{employee.manageable ? "" : "Not editable here"}</span>
-                        )}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <button
+                            type="button"
+                            onClick={() => setViewingEmployee(employee)}
+                            className="min-h-10 rounded-md px-1 font-semibold text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                            aria-label={`View details for ${employee.fullName}`}
+                          >
+                            View
+                          </button>
+                          {employee.manageable && employee.employmentStatus === "active" ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setForm({ employee })}
+                                className="min-h-10 rounded-md px-1 font-semibold text-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                                aria-label={`Edit ${employee.fullName}`}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setDeactivateError("");
+                                  setDeactivating(employee);
+                                }}
+                                className="min-h-10 rounded-md px-1 font-semibold text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                                aria-label={`Deactivate ${employee.fullName}`}
+                              >
+                                Deactivate
+                              </button>
+                            </>
+                          ) : (
+                            !employee.manageable && <span className="text-xs text-slate-500">Not editable here</span>
+                          )}
+                        </div>
                       </td>
                     </TableRow>
                   ))}
@@ -298,6 +372,87 @@ export default function EmployeesPage() {
       )}
 
       {departmentDialog && <DepartmentDialog onClose={() => setDepartmentDialog(false)} onCreated={handleDepartmentCreated} />}
+
+      <Modal
+        open={viewingEmployee !== null}
+        title={viewingEmployee ? viewingEmployee.fullName : "Employee details"}
+        description={viewingEmployee ? `Employee code ${viewingEmployee.employeeCode}` : undefined}
+        onClose={() => setViewingEmployee(null)}
+      >
+        {viewingEmployee && (
+          <div className="grid gap-5">
+            <section aria-label="Employee information">
+              <h3 className="text-sm font-semibold text-ink">Employee information</h3>
+              <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0 rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Email</dt>
+                  <dd className="mt-1 break-words text-sm text-slate-800">{viewingEmployee.email ?? "Not provided"}</dd>
+                </div>
+                <div className="min-w-0 rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Designation</dt>
+                  <dd className="mt-1 break-words text-sm text-slate-800">{viewingEmployee.designation ?? "Not provided"}</dd>
+                </div>
+                <div className="min-w-0 rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Department</dt>
+                  <dd className="mt-1 break-words text-sm text-slate-800">{viewingEmployee.department?.name ?? "Not assigned"}</dd>
+                </div>
+                <div className="min-w-0 rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Joining date</dt>
+                  <dd className="mt-1 text-sm text-slate-800">
+                    {viewingEmployee.joiningDate ? formatCallDate(viewingEmployee.joiningDate) : "Not provided"}
+                  </dd>
+                </div>
+                <div className="rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Employment status</dt>
+                  <dd className="mt-1 text-sm capitalize text-slate-800">{viewingEmployee.employmentStatus}</dd>
+                </div>
+                <div className="rounded-lg border border-line bg-slate-50 p-3">
+                  <dt className="text-xs font-medium text-slate-500">Role</dt>
+                  <dd className="mt-1 text-sm text-slate-800">
+                    {viewingEmployee.roleCode ? roleLabel(viewingEmployee.roleCode) : "No sign-in account"}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+
+            <section aria-label="Recording contributions">
+              <h3 className="text-sm font-semibold text-ink">Recording contributions</h3>
+              {contribution?.employeeId !== viewingEmployee.employeeId || contribution.loading ? (
+                <LoadingState label="Loading recording contributions" />
+              ) : contribution.error ? (
+                <div className="mt-3">
+                  <ErrorState message={contribution.error} onRetry={() => setContributionReload((count) => count + 1)} />
+                </div>
+              ) : (
+                <>
+                  <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-line bg-slate-50 p-3">
+                      <dt className="text-xs font-medium text-slate-500">Uploaded recordings (all time)</dt>
+                      <dd className="mt-1 text-lg font-semibold text-ink">
+                        {contribution.uploadedTotal === null ? "Unavailable" : contribution.uploadedTotal.toLocaleString()}
+                      </dd>
+                    </div>
+                    <div className="rounded-lg border border-line bg-slate-50 p-3">
+                      <dt className="text-xs font-medium text-slate-500">Call date on most recent upload</dt>
+                      <dd className="mt-1 text-sm text-slate-800">
+                        {contribution.latestRecordingDate ? formatCallDate(contribution.latestRecordingDate) : "No uploads yet"}
+                      </dd>
+                    </div>
+                  </dl>
+                  <p className="mt-3 text-xs leading-5 text-slate-500">
+                    Upload totals for today, this week, and this month are unavailable from the current API.
+                  </p>
+                </>
+              )}
+            </section>
+            <div className="flex justify-end border-t border-line pt-4">
+              <Button variant="secondary" onClick={() => setViewingEmployee(null)}>
+                Back to employee list
+              </Button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       <Modal
         open={deactivating !== null}

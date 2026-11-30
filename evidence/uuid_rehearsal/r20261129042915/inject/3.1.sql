@@ -1,0 +1,3 @@
+ALTER TABLE public.employees DROP CONSTRAINT fk_employees_manager_same_org;
+ALTER TABLE public.employees DISABLE TRIGGER trg_employees_sync_manager_link;
+UPDATE public.employees SET manager_employee_id = gen_random_uuid() WHERE organization_id = 'uuidtest_org_a' AND employee_code = 'UT-A-004';

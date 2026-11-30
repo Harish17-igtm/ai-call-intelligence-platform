@@ -1,0 +1,62 @@
+SET
+SET
+      expected_database      
+-----------------------------
+ ai_call_uuid_migration_test
+(1 row)
+
+                                                                                                                                                                      acl_captured                                                                                                                                                                      
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ call_recordings={m1s_migrator=arwdDxtm/m1s_migrator,ai_call_app=arw/m1s_migrator,ai_call_platform=arw/m1s_migrator}|employees={m1s_migrator=arwdDxtm/m1s_migrator,ai_call_app=arw/m1s_migrator,ai_call_platform=arw/m1s_migrator}|employees_employee_id_seq={m1s_migrator=rwU/m1s_migrator,ai_call_app=U/m1s_migrator,ai_call_platform=U/m1s_migrator}
+(1 row)
+
+ALTER TABLE
+ALTER TABLE
+ set_config | set_config | set_config 
+------------+------------+------------
+ 10         | 13         | 7
+(1 row)
+
+DO
+DROP TRIGGER
+DROP TRIGGER
+DROP TRIGGER
+DROP FUNCTION
+DROP FUNCTION
+DROP FUNCTION
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER INDEX
+ALTER INDEX
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER INDEX
+ALTER INDEX
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE FUNCTION
+REVOKE
+REVOKE
+REVOKE
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+DO
+ALTER TABLE
+ALTER TABLE
+DO

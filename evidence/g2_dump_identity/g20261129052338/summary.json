@@ -1,0 +1,38 @@
+{
+ "runId": "g20261129052338",
+ "validator_ok": false,
+ "validator_errors": [
+  "PRIV.g2_dump_schema.matrix.verdict: exit 1 != expected 0",
+  "PRIV.g2_dump_schema.matrix.verdict: stage not ok (other_db_connect: got 4 want 0)",
+  "PRIV.g2_dump_data.matrix.verdict: exit 1 != expected 0",
+  "PRIV.g2_dump_data.matrix.verdict: stage not ok (other_db_connect: got 4 want 0)"
+ ],
+ "stages": 113,
+ "failed_stages": [
+  "PRIV.g2_dump_schema.matrix.verdict: other_db_connect: got 4 want 0",
+  "PRIV.g2_dump_data.matrix.verdict: other_db_connect: got 4 want 0"
+ ],
+ "plan_sha256": "98e1f6e6b26d5b3663b72e5851915fdd8b0b59864b5ffc932ba49c754c03d486",
+ "manifest_sha256": "a3fa921eb984bf771024f5231e3f078f5adb02ce86c208c305613e349d02ca86",
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "tables": 16,
+ "included": 11,
+ "dump_files": {
+  "data.dump": {
+   "sha256": "4edbc351f5a808f977d1802931c054bd5deeb2f3b4240bb4e6e121a5c61b6c8d",
+   "bytes": 133489
+  },
+  "refused.dump": {
+   "sha256": "8ae7d1cfb480727f0f61bd1304bdccd2aa59a227fc5814636839665c4336e9a4",
+   "bytes": 132489
+  },
+  "schema_a.dump": {
+   "sha256": "1f05c46b124f23e49ed81dd4b86f70939a0c3ab02cb4b9f08485769e3485147c",
+   "bytes": 123767
+  },
+  "schema_b.dump": {
+   "sha256": "1f05c46b124f23e49ed81dd4b86f70939a0c3ab02cb4b9f08485769e3485147c",
+   "bytes": 123767
+  }
+ }
+}

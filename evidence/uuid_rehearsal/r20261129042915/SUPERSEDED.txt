@@ -1,0 +1,1 @@
+SUPERSEDED. Run 2 produced real mismatches (data-only RLS-state rule, array-cast normalisation of the golden hashes, two wrong expectations for cross-organization duplicates). They were fixed and the matrix rerun: see run r20261129043330, which is the valid rehearsal evidence.

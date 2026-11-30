@@ -1,0 +1,22 @@
+{
+ "runId": "l20261129054932",
+ "kind": "catalog-only Script A, scope=live, run by the operator as m1s_auditor on ai_call_m1_scratch (PostgreSQL 18.6)",
+ "operator_supplied": true,
+ "output_sha256": "b6ff2355e4b691a6a4433e5ee026766c23fd611e3d0c83f99282e0fd88c6c187",
+ "script_a_sha256": "b6f633582b8ff76f4c76e95ef091068c2360246ec651e9474a92cb2a171d0fab",
+ "wrapper_sha256": "958c7c179c64161a541328debe3d98bf7bbcc3f7900a4ff6b57d1b09bde420c1",
+ "checks": 30,
+ "by_status": {
+  "PASS": 27,
+  "INFO": 3
+ },
+ "compared_with_rehearsal_expectations": true,
+ "mismatches": [],
+ "accepted_limitation_observed": "employees_protect_uuid=postgres, employees_sync_manager_link=postgres, call_recordings_sync_employee_link=postgres",
+ "not_established": [
+  "who ran migrations 015-017",
+  "whether the application was stopped",
+  "row-level data checks (G5)",
+  "a restorable dump (G2 dump)"
+ ]
+}

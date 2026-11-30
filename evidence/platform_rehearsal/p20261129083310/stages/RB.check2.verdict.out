@@ -1,0 +1,4 @@
+{
+ "observed": "true,false,false",
+ "expected": "true,false,false (helpers back, no password_hash access, no broad UPDATE)"
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "id": "ENV.pg_restore_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.psql_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.image_digest",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.hashes",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.volumes_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_run",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.sentinel",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.target_check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.file",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.sha256",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.magic",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.preflight",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.toc",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "IN.toc.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.restore",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.counts",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.counts.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.rows",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "RESTORE.rows.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "COMPARE.reference",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.docker_rm",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.volumes_after",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.container_gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ }
+]

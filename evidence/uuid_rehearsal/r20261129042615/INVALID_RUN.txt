@@ -1,0 +1,3 @@
+INVALID RUN - kept only for transparency.
+This run failed solely because the harness CSV parser rejected the psql command tag "ROLLBACK" (fixed in harness/lib.mjs).
+All non-comparison stages succeeded. Do not use this directory as rehearsal evidence; see the later run directory.

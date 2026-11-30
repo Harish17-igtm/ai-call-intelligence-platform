@@ -1,0 +1,2 @@
+ERROR:  Audit actor does not belong to organization uuidtest_org_b
+CONTEXT:  PL/pgSQL function audit_logs_validate_actor() line 76 at RAISE

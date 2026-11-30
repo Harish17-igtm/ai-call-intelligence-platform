@@ -1,0 +1,37 @@
+Pager usage is off.
+BEGIN
+SET
+SET
+SET
+id,area,descr,status,failing,detail
+C00,scope,scope variable is live or clone,PASS,0,scope=live
+C01,rls,all 12 expected tenant tables exist,PASS,0,
+C02,rls,RLS ENABLED on all 12 tenant tables,PASS,0,
+C03,rls,FORCE RLS on all 12 tenant tables,PASS,0,
+C04,rls,no other public table with organization_id lacks RLS+FORCE,PASS,0,
+C05,rls,"all 26 policies exist with exact command, mode, roles, USING and CHECK",PASS,0,
+C06,rls,no unexpected policy on tenant tables,PASS,0,
+C07,constraints,"keys, FKs and the 21 CHECKs exist: kind, columns, validated, enforced, targets, actions",PASS,0,
+C08,constraints,the two self-manager CHECKs have the exact expected definition,PASS,0,
+C09,constraints,the 21 other CHECKs contain every token required by migrations 005/006,PASS,0,
+C10,constraints,"golden CHECK inventory is exactly the 21 expected names (no missing, duplicate, unexpected or malformed entry) and every hash matches",PASS,0,golden entries=21
+C11,constraints,no unexpected constraint on employees/call_recordings,PASS,0,
+C12,constraints,no NOT VALID or NOT ENFORCED constraint anywhere in public,PASS,0,
+C13,indexes,"all 24 expected indexes: exist, valid, exact keys, sort options, predicate",PASS,0,
+C14,indexes,no unexpected index on employees/call_recordings,PASS,0,
+C15,indexes,"no index in public is invalid, not ready or not live",PASS,0,
+C16,columns,"UUID/BIGINT columns: type, NOT NULL, identity, generated, default",PASS,0,
+C17,columns,no pre-cutover *_uuid columns remain,PASS,0,
+C18,sequence,"exactly one identity sequence on employees, on legacy_employee_id, with exact properties; identity columns are only employees.legacy_employee_id and call_recordings.recording_id",PASS,0,"identity sequences on employees=1; identity columns=employees.legacy_employee_id,call_recordings.recording_id"
+C19,sequence,app and platform groups have USAGE on that sequence,PASS,0,
+C20,triggers,"5 expected triggers: enabled, timing, events, columns, WHEN, function, no options",PASS,0,
+C21,triggers,no unexpected non-internal trigger on employees/call_recordings,FAIL,1,trg_extra
+C22,functions,"4 trigger functions: signature, return type, plpgsql, INVOKER, VOLATILE, search_path",PASS,0,
+C23,functions,function bodies equal the repository source (md5 of body),PASS,0,public.employees_protect_uuid()=ok; public.employees_sync_manager_link()=ok; public.call_recordings_sync_employee_link()=ok; public.set_updated_at()=ok
+C24,acl,"3 sync functions: ACL is exactly owner EXECUTE (no PUBLIC, no other direct grant)",PASS,0,
+C25,acl,set_updated_at() keeps its default ACL (no REVOKE/GRANT in any migration),PASS,0,
+C26,owners,function owners (ACCEPTED LIMITATION: postgres expected),INFO,,"employees_protect_uuid=postgres, employees_sync_manager_link=postgres, call_recordings_sync_employee_link=postgres"
+C27,owners,table owners,INFO,,"employees=m1s_migrator, call_recordings=m1s_migrator"
+Z00,scope,run identity,INFO,,"case_24b as m1s_auditor, scope=live, PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+Z99,overall,PASS only if no check is FAIL or BLOCKED (INFO and N/A never count as PASS),FAIL,1,
+ROLLBACK

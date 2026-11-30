@@ -1,0 +1,14 @@
+{
+ "runId": "r20261129050914",
+ "plan_sha256": "876a44f2c15e69e5414772016dcaa2d3f1c8c353fc374dff098e8cbffdb6cd8b",
+ "manifest_sha256": "c56a75916716649a3cd01b860921b015fbe583f0fa977b54a131c9a0baf71bde",
+ "validator_ok": true,
+ "validator_errors": [],
+ "stages": 996,
+ "cases_total": 99,
+ "cases_passed": 99,
+ "cases_failed": [],
+ "image": "postgres@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328 sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+ "dump_sha256": "4755bb181d25087144ed4bcdcd9b47e3e59172533f417e69b3775bf3047f64ce",
+ "baseline_counts": "2,9,3,10,13"
+}

@@ -1,0 +1,6 @@
+psql:C:/ai-call-verify/r20261129043330/inject/25.2.sql:1: ERROR:  23505: could not create unique index "uq_employees_org_code"
+DETAIL:  Duplicate keys exist.
+SCHEMA NAME:  public
+TABLE NAME:  employees
+CONSTRAINT NAME:  uq_employees_org_code
+LOCATION:  comparetup_index_btree_tiebreak, tuplesortvariants.c:1706

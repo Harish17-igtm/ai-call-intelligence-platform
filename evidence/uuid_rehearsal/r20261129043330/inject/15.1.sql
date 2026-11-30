@@ -1,0 +1,1 @@
+ALTER TABLE public.employees NO FORCE ROW LEVEL SECURITY;

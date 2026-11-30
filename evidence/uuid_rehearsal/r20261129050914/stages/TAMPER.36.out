@@ -1,0 +1,8 @@
+{
+ "validator_ok": false,
+ "first_errors": [
+  "duplicate stage ENV.pg_restore_version",
+  "hash chain broken at ENV.pg_restore_version",
+  "row hash mismatch at ENV.pg_restore_version"
+ ]
+}

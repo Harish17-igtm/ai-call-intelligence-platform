@@ -1,0 +1,15 @@
+{
+ "runId": "s20261129075052",
+ "complete": true,
+ "validator_ok": true,
+ "validator_errors": [],
+ "failed_stages": [],
+ "manifest_sha256": "0a986ca63e6a5d19068623479a24f04e5bf745ad77af7de592d8f7c49da2a684",
+ "dump_sha256": "825eb1ac6934ab70b97b6eac6cc7ce610f279d401332ba1328ad8482a0c11c3a",
+ "operator_stated": {
+  "account": "m1s_migrator",
+  "operator": "Database owner (m1s_migrator)"
+ },
+ "account_privileges_evidenced": false,
+ "dump_file_bytes": 108264
+}

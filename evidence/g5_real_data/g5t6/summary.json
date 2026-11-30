@@ -1,0 +1,52 @@
+{
+ "runId": "g5t6",
+ "validated_at": "2026-11-29T05:59:55.378Z",
+ "kind": "G5 aggregate-only: Script B (stage final) run directly on the source by the data owner",
+ "operator_stated": {
+  "account": "postgres",
+  "operator": "fixture"
+ },
+ "source": {
+  "database": "g5fixture",
+  "run_as": "postgres",
+  "server": "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-",
+  "stage": "final"
+ },
+ "files_sha256": {
+  "output": "5a44736c812261965ac1233fadbf694822786fe1f4156a672dd225f073ff681c",
+  "counts_before": "c63bd63145f30d372b3c07c878616c654a8bde338e9a340396b0554a2dc8a421",
+  "counts_after": "c63bd63145f30d372b3c07c878616c654a8bde338e9a340396b0554a2dc8a421",
+  "script_b": "9ab7305cbf5b2cbf0df301877415978edd911f9577d5dd5cd33d5d61c5ac8e9b"
+ },
+ "source_counts_before": {
+  "src_organizations": "0",
+  "src_users": "0",
+  "src_departments": "0",
+  "src_employees": "0",
+  "src_recordings": "0"
+ },
+ "source_counts_after": {
+  "src_organizations": "0",
+  "src_users": "0",
+  "src_departments": "0",
+  "src_employees": "0",
+  "src_recordings": "0"
+ },
+ "counts_identical": true,
+ "checks": 2,
+ "by_status": {
+  "FAIL": 2
+ },
+ "not_pass": [
+  "D00:FAIL:columns: employees.employee_id,employees.legacy_employee_id,employees.legacy_manager_employee_id,employees.organization_id,organizations.organization_id,call_recordings.employee_id,call_recor",
+  "Z99:FAIL:see D00"
+ ],
+ "problems": [
+  "D01 identity gate is undefined: the account cannot see every row, so the data checks are not valid",
+  "41 check(s) differ from the expected result: D00 (status FAIL != PASS; failing 1 != 0); D01 (missing check id); D02 (missing check id); D03 (missing check id); D04 (missing check id); D05 (missing check id); D06 (missing check id); D07 (missing check id); D08 (missing check id); D09 (missing check id); D10 (missing check id); D11 (missing check id); D12 (missing check id); D13 (missing check id); D14 (missing check id); D15 (missing check id); D16 (missing check id); D17 (missing check id); D20 (missing check id); D21 (missing check id); D22 (missing check id); D23 (missing check id); D24 (missing check id); D25 (missing check id); D26 (missing check id); D27 (missing check id); D28 (missing check id); D30 (missing check id); D31 (missing check id); D32 (missing check id); D33 (missing check id); D34 (missing check id); D35 (missing check id); D40 (missing check id); D41 (missing check id); D42 (missing check id); D43 (missing check id); I01 (missing check id); I02 (missing check id); I03 (missing check id); Z99 (status FAIL != PASS; failing 1 != 0)",
+  "Z99 is not PASS"
+ ],
+ "evidence_ok": false,
+ "g5_complete": false,
+ "note": "evidence_ok only means the technical checks passed; G5 is recorded complete only after the owner reviews and accepts this evidence in writing."
+}

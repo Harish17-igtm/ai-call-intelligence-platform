@@ -155,6 +155,7 @@ async function main(): Promise<void> {
   const { app } = await import('./app.js');
   // Importing the connection module creates no pool and opens no connection.
   const { closeDatabasePools } = await import('./database/connection.js');
+  const { closeRedisClient } = await import('./config/redis.js');
 
   const server = createServer(app);
 
@@ -173,6 +174,7 @@ async function main(): Promise<void> {
       server.closeIdleConnections();
     },
     closeDatabasePools,
+    closePlatformRedis: closeRedisClient,
     setExitCode: (code) => {
       process.exitCode = code;
     },

@@ -69,7 +69,8 @@ const E2 = { fullName: 'D2V Test Employee Two', email: 'd2v.employee2@example.te
 const E1_NEW_NAME = 'D2V Test Employee One Updated';
 
 /** A valid id that does not exist (largest BIGINT). */
-const UNKNOWN_ID = '9223372036854775807';
+const UNKNOWN_ID = '9223372036854775807'; // a department id that does not exist (BIGINT)
+const UNKNOWN_EMPLOYEE_ID = '00000000-0000-4000-8000-00000000ffff'; // an employee id (UUID) that does not exist
 
 const LOGIN = '/api/auth/login';
 const ME = '/api/auth/me';
@@ -611,7 +612,7 @@ describe.skipIf(!ENABLED)(SUITE_TITLE, () => {
   step('E8 refuses an unknown department, an unknown manager and an EMPLOYEE as manager (422)', async () => {
     const unavailable: unknown[] = [
       probe({ departmentId: UNKNOWN_ID }),
-      probe({ managerEmployeeId: UNKNOWN_ID }),
+      probe({ managerEmployeeId: UNKNOWN_EMPLOYEE_ID }),
       probe({ managerEmployeeId: ids.e2 }),
     ];
     for (const body of unavailable) {
@@ -665,7 +666,7 @@ describe.skipIf(!ENABLED)(SUITE_TITLE, () => {
       expectError(await patch(`${EMPLOYEES}/${ids.e1}`, adminToken, body), 400, 'BAD_REQUEST');
     }
     expectError(await patch(`${EMPLOYEES}/abc`, adminToken, { designation: 'X' }), 404, 'NOT_FOUND');
-    expectError(await patch(`${EMPLOYEES}/${UNKNOWN_ID}`, adminToken, { designation: 'X' }), 404, 'NOT_FOUND');
+    expectError(await patch(`${EMPLOYEES}/${UNKNOWN_EMPLOYEE_ID}`, adminToken, { designation: 'X' }), 404, 'NOT_FOUND');
   });
 
   step('U4 refuses unavailable managers and departments: self, an EMPLOYEE, a cycle, unknown ids (422)', async () => {
@@ -673,7 +674,7 @@ describe.skipIf(!ENABLED)(SUITE_TITLE, () => {
     expectError(await patch(`${EMPLOYEES}/${ids.e1}`, adminToken, { managerEmployeeId: ids.e2 }), 422, 'UNPROCESSABLE_ENTITY');
     // D2V-MGR-02 reports to D2V-MGR-01, so making MGR-02 the manager of MGR-01 would be a cycle.
     expectError(await patch(`${EMPLOYEES}/${ids.m1}`, adminToken, { managerEmployeeId: ids.m2 }), 422, 'UNPROCESSABLE_ENTITY');
-    expectError(await patch(`${EMPLOYEES}/${ids.e1}`, adminToken, { managerEmployeeId: UNKNOWN_ID }), 422, 'UNPROCESSABLE_ENTITY');
+    expectError(await patch(`${EMPLOYEES}/${ids.e1}`, adminToken, { managerEmployeeId: UNKNOWN_EMPLOYEE_ID }), 422, 'UNPROCESSABLE_ENTITY');
     expectError(await patch(`${EMPLOYEES}/${ids.e1}`, adminToken, { departmentId: UNKNOWN_ID }), 422, 'UNPROCESSABLE_ENTITY');
   });
 
@@ -717,8 +718,8 @@ describe.skipIf(!ENABLED)(SUITE_TITLE, () => {
       expectError(await post(DEPARTMENTS, token, {}), 403, 'FORBIDDEN');
       expectError(await get(EMPLOYEES, token), 403, 'FORBIDDEN');
       expectError(await post(EMPLOYEES, token, {}), 403, 'FORBIDDEN');
-      expectError(await patch(`${EMPLOYEES}/${UNKNOWN_ID}`, token, {}), 403, 'FORBIDDEN');
-      expectError(await patch(`${EMPLOYEES}/${UNKNOWN_ID}/deactivate`, token), 403, 'FORBIDDEN');
+      expectError(await patch(`${EMPLOYEES}/${UNKNOWN_EMPLOYEE_ID}`, token, {}), 403, 'FORBIDDEN');
+      expectError(await patch(`${EMPLOYEES}/${UNKNOWN_EMPLOYEE_ID}/deactivate`, token), 403, 'FORBIDDEN');
     }
   });
 

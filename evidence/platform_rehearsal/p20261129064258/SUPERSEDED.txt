@@ -1,0 +1,1 @@
+SUPERSEDED: four new employee-limit integration tests failed because of a test-harness module-registry artifact (the service picked up a closed connection instance after an earlier vi.resetModules); fixed in the test. Not final evidence.

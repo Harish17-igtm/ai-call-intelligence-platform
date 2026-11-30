@@ -1,0 +1,34 @@
+{
+ "note": "observation, not an assertion",
+ "clone_equals_source": true,
+ "source": [
+  "audit_logs_audit_log_id_seq=null\r",
+  "call_categories_category_id_seq=3\r",
+  "call_recordings_recording_id_seq=13\r",
+  "departments_department_id_seq=3\r",
+  "employees_employee_id_seq=10\r",
+  "notifications_notification_id_seq=null\r",
+  "organization_subscriptions_subscription_id_seq=null\r",
+  "permissions_permission_id_seq=null\r",
+  "product_services_product_service_id_seq=3\r",
+  "roles_role_id_seq=4\r",
+  "subscription_plans_plan_id_seq=null\r",
+  "usage_logs_usage_log_id_seq=null\r",
+  "users_user_id_seq=9"
+ ],
+ "clone": [
+  "audit_logs_audit_log_id_seq=null\r",
+  "call_categories_category_id_seq=3\r",
+  "call_recordings_recording_id_seq=13\r",
+  "departments_department_id_seq=3\r",
+  "employees_employee_id_seq=10\r",
+  "notifications_notification_id_seq=null\r",
+  "organization_subscriptions_subscription_id_seq=null\r",
+  "permissions_permission_id_seq=null\r",
+  "product_services_product_service_id_seq=3\r",
+  "roles_role_id_seq=4\r",
+  "subscription_plans_plan_id_seq=null\r",
+  "usage_logs_usage_log_id_seq=null\r",
+  "users_user_id_seq=9"
+ ]
+}

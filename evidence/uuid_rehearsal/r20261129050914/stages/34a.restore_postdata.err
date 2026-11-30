@@ -1,0 +1,5 @@
+pg_restore: error: could not execute query: ERROR:  relation "idx_employees_org_department" already exists
+Command was: CREATE INDEX idx_employees_org_department ON public.employees USING btree (organization_id, department_id);
+
+
+pg_restore: warning: errors ignored on restore: 1

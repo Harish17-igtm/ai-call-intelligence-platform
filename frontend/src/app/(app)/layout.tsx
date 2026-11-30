@@ -4,8 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AppHeader } from "@/components/layout/app-header";
 import { Sidebar } from "@/components/layout/sidebar";
+import { ThemeProvider } from "@/components/layout/theme-provider";
 import { LoadingState } from "@/components/ui/states";
-import { loadCurrentUser, useSession } from "@/services/auth";
+import { Button } from "@/components/ui/button";
+import { ApiError } from "@/services/api";
+import { loadCurrentUser, logout, useSession } from "@/services/auth";
 
 /**
  * Layout of every signed-in page (Y4 Stage 4).
@@ -18,10 +21,20 @@ import { loadCurrentUser, useSession } from "@/services/auth";
  */
 export default function AppLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [open, setOpen] = useState(false);
+  const [blocked, setBlocked] = useState<string | null>(null);
   const session = useSession();
   const router = useRouter();
   const signedIn = session !== null;
   const needsProfile = session !== null && session.user.fullName === null;
+  const roleTheme = session?.user.roleCode === "COMPANY_ADMIN"
+    ? "company-admin"
+    : session?.user.roleCode === "MANAGER"
+      ? "manager"
+      : session?.user.roleCode === "EMPLOYEE"
+        ? "employee"
+        : session?.user.roleCode === "SUPER_ADMIN"
+          ? "super-admin"
+        : undefined;
 
   useEffect(() => {
     if (!signedIn) {
@@ -32,9 +45,14 @@ export default function AppLayout({ children }: Readonly<{ children: React.React
   useEffect(() => {
     if (needsProfile) {
       // On 401 the session ends, which re-renders this layout and redirects to /login.
-      loadCurrentUser().catch(() => undefined);
+      loadCurrentUser().catch((error: unknown) => {
+        // The server refuses an account that still has a temporary password (PASSWORD_CHANGE_REQUIRED) or whose organization subscription is not
+        // active (SUBSCRIPTION_INACTIVE); both are answered with 403 and do not end the session.
+        if (error instanceof ApiError && error.code === "PASSWORD_CHANGE_REQUIRED") router.replace("/change-password");
+        else if (error instanceof ApiError && error.code === "SUBSCRIPTION_INACTIVE") setBlocked(error.message);
+      });
     }
-  }, [needsProfile]);
+  }, [needsProfile, router]);
 
   if (!signedIn) {
     return (
@@ -44,13 +62,25 @@ export default function AppLayout({ children }: Readonly<{ children: React.React
     );
   }
 
+  if (blocked !== null) {
+    return (
+      <main className="mx-auto flex min-h-screen max-w-md flex-col items-start justify-center gap-4 p-6">
+        <h1 className="text-xl font-bold text-ink">Access is not available</h1>
+        <p role="alert" className="text-sm leading-6 text-slate-700">{blocked}</p>
+        <Button variant="secondary" onClick={() => { logout(); router.replace("/login"); }}>Sign out</Button>
+      </main>
+    );
+  }
+
   return (
-    <div className="min-h-screen">
-      <Sidebar open={open} onClose={() => setOpen(false)} />
-      <div className="min-h-screen md:pl-64">
-        <AppHeader onMenu={() => setOpen(true)} />
-        <main className="mx-auto max-w-[1440px] p-4 sm:p-7">{children}</main>
+    <ThemeProvider roleCode={session.user.roleCode}>
+      <div data-role-theme={roleTheme} className="min-h-screen bg-canvas text-ink">
+        <Sidebar open={open} onClose={() => setOpen(false)} />
+        <div className="min-h-screen md:pl-64">
+          <AppHeader onMenu={() => setOpen(true)} />
+          <main className="mx-auto max-w-[1440px] p-4 sm:p-7">{children}</main>
+        </div>
       </div>
-    </div>
+    </ThemeProvider>
   );
 }

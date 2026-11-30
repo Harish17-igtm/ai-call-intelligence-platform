@@ -1,0 +1,18 @@
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:71: NOTICE:  before: employees=10, with manager=7, recordings=13
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [employees without employee_uuid]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [duplicate employee_uuid]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [manager id and manager UUID not both set or both empty]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [manager UUID differs from the UUID of the manager chosen by id (same organization)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [manager id with no employee of the same organization]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [manager UUID with no employee of the same organization]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [manager in another organization (by id or by UUID)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [employee managing themselves (by id or by UUID)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [recordings without employee_uuid]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [recording UUID differs from the UUID of the employee chosen by id (same organization)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [recording with no employee of the same organization (by id)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [recording with no employee of the same organization (by UUID)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [recording owned by an employee of another organization]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [employee login (user_id) missing or in another organization]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [employee department missing or in another organization]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  check [enabled triggers missing (expected 5)]: 0 violation(s)
+psql:c:/Ai-call/database/migrations/016_employee_uuid_backfill_validate.sql:159: NOTICE:  after: employees=10, with manager=7, recordings=13, employee UUIDs=10

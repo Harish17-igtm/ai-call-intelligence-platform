@@ -1,0 +1,1 @@
+DROP TRIGGER trg_call_recordings_sync_employee_link ON public.call_recordings;

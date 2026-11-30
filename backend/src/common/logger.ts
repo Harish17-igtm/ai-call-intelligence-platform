@@ -129,6 +129,7 @@ const REDACT_PATHS: string[] = [
     'S3_ACCESS_KEY',
     'S3_SECRET_KEY',
     'REDIS_PASSWORD',
+    'PLATFORM_RATE_LIMIT_HMAC_SECRET',
   ].flatMap((key) => [key, `*.${key}`]),
 ];
 

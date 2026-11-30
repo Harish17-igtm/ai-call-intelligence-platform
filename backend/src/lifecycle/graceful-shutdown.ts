@@ -38,6 +38,8 @@ export interface ShutdownDependencies {
   readonly closeIdleConnections: () => void;
   /** Closes the database pools (closeDatabasePools). */
   readonly closeDatabasePools: () => Promise<void>;
+  /** Closes the Redis client used by shared platform rate limiting, if present. */
+  readonly closePlatformRedis?: () => Promise<void>;
   /** Records the process exit code (process.exitCode). */
   readonly setExitCode: (code: number) => void;
   /** Ends the process at once (process.exit). Used only by the force-stop paths. */
@@ -116,6 +118,16 @@ export function createShutdownController(dependencies: ShutdownDependencies): Sh
     } catch (error: unknown) {
       failed = true;
       logger.error({ error: dependencies.describeError(error) }, 'Error while closing the database pools');
+    }
+
+    if (dependencies.closePlatformRedis !== undefined) {
+      try {
+        await dependencies.closePlatformRedis();
+        logger.info({}, 'Platform Redis client closed');
+      } catch (error: unknown) {
+        failed = true;
+        logger.error({ error: dependencies.describeError(error) }, 'Error while closing the platform Redis client');
+      }
     }
 
     if (failed) {

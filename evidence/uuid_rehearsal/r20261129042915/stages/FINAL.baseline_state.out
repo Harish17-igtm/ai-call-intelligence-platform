@@ -1,0 +1,4 @@
+{
+ "baseline_tpl": "false,true,0",
+ "expected": "false,true,0 (connections blocked, template, no sessions)"
+}

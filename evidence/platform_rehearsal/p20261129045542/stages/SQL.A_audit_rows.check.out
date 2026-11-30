@@ -1,0 +1,4 @@
+{
+ "observed": "it.platform_user_event,it.system_event,it.tenant_event",
+ "expected": "only the three accepted audit rows exist"
+}

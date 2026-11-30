@@ -1,0 +1,247 @@
+[
+ {
+  "id": "ENV.psql_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.pg_dump_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.image_digest",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.hashes",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.volumes_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.docker_run",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.sentinel",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.target_check",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "ENV.server_version",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.roles",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.createdb",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig001",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig002",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig003",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig004",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig005",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig006",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig007",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig008",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig009",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig010",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig011",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig012",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig013",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig014",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.seed",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig015",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig016",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.mig017",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.rename",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.tables",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.acl_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "BASE.snapshot_before",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.create",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.matrix",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.matrix.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.pgdump_no_select",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied"
+ },
+ {
+  "id": "PROBE.scriptA",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.scriptA.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "PROBE.no_rows_read",
+  "expectedExit": 1,
+  "stderrPattern": "permission denied"
+ },
+ {
+  "id": "INT.unchanged",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "INT.unchanged.verdict",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.drop",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "CLEAN.acl_restored",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.docker_rm",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.volumes_after",
+  "expectedExit": 0,
+  "stderrPattern": null
+ },
+ {
+  "id": "END.container_gone",
+  "expectedExit": 0,
+  "stderrPattern": null
+ }
+]

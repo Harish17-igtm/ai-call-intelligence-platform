@@ -1,0 +1,13 @@
+{
+ "runId": "sfx3",
+ "complete": false,
+ "validator_ok": false,
+ "validator_errors": [
+  "stopped early: not every planned stage ran"
+ ],
+ "failed_stages": [
+  "IN.sha256: SHA-256 differs from the value the operator reported (file changed or damaged in transfer)"
+ ],
+ "manifest_sha256": "f200ff3b3f265616b0d435236d53a4aa7b2267368decb985107bce4b1e92b3d4",
+ "dump_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+}

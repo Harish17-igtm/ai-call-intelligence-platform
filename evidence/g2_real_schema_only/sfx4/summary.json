@@ -1,0 +1,9 @@
+{
+ "runId": "sfx4",
+ "complete": true,
+ "validator_ok": true,
+ "validator_errors": [],
+ "failed_stages": [],
+ "manifest_sha256": "39d285432c957ae89f3de77dbbf4df3521a5e659874309b9c517f98dbca6bf09",
+ "dump_sha256": "d1b9851247eb5765211ec0ddca5cc6c972af6ce079980faae187787811cefd08"
+}

@@ -171,6 +171,7 @@ describe('authenticate: accepted requests', () => {
       roleCode: 'EMPLOYEE',
       tokenId: CLAIMS.tokenId,
       tokenExpiresAt: CLAIMS.expiresAt,
+      mustChangePassword: false,
     });
     expect(mocks.verifyTenantAccessToken).toHaveBeenCalledWith(TOKEN);
   });
@@ -462,5 +463,111 @@ describe('GET /api/auth/me', () => {
     const res = await request(appModule.createApp()).get(ME).set('Authorization', AUTH_HEADER);
     expect(res.status).toBe(503);
     expect(res.body.error).toMatchObject({ code: 'SERVICE_UNAVAILABLE' });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// temporary password and subscription rules
+// ---------------------------------------------------------------------------
+
+/** probe app whose only authentication middleware is the one given (the password-change route uses the lenient one). */
+function appWith(handler: RequestHandler) {
+  const app = express();
+  app.use(express.json());
+  app.get('/probe', handler, (req, res) => {
+    res.status(200).json({ auth: authn.getAuthContext(req) });
+  });
+  app.use(errors.errorHandler);
+  return app;
+}
+
+describe('authenticate: an account that still has a temporary password', () => {
+  const TEMP_ROW = { ...ACTIVE_ROW, must_change_password: true };
+
+  it('is refused on every ordinary route with 403 PASSWORD_CHANGE_REQUIRED', async () => {
+    mocks.query.mockResolvedValue({ rows: [TEMP_ROW] });
+
+    const res = await request(probeApp()).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(403);
+    expect(res.body.error).toEqual({ code: 'PASSWORD_CHANGE_REQUIRED', message: authn.PASSWORD_CHANGE_REQUIRED_MESSAGE });
+  });
+
+  it('is accepted by the password-change variant, which exposes the flag', async () => {
+    mocks.query.mockResolvedValue({ rows: [TEMP_ROW] });
+
+    const res = await request(appWith(authn.authenticateAllowingPasswordChange)).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(200);
+    expect(res.body.auth.mustChangePassword).toBe(true);
+  });
+
+  it.each([[false], [undefined]])('is not restricted when must_change_password is %s', async (flag) => {
+    mocks.query.mockResolvedValue({ rows: [{ ...ACTIVE_ROW, must_change_password: flag }] });
+
+    const res = await request(probeApp()).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(200);
+    expect(res.body.auth.mustChangePassword).toBe(false);
+  });
+
+  it('the lenient variant still applies every other check (inactive organization is refused with 401)', async () => {
+    mocks.query.mockResolvedValue({ rows: [{ ...TEMP_ROW, organization_status: 'suspended' }] });
+
+    const res = await request(appWith(authn.authenticateAllowingPasswordChange)).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(401);
+  });
+});
+
+describe('authenticate: subscription expiry', () => {
+  const blocked = (row: Record<string, unknown>) => ({ ...ACTIVE_ROW, ...row });
+
+  it.each([
+    ['an expired subscription', { subscription_status: 'expired', subscription_past_end: false }],
+    ['a cancelled subscription', { subscription_status: 'cancelled', subscription_past_end: false }],
+    ['an active subscription past its end date', { subscription_status: 'active', subscription_past_end: true }],
+    ['a trial past its end date', { subscription_status: 'trial', subscription_past_end: true }],
+  ])('refuses %s with 403 SUBSCRIPTION_INACTIVE', async (_label, extra) => {
+    mocks.query.mockResolvedValue({ rows: [blocked(extra)] });
+
+    const res = await request(probeApp()).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(403);
+    expect(res.body.error).toEqual({ code: 'SUBSCRIPTION_INACTIVE', message: authn.SUBSCRIPTION_INACTIVE_MESSAGE });
+  });
+
+  it.each([
+    ['an active subscription', { subscription_status: 'active', subscription_past_end: false }],
+    ['a trial', { subscription_status: 'trial', subscription_past_end: false }],
+    ['a suspended subscription (no rule defines it)', { subscription_status: 'suspended', subscription_past_end: false }],
+    ['an active subscription with no end date', { subscription_status: 'active', subscription_past_end: false }],
+    ['no subscription at all (organizations that predate subscriptions, flag off)', { subscription_status: null, subscription_past_end: null }],
+  ])('allows %s', async (_label, extra) => {
+    mocks.query.mockResolvedValue({ rows: [blocked(extra)] });
+
+    const res = await request(probeApp()).get('/probe').set('Authorization', AUTH_HEADER);
+
+    expect(res.status).toBe(200);
+  });
+
+  it('subscriptionBlocksAccess: the "no subscription" case follows the flag; ended subscriptions are blocked either way', () => {
+    expect(authn.subscriptionBlocksAccess({ subscription_status: null }, false)).toBe(false);
+    expect(authn.subscriptionBlocksAccess({ subscription_status: null }, true)).toBe(true);
+    expect(authn.subscriptionBlocksAccess({ subscription_status: 'expired' }, false)).toBe(true);
+    expect(authn.subscriptionBlocksAccess({ subscription_status: 'active', subscription_past_end: false }, true)).toBe(false);
+    expect(authn.subscriptionBlocksAccess({ subscription_status: 'active', subscription_past_end: true }, false)).toBe(true);
+  });
+
+  it('the account-state SQL reads the LATEST subscription and compares the DATE end date with today in UTC (end date today is still valid)', () => {
+    expect(authn.ACCOUNT_STATE_SQL).toContain('ORDER BY s.subscription_id DESC LIMIT 1');
+    expect(authn.ACCOUNT_STATE_SQL).toContain("(CURRENT_TIMESTAMP AT TIME ZONE 'UTC')::date");
+    expect(authn.ACCOUNT_STATE_SQL).toContain('sub.end_date < ');
+    expect(authn.ACCOUNT_STATE_SQL).toContain('u.must_change_password');
+    expect(authn.ACCOUNT_STATE_SQL).toContain('$1');
+  });
+
+  it('a platform (Super Admin) token never reaches this check: the platform middleware is separate and ignores subscriptions', () => {
+    expect(authn.ACCOUNT_STATE_SQL).toContain('u.organization_id = $2');
   });
 });

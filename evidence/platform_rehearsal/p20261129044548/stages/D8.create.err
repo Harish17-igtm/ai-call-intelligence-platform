@@ -1,0 +1,3 @@
+psql:C:/Ai-call/database/provisioning/D8_platform_login.sql:50: ERROR:  syntax error at or near ":"
+LINE 3:     IF current_database() <> :'target_database' THEN
+                                     ^

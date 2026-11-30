@@ -1,0 +1,81 @@
+{
+ "table_data_entries": [
+  "call_categories",
+  "call_recordings",
+  "departments",
+  "employees",
+  "organizations",
+  "permissions",
+  "product_services",
+  "role_permissions",
+  "roles",
+  "subscription_plans",
+  "users"
+ ],
+ "table_data_expected": [
+  "organizations",
+  "users",
+  "departments",
+  "employees",
+  "call_categories",
+  "product_services",
+  "call_recordings",
+  "roles",
+  "permissions",
+  "role_permissions",
+  "subscription_plans"
+ ],
+ "excluded_absent": true,
+ "identity_and_other_sequences_in_source": [
+  "audit_logs_audit_log_id_seq\r",
+  "call_categories_category_id_seq\r",
+  "call_recordings_recording_id_seq\r",
+  "departments_department_id_seq\r",
+  "employees_employee_id_seq\r",
+  "notifications_notification_id_seq\r",
+  "organization_subscriptions_subscription_id_seq\r",
+  "permissions_permission_id_seq\r",
+  "product_services_product_service_id_seq\r",
+  "roles_role_id_seq\r",
+  "subscription_plans_plan_id_seq\r",
+  "usage_logs_usage_log_id_seq\r",
+  "users_user_id_seq"
+ ],
+ "sequence_set_entries": [
+  "audit_logs_audit_log_id_seq",
+  "call_categories_category_id_seq",
+  "call_recordings_recording_id_seq",
+  "departments_department_id_seq",
+  "employees_employee_id_seq",
+  "notifications_notification_id_seq",
+  "organization_subscriptions_subscription_id_seq",
+  "permissions_permission_id_seq",
+  "product_services_product_service_id_seq",
+  "roles_role_id_seq",
+  "subscription_plans_plan_id_seq",
+  "usage_logs_usage_log_id_seq",
+  "users_user_id_seq"
+ ],
+ "observed_sections": {
+  "ROW SECURITY": {
+   "pre": 0,
+   "post": 12
+  },
+  "POLICY": {
+   "pre": 0,
+   "post": 26
+  },
+  "TRIGGER": {
+   "pre": 0,
+   "post": 18
+  },
+  "INDEX": {
+   "pre": 0,
+   "post": 37
+  },
+  "FK_CONSTRAINT": {
+   "pre": 0,
+   "post": 28
+  }
+ }
+}

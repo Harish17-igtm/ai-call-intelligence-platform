@@ -43,6 +43,23 @@ export function isValidOrganizationId(value: unknown): value is string {
   );
 }
 
+/**
+ * Employee id (employees.employee_id, UUID since migration 017): the canonical 8-4-4-4-12 hexadecimal
+ * form, no braces, no urn prefix, no surrounding space. Upper case is accepted from callers and
+ * normalized to the lower case that PostgreSQL and pg return (see normalizeEmployeeId).
+ */
+const EMPLOYEE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** True for an acceptable employee id: a UUID in canonical text form. */
+export function isValidEmployeeId(value: unknown): value is string {
+  return typeof value === 'string' && EMPLOYEE_ID_PATTERN.test(value);
+}
+
+/** Lower-cases a valid employee id so equal ids always compare equal; null for anything invalid. */
+export function normalizeEmployeeId(value: unknown): string | null {
+  return isValidEmployeeId(value) ? value.toLowerCase() : null;
+}
+
 /** True for an acceptable user id: a positive BIGINT as a decimal string. */
 export function isValidUserId(value: unknown): value is string {
   return typeof value === 'string' && USER_ID_PATTERN.test(value) && BigInt(value) <= BIGINT_MAX;
